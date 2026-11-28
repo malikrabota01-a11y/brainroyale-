@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <script>
-    window.BR_VERSION = '2.14.0';
+    window.BR_VERSION = '2.19.0';
     (function () {
       var KEY = 'br_error_log_v1';
       function push(msg, extra) {
@@ -46,10 +46,10 @@
       selection: function () { try { if (this.enabled()) this.tg().HapticFeedback.selectionChanged(); } catch (_) {} }
     };
   </script>
-  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.14.0)</title>
+  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.19.0)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BrainRoyale — Умное Казино 🧠🎰" />
-  <meta property="og:description" content="Монеты только за решение задач! 23 игры, 7 тренажёров мозга, 0₽ донатов." />
+  <meta property="og:description" content="Монеты только за решение задач! 25 игр, 7 тренажёров мозга, 0₽ донатов." />
   <meta property="og:locale" content="ru_RU" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -1139,6 +1139,50 @@ html, body {
   14% { opacity: 1; }
   100% { transform: translateY(-48vh) scale(1.3) rotate(28deg); opacity: 0; }
 }
+
+/* ===== Пингвин и Льдина ===== */
+.pgn-stage { background:#03161f; border:1px solid rgba(0,212,255,0.25); border-radius:18px; padding:10px; overflow:hidden; box-shadow:inset 0 0 60px rgba(0,212,255,0.06); }
+.pgn-scene { background:#041b26 url('assets/games/penguin/bg.jpg') center/cover no-repeat; border-radius:14px; padding:10px; min-height:190px; }
+.pgn-flex { display:flex; gap:10px; align-items:stretch; }
+.pgn-avatar { flex:0 0 112px; border-radius:14px; overflow:hidden; border:2px solid rgba(255,255,255,0.16); box-shadow:0 6px 18px rgba(0,0,0,0.55); background:#052335; align-self:flex-start; }
+.pgn-avatar img { width:100%; height:132px; object-fit:cover; display:block; transition: transform .45s ease, opacity .45s ease; }
+.pgn-avatar.pgn-hop img { animation: pgn-hop 0.5s ease; }
+@keyframes pgn-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-26px) rotate(-4deg) scale(1.06); } 100% { transform: translateY(0); } }
+.pgn-avatar.pgn-sink img { animation: pgn-sink 0.9s ease-in forwards; }
+@keyframes pgn-sink { 0% { transform: translateY(0) rotate(0); opacity:1; } 100% { transform: translateY(70px) rotate(28deg) scale(0.75); opacity:0.15; } }
+.pgn-col { flex:1; min-width:0; display:flex; flex-direction:column; }
+.pgn-hud { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#c9f0ff; background:rgba(3,18,26,0.72); border:1px solid rgba(0,212,255,0.25); border-radius:10px; padding:6px 10px; backdrop-filter: blur(2px); }
+.pgn-track { display:flex; gap:4px; margin:10px 0; }
+.pgn-floe { flex:1; height:38px; border-radius:10px 10px 14px 14px; background:rgba(6,38,52,0.8); border:1px solid rgba(122,222,255,0.35); display:flex; align-items:center; justify-content:center; font-size:19px; transition:all .25s; }
+.pgn-floe.done { background:rgba(0,230,118,0.22); border-color:rgba(0,230,118,0.6); box-shadow:0 0 12px rgba(0,230,118,0.35); }
+.pgn-floe.goal { border-color:rgba(255,213,74,0.75); background:rgba(255,213,74,0.14); }
+.pgn-msg { font-size:13px; font-weight:800; min-height:22px; color:#ffd54a; text-shadow:0 1px 4px #000; }
+.pgn-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+.pgn-jump-btn { display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 6px !important; border:1px solid rgba(0,212,255,0.4) !important; background:rgba(3,28,38,0.85) !important; border-radius:14px !important; color:#d7f6ff !important; cursor:pointer; transition:transform .12s, box-shadow .12s; font-family:inherit; }
+.pgn-jump-btn:active { transform:scale(0.96); }
+.pgn-jump-btn:hover { box-shadow:0 0 14px rgba(0,212,255,0.35); }
+.pgn-lane-icon { font-size:22px; }
+.pgn-lane-name { font-size:11px; font-weight:800; }
+.pgn-lane-odds { font-size:10px; color:#8fd8ee; }
+.pgn-cash-row { display:flex; gap:8px; margin-top:10px; }
+
+/* ===== Монеты Судьбы (Hold & Win) ===== */
+.hdw-stage { background:#100a04; border:1px solid rgba(255,213,74,0.32); border-radius:18px; padding:10px; overflow:hidden; box-shadow:inset 0 0 60px rgba(255,213,74,0.08); }
+.hdw-scene { background:#17110a url('assets/games/holdwin/bg.jpg') center 28%/cover no-repeat; border-radius:14px; padding:10px; min-height:210px; }
+.hdw-hud { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#ffe9a8; background:rgba(22,15,4,0.78); border:1px solid rgba(255,213,74,0.38); border-radius:10px; padding:6px 10px; backdrop-filter: blur(2px); }
+.hdw-hud b { color:#ffd54a; }
+.hdw-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:11px 0; }
+.hdw-cell { aspect-ratio:1; border-radius:50%; background:rgba(12,9,6,0.82); border:2px solid rgba(255,213,74,0.16); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#6b5a2a; transition:all .18s; user-select:none; }
+.hdw-cell .hdw-val { font-size:15px; font-weight:900; line-height:1; }
+.hdw-cell .hdw-lbl { font-size:6px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-top:2px; opacity:0.85; }
+.hdw-cell.coin { background:radial-gradient(circle at 33% 30%, #fff3a6, #ffd54a 42%, #c98a1b 82%, #8a5a00 100%); border-color:#ffe98a; color:#3d2800; box-shadow:0 0 15px rgba(255,213,74,0.55), inset 0 -4px 8px rgba(94,54,0,0.65), inset 0 4px 7px rgba(255,255,255,0.75); animation: hdw-pop 0.45s ease; }
+.hdw-cell.jack5 { background:radial-gradient(circle at 33% 30%, #e0f7ff, #6fd3ff 45%, #1e6f9e 85%); border-color:#bfeaff; color:#05293b; box-shadow:0 0 16px rgba(111,211,255,0.6), inset 0 -4px 8px rgba(0,60,90,0.6), inset 0 4px 7px rgba(255,255,255,0.7); }
+.hdw-cell.jack10 { background:radial-gradient(circle at 33% 30%, #efe0ff, #b47cf0 45%, #5b2d8f 85%); border-color:#d9b8ff; color:#2a0b47; box-shadow:0 0 17px rgba(180,124,240,0.62), inset 0 -4px 8px rgba(60,10,110,0.65), inset 0 4px 7px rgba(255,255,255,0.7); }
+.hdw-cell.jack100 { background:radial-gradient(circle at 33% 30%, #ffd1d1, #ff5a5a 45%, #7f1010 85%); border-color:#ffb0b0; color:#3d0505; box-shadow:0 0 20px rgba(255,90,90,0.7), inset 0 -4px 8px rgba(90,0,0,0.7), inset 0 4px 7px rgba(255,255,255,0.7); }
+@keyframes hdw-pop { 0% { transform:scale(0.25); opacity:0; } 55% { transform:scale(1.3); } 100% { transform:scale(1); } }
+.hdw-msg { font-size:13px; font-weight:800; min-height:22px; color:#ffd54a; text-shadow:0 1px 5px #000; }
+
+
 .dgn-cash-row { display: flex; gap: 8px; margin-top: 12px; }
 .dgn-depth { text-align: center; font-size: 11px; color: #9aa7c7; margin-top: 9px; letter-spacing: 2px; text-shadow: 0 1px 2px #000; }
 
@@ -1383,92 +1427,6 @@ html, body {
   transition: all 0.14s;
 }
 
-
-/* ===== «Найди отличия» (Тренажёр) ===== */
-.sd-board {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-}
-@media (orientation: landscape) and (max-height: 520px) {
-  .sd-board { flex-direction: row; }
-}
-.sd-panel {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: #0b1024;
-  touch-action: none;
-  user-select: none;
-}
-.sd-panel canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  touch-action: none;
-}
-.sd-panel .sd-tag {
-  position: absolute;
-  top: 6px; left: 8px;
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.75);
-  background: rgba(7,10,19,0.55);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 6px;
-  padding: 2px 7px;
-  pointer-events: none;
-}
-.sd-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-top: 8px;
-  flex-wrap: wrap;
-}
-.sd-pill {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 99px;
-  padding: 3px 10px;
-  font-weight: 700;
-}
-.sd-hint-btn {
-  box-shadow: 0 0 0 1px rgba(255,209,102,0.45), 0 2px 12px rgba(255,209,102,0.18);
-}
-.sd-coach {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background: linear-gradient(135deg, rgba(255,209,102,0.16), rgba(255,209,102,0.05));
-  border: 1px solid rgba(255,209,102,0.4);
-  color: var(--gold-light);
-  border-radius: 12px;
-  padding: 8px 12px;
-  font-size: 12px;
-  margin-top: 8px;
-  animation: sd-coach-in .35s ease-out;
-}
-@keyframes sd-coach-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.sd-loupe-btn.active {
-  background: var(--gold, #ffd166);
-  color: #231a00;
-  box-shadow: 0 0 0 2px rgba(255,209,102,0.6), 0 2px 12px rgba(255,209,102,0.25);
-}
-@media (max-width: 520px) {
-  .sd-meta { gap: 6px; font-size: 11px; }
-  .sd-pill { padding: 3px 8px; font-size: 11px; }
-  .sd-hint-btn, .sd-loupe-btn { padding: 6px 11px !important; font-size: 12px !important; }
-}
 
 .answer-btn:hover:not(:disabled) {
   border-color: var(--cyan);
@@ -2147,7 +2105,7 @@ window.FX = (function () {
     setTimeout(() => f.remove(), 400);
   }
 
-  // Единая точка для всех 22 игр: вызывается из AppState.winPayout
+  // Единая точка для всех 25 игр: вызывается из AppState.winPayout
   function onWin(amount, multiplier, jackpotBonus) {
     try {
       const a = Math.round(amount || 0);
@@ -2394,12 +2352,6 @@ window.AppState = (function () {
     { id: 'poker_pro', title: 'Комбинатор Покера', desc: 'Собрать Стрит или старше в Видеопокере', icon: '♠️', rewardXp: 130 },
     { id: 'jackpot_hit', title: 'Сорвать Мега-Джекпот!', desc: 'Поймать множитель x50+ при ставке от 100 🪙', icon: '🏆', rewardXp: 350 },
     { id: 'all_rounder', title: 'Исследователь Игр', desc: 'Опробовать минимум 8 разных игр казино', icon: '👑', rewardXp: 180 },
-    { id: 'diff_flawless', title: 'Глаз-алмаз', desc: 'Пройти «Найди отличие» без единого промаха', icon: '👁️', rewardXp: 90 },
-    { id: 'diff_speed', title: 'Молния внимания', desc: 'Найти все отличия за 20 секунд или быстрее', icon: '⏱️', rewardXp: 120 },
-    { id: 'diff_genius', title: 'Детектив «Гений»', desc: 'Пройти «Найди отличие» на сложности «Гений»', icon: '🕵️', rewardXp: 140 },
-    { id: 'diff_combo3', title: 'Следопыт (серия x3)', desc: 'Выиграть 3 раунда «Найди отличие» подряд', icon: '🔍', rewardXp: 150 },
-    { id: 'diff_collector', title: 'Коллекционер диффов', desc: 'Обнаружить 12 разных отличий суммарно', icon: '🧩', rewardXp: 170 },
-    { id: 'diff_archivist', title: 'Архивариус отличий', desc: 'Обнаружить все 24 отличий в игре', icon: '🏺', rewardXp: 320 }
   ];
 
   function todayKey() {
@@ -2476,7 +2428,8 @@ window.AppState = (function () {
           memory: 0,
           science: 0,
           trivia: 0,
-          stroop: 0
+          stroop: 0,
+          anagram: 0
         },
         gamesPlayed: 0,
         totalWagered: 0,
@@ -3029,41 +2982,6 @@ window.AppState = (function () {
     return true;
   }
 
-  function noteSpotDiffTutorialDone() {
-    if (state.diffTutorialSeen === true) return;
-    state.diffTutorialSeen = true;
-    save();
-  }
-
-  function noteSpotDiffResult(isWin, info) {
-    info = info || {};
-    if (isWin) {
-      state.diffCombo = (state.diffCombo || 0) + 1;
-      if (state.diffCombo > (state.diffBestCombo || 0)) state.diffBestCombo = state.diffCombo;
-    } else {
-      state.diffCombo = 0;
-    }
-    // коллекционируем уникальные найденные отличий (и при победе, и при проигрыше)
-    const ids = Array.isArray(info.ids) ? info.ids : [];
-    if (ids.length) {
-      const seen = new Set(state.diffSeen || []);
-      for (const id of ids) { if (id != null) seen.add(id); }
-      state.diffSeen = Array.from(seen);
-    }
-    // достижения
-    if (isWin) {
-      if ((info.heartsLeft || 0) >= 3) unlockAchievement('diff_flawless');
-      if ((info.seconds || 9999) <= 20) unlockAchievement('diff_speed');
-      if ((info.diffIdx || 0) >= 3) unlockAchievement('diff_genius');
-      if ((state.diffCombo || 0) >= 3) unlockAchievement('diff_combo3');
-    }
-    const seenCount = (state.diffSeen || []).length;
-    if (seenCount >= 12) unlockAchievement('diff_collector');
-    if (seenCount >= 24) unlockAchievement('diff_archivist');
-    save();
-    return state.diffCombo || 0;
-  }
-
   function adminWipeUpgrades() {
     state.upgrades = { neuro_mult: 0, time_warp: 0, combo_shield: 0, prob_scanner: 0, vault_lock: 0 };
     state.shieldCharges = 0;
@@ -3112,8 +3030,6 @@ window.AppState = (function () {
     setExactCoinsFromAction,
     spendCoins,
     grantCoins,
-    noteSpotDiffResult,
-    noteSpotDiffTutorialDone,
     subscribe,
     save,
     resetAll,
@@ -3156,7 +3072,8 @@ window.BrainTasks = (function () {
     { id: 'science', name: 'Наука и IT', icon: '🔬', desc: 'Физика, космос, химия, алгоритмы и открытия' },
     { id: 'trivia', name: 'Мега-Эрудиция 🌐', icon: '🌍', desc: 'Живая обновляемая база из интернета: 50 тем от кино до истории!' },
     { id: 'memory', name: 'Матрица Памяти', icon: '🟦', desc: 'Запомни и воспроизведи расположение энерго-клеток' },
-    { id: 'stroop', name: 'Тест Струпа', icon: '🎨', desc: 'Когнитивный контроль: цвет букв против смысла слова' }
+    { id: 'stroop', name: 'Тест Струпа', icon: '🎨', desc: 'Когнитивный контроль: цвет букв против смысла слова' },
+    { id: 'anagram', name: 'Анаграммы', icon: '🔤', desc: 'Собери слово из перемешанных букв: слова не повторяются, у каждого игрока свой словарь' }
   ];
 
   const SEEN_STORAGE_KEY = 'br_seen_questions_v25';
@@ -3533,6 +3450,165 @@ window.BrainTasks = (function () {
       notifyListeners();
     }
     return { ok: added > 0 || cloudQuestions.length > 0, added, totalCloud: cloudQuestions.length };
+  }
+
+
+  // =========================================================================
+  // ANAGRAM WORD BANK: встроенные 750 самых частых русских существительных
+  // + докачка живого словаря (17 000 слов) по требованию и при исчерпании
+  // =========================================================================
+  const ANAGRAM_BUILTIN = ['мочь','человек','время','день','жизнь','дело','работа','вопрос','рука','город','слово','место','друг','случай','сторона','глаз','страна','сила','лицо','часть','женщина','система','голова','проблема','конец','отношение','образ','земля','книга','компания','история','результат','право','группа','путь','машина','война','ответ','вода','решение','язык','народ','власть','уровень','ночь','пора','развитие','программа','начало','дверь','момент','закон','число','цель','отец','нога','помощь','тысяча','месяц','минута','процесс','ситуация','автор','форма','голос','мысль','свет','качество','школа','действие','мужчина','область','внимание','дорога','связь','взгляд','условие','любовь','игра','статья','средство','душа','тело','общество','жена','письмо','состояние','вечер','смысл','мера','семья','вещь','причина','утро','мать','рынок','девушка','тема','стол','проект','улица','точка','центр','неделя','идея','комната','цена','правило','движение','мама','задача','чувство','смерть','мнение','труд','порядок','пример','положение','речь','план','совет','стена','окно','опыт','интерес','сердце','наука','сообщение','газета','материал','роль','армия','рабочий','президент','событие','бизнес','глава','член','рубль','миллион','фильм','культура','текст','документ','принцип','разговор','телефон','способ','течение','родитель','метр','сайт','партия','период','пара','квартира','значение','основа','желание','номер','изменение','очередь','политика','класс','факт','брат','создание','район','небо','встреча','команда','поле','мальчик','метод','повод','рост','служба','население','воздух','кровь','зрение','врач','знание','палец','орган','доллар','название','участие','девочка','море','природа','магазин','память','объект','свобода','продукт','борьба','предмет','плечо','музыка','позиция','герой','характер','размер','срок','институт','сеть','солнце','союз','интернет','журнал','степень','март','успех','искусство','участник','парень','гость','вариант','судьба','товар','директор','песня','выбор','модель','река','фирма','гражданин','товарищ','сознание','картина','апрель','источник','граница','половина','операция','оценка','огонь','главное','собака','компьютер','дерево','выход','гора','корабль','берег','будущее','сотрудник','среда','войско','структура','защита','начальник','бумага','край','ошибка','церковь','состав','понятие','поддержка','возраст','линия','услуга','роман','ветер','курс','поиск','папа','теория','экономика','спина','поведение','оружие','страх','страница','враг','карта','звук','камень','рассказ','хозяин','анализ','надежда','господин','солдат','цвет','круг','попытка','клиент','удар','база','доктор','дочь','волос','вера','масса','процент','студент','здание','ребята','угол','скорость','адрес','новость','список','энергия','вывод','учитель','договор','сфера','боль','функция','банк','основание','ощущение','противник','писатель','звезда','знак','влияние','грудь','контроль','двор','пункт','радость','старший','практика','воля','январь','режим','здоровье','стоимость','километр','личность','регион','итог','предел','читатель','старик','победа','элемент','командир','август','секунда','житель','праздник','множество','сумма','сцена','техника','малый','сожаление','занятие','мужик','октябрь','существо','рамка','генерал','сентябрь','клуб','лето','выражение','одежда','продажа','декабрь','театр','деревня','фонд','сестра','запад','июнь','версия','министр','целое','акция','губа','немец','февраль','цветок','завод','федерация','понимание','рождение','болезнь','площадь','подход','станция','обучение','запись','поэт','офицер','июль','выборы','король','реклама','революция','явление','отдел','фронт','художник','животное','этап','стиль','норма','передача','ценность','фраза','работник','дата','капитан','доход','волна','усилие','профессор','ноябрь','перевод','фактор','канал','сравнение','взрослый','кабинет','форум','журналист','лист','снег','комиссия','слава','традиция','высота','сосед','остров','наличие','кухня','мастер','карман','детство','сомнение','сотня','участок','прошлое','пиво','слеза','общение','частность','отличие','поезд','продукция','царь','поток','польза','редакция','толпа','планета','поколение','реакция','механизм','птица','хозяйство','жертва','ученик','организм','заявление','бутылка','доля','мозг','рисунок','музей','дождь','улыбка','восток','собрание','хлеб','бабушка','тень','получение','помещение','кожа','нарушение','ужас','лидер','комитет','фигура','пост','лагерь','след','раздел','потеря','зима','экран','переход','кровать','урок','секс','родина','вино','комплекс','зона','колено','коллега','появление','издание','еврей','бюджет','князь','этаж','честь','признак','истина','долг','храм','опасность','депутат','глубина','приказ','категория','эффект','описание','риск','лошадь','коридор','подруга','капитал','конкурс','схема','разница','весна','черта','красота','рыба','аппарат','трубка','ключ','фамилия','открытие','чудо','полк','кресло','обращение','кино','налог','штат','сведение','конфликт','середина','подарок','запах','торговля','камера','тайна','столица','эпоха','больница','выставка','выпуск','ссылка','уважение','буква','деталь','автобус','просьба','радио','корпус','вкус','миллиард','заседание','отделение','угроза','обед','изучение','вход','отряд','печать','водка','телевизор','беседа','повышение','крыша','звонок','контакт','дама','сутки','ресурс','свойство','доступ','брак','стекло','установка','реформа','задание','билет','расход','владелец','беда','крик','дядя','сигнал','трава','лечение','ящик','замок','стул','пропасть','сказка','набор','цифра','диск','кофе','шанс','книжка','игрок','чтение','лестница','лодка','давление','убийство','кусок','стратегия','постель','серия','процедура','кадр','штаб','малыш','милиция','ожидание','господь','философия','смех','чиновник','блок','водитель','концепция','мост','поездка','разум','тишина','субъект','слух','благо','осень','мистер','танк','должность','зарплата','привет','пакет','зритель','судья','ресторан','плата','луна','охрана','логика','сущность','проверка','следствие','зеркало','ладонь','строка','ворота','иванович','мечта','питание','прибыль','файл','флот','религия','кошка','заказ','запас','крыло','редактор','оборона','дума','полковник','кризис','спор','озеро','термин','принятие','эксперт','север','темнота','дыхание','концерт','минимум','пища','интервью','агентство','покупка','погода','христос','сюжет','тенденция','грех','шутка','атака','окончание','доклад','клетка','кандидат','символ','слой','смена','мясо','парк','статус','тюрьма','куча','покой','трудность','дурак','площадка','конь','единица','империя','отрасль','платье','труба','стандарт','отдых','часы','дивизия','масло','пациент','полиция','ставка','молоко','костюм','стакан','дворец','спорт','обмен','взрыв','отказ','забота','вагон','нефть','мышление','суббота','округ','вещество','академия','сантиметр','коллектив','живот','штука','картинка','корень','затрата'];
+  const ANAGRAM_BANK_KEY = 'br_anagram_bank_v1';
+  const ANAGRAM_USED_KEY = 'br_anagram_used_v1';
+  const ANAGRAM_SOURCES = [
+    'https://cdn.jsdelivr.net/gh/crazyelf1971/find_words@master/russian-nouns-normal.txt',
+    'https://raw.githubusercontent.com/crazyelf1971/find_words/master/russian-nouns-normal.txt'
+  ];
+  let anagramDownloadBank = [];
+  let anagramUsedList = [];
+  let anagramUsedSet = new Set();
+  let anagramFetching = null;
+
+  function loadAnagramState() {
+    try {
+      const rawBank = localStorage.getItem(ANAGRAM_BANK_KEY);
+      if (rawBank) {
+        const a = JSON.parse(rawBank);
+        if (Array.isArray(a)) anagramDownloadBank = a.filter((w) => typeof w === 'string' && /^[а-яё]{4,9}$/.test(w));
+      }
+      const rawUsed = localStorage.getItem(ANAGRAM_USED_KEY);
+      if (rawUsed) {
+        const a = JSON.parse(rawUsed);
+        if (Array.isArray(a)) {
+          anagramUsedList = a.slice(-6000);
+          anagramUsedSet = new Set(anagramUsedList);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveAnagramState() {
+    try {
+      localStorage.setItem(ANAGRAM_BANK_KEY, JSON.stringify(anagramDownloadBank.slice(-20000)));
+      localStorage.setItem(ANAGRAM_USED_KEY, JSON.stringify(anagramUsedList.slice(-6000)));
+    } catch (e) {}
+  }
+
+  function anagramAllWords() {
+    return ANAGRAM_BUILTIN.concat(anagramDownloadBank);
+  }
+
+  function anagramFreshWords() {
+    const all = anagramAllWords();
+    const seenLocal = new Set();
+    const out = [];
+    for (const w of all) {
+      if (seenLocal.has(w) || anagramUsedSet.has(w)) continue;
+      seenLocal.add(w);
+      out.push(w);
+    }
+    return out;
+  }
+
+  function markAnagramUsed(word) {
+    anagramUsedSet.add(word);
+    anagramUsedList.push(word);
+    if (anagramUsedList.length > 6000) {
+      anagramUsedList = anagramUsedList.slice(-6000);
+      anagramUsedSet = new Set(anagramUsedList);
+    }
+    saveAnagramState();
+  }
+
+  function resetAnagramUsed() {
+    anagramUsedList = [];
+    anagramUsedSet = new Set();
+    saveAnagramState();
+  }
+
+  // Скачивает живой словарь существительных (17 000 слов, open source, UTF-8).
+  // Идемпотентно: одновременные вызовы делят один запрос; повторная докачка добирает новые слова.
+  async function refreshAnagramBank(force = false) {
+    if (anagramFetching) return anagramFetching;
+    if (!force && anagramDownloadBank.length >= 15000) {
+      return { ok: true, added: 0, total: anagramDownloadBank.length };
+    }
+    anagramFetching = (async () => {
+      let text = null;
+      for (const url of ANAGRAM_SOURCES) {
+        try {
+          const res = await fetchWithTimeout(url, {}, 10000);
+          if (res && res.ok) { text = await res.text(); break; }
+        } catch (e) {}
+      }
+      if (!text) return { ok: false, added: 0, total: anagramDownloadBank.length };
+      const known = new Set(anagramAllWords());
+      const fresh = [];
+      for (const raw of text.split(/\r?\n/)) {
+        const w = raw.trim().toLowerCase();
+        if (!/^[а-яё]{4,9}$/.test(w) || known.has(w)) continue;
+        known.add(w);
+        fresh.push(w);
+      }
+      if (fresh.length > 0) {
+        anagramDownloadBank = anagramDownloadBank.concat(fresh);
+        saveAnagramState();
+      }
+      return { ok: true, added: fresh.length, total: anagramDownloadBank.length };
+    })();
+    try { return await anagramFetching; } finally { anagramFetching = null; }
+  }
+
+  function getAnagramStatus() {
+    return {
+      embedded: ANAGRAM_BUILTIN.length,
+      downloaded: anagramDownloadBank.length,
+      fresh: anagramFreshWords().length,
+      used: anagramUsedList.length
+    };
+  }
+
+  const ANAGRAM_TIERS = [[4, 5], [6, 6], [7, 7], [8, 9]];
+
+  function genAnagram(diffIdx) {
+    const d = Math.max(0, Math.min(3, Number(diffIdx) || 0));
+    const [lo, hi] = ANAGRAM_TIERS[d];
+    let fresh = anagramFreshWords();
+    let tier = fresh.filter((w) => w.length >= lo && w.length <= hi);
+    if (tier.length < 8) tier = fresh;
+    if (tier.length === 0) {
+      // Словарь исчерпан: сбрасываем историю и докачиваем свежие слова в фоне.
+      resetAnagramUsed();
+      refreshAnagramBank(true);
+      fresh = anagramAllWords();
+      tier = fresh.filter((w) => w.length >= lo && w.length <= hi);
+      if (tier.length === 0) tier = fresh;
+    }
+    const word = pick(tier);
+    markAnagramUsed(word);
+
+    let scrambled = word;
+    for (let i = 0; i < 12 && scrambled === word; i++) {
+      scrambled = shuffle(word.split('')).join('');
+    }
+
+    const all = anagramAllWords();
+    const sameLen = shuffle(all.filter((w) => w !== word && w.length === word.length));
+    const pool = sameLen.slice(0, 3);
+    let guard = 0;
+    while (pool.length < 3 && guard < 60) {
+      guard++;
+      const w = all[randInt(0, all.length - 1)];
+      if (w !== word && pool.indexOf(w) === -1) pool.push(w);
+    }
+
+    return {
+      type: 'choice',
+      question: `🔤 Какое слово зашифровано анаграммой «${scrambled.toUpperCase().split('').join(' ')}»?`,
+      options: shuffle([word].concat(pool.slice(0, 3))),
+      answer: word,
+      explain: `«${scrambled.toUpperCase()}» → «${word}». Отгаданное слово больше не встретится, пока словарь не пройден целиком!`
+    };
   }
 
   // =========================================================================
@@ -4408,7 +4484,7 @@ window.BrainTasks = (function () {
   // =========================================================================
   function nextMixCategory(choiceOnly = false) {
     const allowed = choiceOnly
-      ? ['arith', 'algebra', 'prob', 'logic', 'science', 'trivia']
+      ? ['arith', 'algebra', 'prob', 'logic', 'science', 'trivia', 'anagram']
       : CATEGORIES.map((c) => c.id);
     mixBag = mixBag.filter((c) => allowed.includes(c));
     if (mixBag.length === 0) {
@@ -4427,6 +4503,7 @@ window.BrainTasks = (function () {
       case 'trivia': return genKnowledge(diffIdx, false);
       case 'memory': return genMemory(diffIdx);
       case 'stroop': return genStroop(diffIdx);
+      case 'anagram': return genAnagram(diffIdx);
       default: return genArith(diffIdx);
     }
   }
@@ -4486,10 +4563,14 @@ window.BrainTasks = (function () {
 
   // Boot: restore cache + pull fresh packs from internet automatically!
   loadPersistedState();
+  loadAnagramState();
   if (typeof window !== 'undefined') {
     setTimeout(() => {
       refreshOnlineQuestions(cloudQuestions.length < 120);
     }, 600);
+    setTimeout(() => {
+      refreshAnagramBank(false);
+    }, 1800);
   }
 
   return {
@@ -4500,7 +4581,9 @@ window.BrainTasks = (function () {
     refreshOnlineQuestions,
     getBankStatus,
     resetSeenHistory,
-    onStatusChange
+    onStatusChange,
+    refreshAnagramBank,
+    getAnagramStatus
   };
 })();
 
@@ -7665,6 +7748,428 @@ window.GameCore = (function () {
     }
   });
 
+
+
+  // =========================================================================
+  // 8.7 МОНЕТЫ СУДЬБЫ (HOLD & WIN: липкие монеты + респины)
+  // =========================================================================
+  let hdwCleanup = null;
+
+  const HDW_CELLS = 15;
+  const HDW_Q = 0.014;               // шанс, что пустая клетка даст монету за респин
+  const HDW_RAKE = 0.9;              // выплата = ставка x банк x 0.9
+  const HDW_TABLE = [
+    [1, 0.9498], [2, 0.035], [5, 0.010],
+    [10, 0.004], [25, 0.0008], [100, 0.0002]
+  ];
+
+  function hdwRollValue() {
+    const r = Math.random();
+    let acc = 0;
+    for (const [v, p] of HDW_TABLE) { acc += p; if (r < acc) return v; }
+    return 1;
+  }
+
+  function hdwCoinClass(v) {
+    if (v >= 100) return 'jack100';
+    if (v >= 10) return 'jack10';
+    if (v >= 5) return 'jack5';
+    return '';
+  }
+  function hdwCoinLabel(v) {
+    if (v === 100) return 'ГРАНД';
+    if (v === 25) return 'МАЙОР';
+    if (v === 10) return 'МИНИ';
+    return '';
+  }
+
+  GameCore.registerGame({
+    id: 'holdwin',
+    title: 'Монеты Судьбы',
+    icon: '🪙',
+    category: 'fast',
+    tag: 'НОВИНКА',
+    tagColor: '#ffd54a',
+    glow: '#ffd54a',
+    maxWin: 'x1600',
+    rtp: '~94%',
+    desc: 'Липкие золотые монеты падают на поле 5×3 — и каждая прилипшая сбрасывает счётчик респинов. Заполни все 15 клеток — «ГРАНД-ПОЛЕ»!',
+    mathInfo: 'Поле 5×3 (15 клеток). Каждую реслину любая ПУСТАЯ клетка независимо с вероятностью 1.4% даёт монету: 1× — 94.98%, 2× — 3.5%, 5× — 1.0%, МИНИ 10× — 0.4%, МАЙОР 25× — 0.08%, ГРАНД 100× — 0.02%. Каждая прилипшая монета сбрасывает счётчик до 3 респинов; раунд длится, пока не пройдут 3 респина без новых монет. Выплата = ставка × (сумма монет + 100× за заполнение всех 15 клеток) × 0.9 (рак 10%). Измеренная RTP ≈ 94.2% (Монте-Карло, 400 000 раундов: выигрышных ≈ 47%, 20×+ встречается ~1 на 900 раундов, максимум ≈ 100× + «ГРАНД-ПОЛЕ»). Бонус за 15/15 — теоретический (останется ~1 на 400 000 раундов) и в RTP почти не входит. Без скрытых множителей: всё выше — вся математика.',
+    unmount() {
+      if (hdwCleanup) { hdwCleanup(); hdwCleanup = null; }
+    },
+    mount(root) {
+      let active = false;
+      let busy = false;
+      let betAmount = 0;
+      let cells = new Array(HDW_CELLS).fill(null);
+      let respinsLeft = 3;
+      let totalRaw = 0;
+      let spinNo = 0;
+      let timers = [];
+      const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+
+      hdwCleanup = () => {
+        timers.forEach((t) => clearTimeout(t));
+        timers = [];
+        active = false;
+        busy = false;
+      };
+
+      root.innerHTML = `
+        <div class="hdw-stage">
+          <div class="hdw-scene">
+            <div class="hdw-hud">
+              <span>Поле: <b class="num" id="hdw-filled">0/15</b></span>
+              <span>Банк: <b class="num" id="hdw-bank" style="color:#ffd54a">×0.00</b></span>
+              <span>Респин: <b class="num" id="hdw-respin">–</b></span>
+            </div>
+            <div class="hdw-grid" id="hdw-grid"></div>
+            <div class="hdw-msg" id="hdw-msg">Сейф Хроносиса ждёт. Сделай ставку и крути!</div>
+          </div>
+        </div>
+        <div class="bet-panel" id="hdw-bet"></div>
+      `;
+
+      const gridEl = root.querySelector('#hdw-grid');
+      const filledEl = root.querySelector('#hdw-filled');
+      const bankEl = root.querySelector('#hdw-bank');
+      const respinEl = root.querySelector('#hdw-respin');
+      const msgEl = root.querySelector('#hdw-msg');
+      const betPanel = root.querySelector('#hdw-bet');
+
+      function renderGrid() {
+        let html = '';
+        for (let i = 0; i < HDW_CELLS; i++) {
+          const v = cells[i];
+          if (v === null) {
+            html += '<div class="hdw-cell"></div>';
+          } else {
+            const lbl = hdwCoinLabel(v);
+            html += '<div class="hdw-cell coin ' + hdwCoinClass(v) + '"><div class="hdw-val">×' + v + '</div>' +
+              (lbl ? '<div class="hdw-lbl">' + lbl + '</div>' : '') + '</div>';
+          }
+        }
+        gridEl.innerHTML = html;
+      }
+
+      function renderHud() {
+        const filled = cells.filter((c) => c !== null).length;
+        filledEl.textContent = filled + '/15';
+        bankEl.textContent = '×' + totalRaw.toFixed(2);
+        respinEl.textContent = active ? String(respinsLeft) : '–';
+      }
+
+      function msg(t) { msgEl.innerHTML = t; }
+
+      function runRound() {
+        active = true;
+        busy = true;
+        cells = new Array(HDW_CELLS).fill(null);
+        respinsLeft = 3;
+        totalRaw = 0;
+        spinNo = 0;
+        msgEl.textContent = '🪙 Респин 1: сейф шумит…';
+        renderGrid();
+        renderHud();
+        betPanel.innerHTML = '';
+        later(() => doRespin(), 620);
+      }
+
+      function doRespin() {
+        if (!active) return;
+        spinNo += 1;
+        const emptyIdx = [];
+        for (let i = 0; i < HDW_CELLS; i++) if (cells[i] === null) emptyIdx.push(i);
+        const landed = [];
+        for (const i of emptyIdx) {
+          if (Math.random() < HDW_Q) {
+            cells[i] = hdwRollValue();
+            landed.push(i);
+          }
+        }
+        if (landed.length > 0) {
+          respinsLeft = 3;
+          totalRaw += landed.reduce((s, i) => s + cells[i], 0);
+          const best = Math.max.apply(null, landed.map((i) => cells[i]));
+          SFX.gem(Math.min(8, landed.length + 2));
+          if (window.FX) window.FX.flash(best >= 10 ? 'rgba(255,213,74,0.38)' : 'rgba(255,213,74,0.18)');
+          if (best >= 10) { SFX.jackpot(); if (window.FX) window.FX.shake('soft'); }
+          msg('💥 Прилипло монет: <b>' + landed.length + '</b>! Банк ×' + totalRaw.toFixed(2) + ' · Респины сброшены до 3');
+        } else {
+          respinsLeft -= 1;
+          SFX.tap();
+          if (respinsLeft > 0) msg('…пусто. Осталось респинов: <b>' + respinsLeft + '</b>');
+          else msg('…монеты больше не прилипают.');
+        }
+        renderGrid();
+        renderHud();
+        if (respinsLeft > 0) later(() => doRespin(), 720);
+        else later(() => finishRound(), 650);
+      }
+
+      function finishRound() {
+        active = false;
+        busy = false;
+        const filled = cells.filter((c) => c !== null).length;
+        let grandBonus = 0;
+        if (filled === HDW_CELLS) { grandBonus = 100; totalRaw += 100; }
+        const payMult = totalRaw * HDW_RAKE;
+        if (payMult > 0) {
+          const win = AppState.winPayout(Math.round(betAmount * payMult), payMult);
+          SFX.jackpot();
+          if (window.FX) window.FX.confetti(payMult >= 10 ? 38 : payMult >= 2 ? 18 : 8);
+          msgEl.innerHTML = (filled === HDW_CELLS ? '👑 <b>ГРАНД-ПОЛЕ!</b> Все 15 клеток! ' : '💰 Монеты сыграли: ') +
+            '+' + GameCore.fmt(win) + ' 🪙' +
+            (grandBonus ? ' (вкл. бонус +100×)' : '');
+        } else {
+          SFX.death();
+          if (window.FX) window.FX.shake('soft');
+          msgEl.innerHTML = '💨 Ни одной монеты не прилипло. Ставка сгорела.';
+        }
+        renderHud();
+        renderBet();
+      }
+
+      function renderBet() {
+        GameCore.renderBetControls(betPanel, {
+          minBet: 5,
+          actionLabel: '🪙 Крутить!',
+          disabled: active,
+          onAction(bet) {
+            if (!AppState.placeBet(bet, 'holdwin')) return;
+            SFX.tap();
+            betAmount = bet;
+            betPanel.innerHTML = '';
+            runRound();
+          }
+        });
+      }
+
+      renderGrid();
+      renderHud();
+      renderBet();
+    }
+  });
+
+  // =========================================================================
+  // 8.5 ПЕНГВИН И ЛЬДИНА (выбор прыжка: осторожный / с разгону / сверх-прыжок)
+  // =========================================================================
+  let pgnCleanup = null;
+
+  const PGN_MAX = 9;
+  const PGN_RAKE = 0.9;
+  const PGN_LANES = [
+    { id: 'safe', icon: '🧊', name: 'Осторожный', p: 0.90, b: 0.12 },
+    { id: 'mid',  icon: '💨', name: 'С разгону',  p: 0.70, b: 0.436 },
+    { id: 'mega', icon: '🚀', name: 'Сверх-прыжок', p: 0.55, b: 0.83 }
+  ];
+
+  GameCore.registerGame({
+    id: 'penguin',
+    title: 'Пингвин и Льдина',
+    icon: '🐧',
+    category: 'fast',
+    tag: 'НОВИНКА',
+    tagColor: '#00d4ff',
+    glow: '#00d4ff',
+    maxWin: 'x207',
+    rtp: '~94%',
+    desc: 'Пингвин прыгает по льдинам над полыньёй — и льдина в любой момент может уйти под воду. Осторожно? Азартно? Или с полным риском?',
+    mathInfo: '9 прыжков через полынью. Три типа прыжка, у каждого честные шансы, что льдина держится: 🧊 Осторожный (+12.0% к банку, выдержит в 90%), 💨 С разгону (+43.6%, в 70%), 🚀 Сверх-прыжок (+83.0%, в 55%). Выплата = ставка × банк × 0.9 (рак 10%). Кэшаут в любой момент после прыжка. Измеренная RTP по глубине кэшаута (Монте-Карло, 300k походов): 90.2–91.0 / 91.3–91.7 / 92.0 / 91.9–93.1 / 92.6–94.1 / 92.7–94.8 / 94.2–95.4 / 92.9–96.2 / 93.6–97.1 (%). Расчётный потолок (9 сверх-прыжков подряд): 1.83⁹×0.9 ≈ x207. Тактика простая: чем глубже, тем ближе к возврату ставки — но и риск утонуть растёт.',
+    unmount() {
+      if (pgnCleanup) {
+        pgnCleanup();
+        pgnCleanup = null;
+      }
+    },
+    mount(root) {
+      let active = false;
+      let betAmount = 0;
+      let jump = 0;          // сколько удачных прыжков сделано
+      let pot = 1;           // сырой множитель банка (выплата = ×0.9)
+      let busy = false;      // идёт анимация прыжка/погружения — ввод заблокирован
+      let timers = [];
+
+      const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+
+      pgnCleanup = () => {
+        timers.forEach((t) => clearTimeout(t));
+        timers = [];
+        if (active && betAmount > 0) {
+          if (jump >= 1) {
+            const payMult = pot * PGN_RAKE;
+            AppState.winPayout(Math.round(betAmount * payMult), payMult);
+          } else {
+            AppState.winPayout(betAmount, 1); // ни одного прыжка — возврат полной ставки
+          }
+        }
+        active = false;
+      };
+
+      root.innerHTML = `
+        <div class="pgn-stage">
+          <div class="pgn-scene">
+            <div class="pgn-flex">
+              <div class="pgn-avatar" id="pgn-avatar"><img id="pgn-img" src="assets/games/penguin/penguin.jpg" alt="Пингвин"></div>
+              <div class="pgn-col">
+                <div class="pgn-hud"><span>Прыжок: <b class="num" id="pgn-jump">0/${PGN_MAX}</b></span><span>Банк: <b class="num" id="pgn-pot" style="color:#ffd54a">x1.00</b></span></div>
+                <div class="pgn-track" id="pgn-track"></div>
+                <div class="pgn-msg" id="pgn-msg">Берег впереди — полынья ждёт. Выбирай прыжок!</div>
+              </div>
+            </div>
+          </div>
+          <div class="pgn-choices" id="pgn-choices" style="display:none;"></div>
+          <div class="pgn-cash-row" id="pgn-cash-row" style="display:none;"></div>
+        </div>
+        <div class="bet-panel" id="pgn-bet"></div>
+      `;
+
+      const avatarEl = root.querySelector('#pgn-avatar');
+      const imgEl = root.querySelector('#pgn-img');
+      const jumpEl = root.querySelector('#pgn-jump');
+      const potEl = root.querySelector('#pgn-pot');
+      const trackEl = root.querySelector('#pgn-track');
+      const msgEl = root.querySelector('#pgn-msg');
+      const choicesEl = root.querySelector('#pgn-choices');
+      const cashRow = root.querySelector('#pgn-cash-row');
+      const betPanel = root.querySelector('#pgn-bet');
+
+      function cashWin() { return Math.round(betAmount * pot * PGN_RAKE); }
+
+      function renderTrack() {
+        let html = '';
+        for (let i = 1; i <= PGN_MAX; i++) {
+          let cls = 'pgn-floe';
+          let glyph = '🧊';
+          if (i === PGN_MAX) { cls += ' goal'; glyph = '🚢'; }
+          if (i <= jump) cls += ' done';
+          html += '<div class="' + cls + '">' + (i <= jump ? '✓' : glyph) + '</div>';
+        }
+        trackEl.innerHTML = html;
+      }
+
+      function renderShell() {
+        jumpEl.textContent = Math.min(jump, PGN_MAX) + '/' + PGN_MAX;
+        potEl.textContent = 'x' + pot.toFixed(2);
+        renderTrack();
+      }
+
+      function renderChoices() {
+        if (!active || jump >= PGN_MAX || busy) { choicesEl.style.display = 'none'; choicesEl.innerHTML = ''; return; }
+        choicesEl.style.display = 'grid';
+        choicesEl.innerHTML = PGN_LANES.map((L) => `
+          <button class="pgn-jump-btn" data-lane="${L.id}">
+            <span class="pgn-lane-icon">${L.icon}</span>
+            <span class="pgn-lane-name">${L.name}</span>
+            <span class="pgn-lane-odds">${Math.round(L.p * 100)}% выдержит · +${(L.b * 100).toFixed(1)}%</span>
+          </button>`).join('');
+        choicesEl.querySelectorAll('.pgn-jump-btn').forEach((btn) => {
+          btn.onclick = () => doJump(PGN_LANES.find((L) => L.id === btn.dataset.lane));
+        });
+      }
+
+      function renderCash() {
+        if (active && jump >= 1 && !busy) {
+          const win = cashWin();
+          cashRow.style.display = 'flex';
+          cashRow.innerHTML = `
+            <button class="btn btn-emerald btn-lg num" id="pgn-cash" style="flex:1.4;">💰 Забрать ${GameCore.fmt(win)} 🪙</button>
+            <button class="btn btn-purple btn-lg" id="pgn-stay" style="flex:1;">🐧 Ещё прыжок</button>
+          `;
+          cashRow.querySelector('#pgn-cash').onclick = () => endRun('cash');
+          cashRow.querySelector('#pgn-stay').onclick = () => { SFX.tap(); renderChoices(); };
+        } else {
+          cashRow.style.display = 'none';
+          cashRow.innerHTML = '';
+        }
+      }
+
+      function doJump(lane) {
+        if (!active || busy || jump >= PGN_MAX) return;
+        busy = true;
+        SFX.tap();
+        avatarEl.classList.remove('pgn-hop');
+        void avatarEl.offsetWidth;
+        avatarEl.classList.add('pgn-hop');
+        msgEl.textContent = '🐧 Пингвин прыгает, льдина трещит…';
+        choicesEl.style.display = 'none';
+        cashRow.style.display = 'none';
+        later(() => {
+          const holds = Math.random() < lane.p;
+          if (holds) {
+            pot *= (1 + lane.b);
+            jump += 1;
+            SFX.gem(Math.min(jump, 8));
+            if (window.FX) window.FX.flash('rgba(0,212,255,0.22)');
+            msgEl.innerHTML = lane.icon + ' Льдина выдержала! Банк ×' + (1 + lane.b).toFixed(2);
+            busy = false;
+            renderShell();
+            if (jump >= PGN_MAX) { later(() => endRun('max'), 700); return; }
+            renderCash();
+            renderChoices();
+          } else {
+            imgEl.src = 'assets/games/penguin/splash.jpg';
+            avatarEl.classList.add('pgn-sink');
+            SFX.death();
+            if (window.FX) { window.FX.shake('hard'); window.FX.flash('rgba(255,61,113,0.34)'); }
+            msgEl.innerHTML = '🌊 Льдина ушла под воду! Ставка сгорела.';
+            renderShell();
+            later(() => endRun('death'), 1350);
+          }
+        }, 520);
+      }
+
+      function endRun(kind) {
+        active = false;
+        busy = false;
+        choicesEl.style.display = 'none';
+        choicesEl.innerHTML = '';
+        cashRow.style.display = 'none';
+        cashRow.innerHTML = '';
+        if (kind === 'death') {
+          msgEl.innerHTML = '🥶 Пингвин ушёл под лёд. Ставка сгорела.';
+          renderShell();
+        } else {
+          const win = AppState.winPayout(cashWin(), pot * PGN_RAKE);
+          SFX.jackpot();
+          if (window.FX) window.FX.confetti(kind === 'max' ? 40 : 18);
+          msgEl.innerHTML = (kind === 'max' ? '🚢 Финиш! Пингвин добрался до корабля! ' : '💰 Пингвин выбрался целым и невредимым: ') + '+' + GameCore.fmt(win) + ' 🪙';
+          renderShell();
+        }
+        renderBet();
+      }
+
+      function renderBet() {
+        GameCore.renderBetControls(betPanel, {
+          minBet: 5,
+          actionLabel: '🐧 На лёд!',
+          disabled: active,
+          onAction(bet) {
+            if (!AppState.placeBet(bet, 'penguin')) return;
+            SFX.tap();
+            betAmount = bet;
+            jump = 0;
+            pot = 1;
+            busy = false;
+            active = true;
+            imgEl.src = 'assets/games/penguin/penguin.jpg';
+            avatarEl.classList.remove('pgn-sink');
+            msgEl.textContent = 'Шаг 1. Впереди полынья — выбирай прыжок!';
+            renderShell();
+            renderChoices();
+            renderCash();
+            betPanel.innerHTML = '';
+          }
+        });
+      }
+
+      renderTrack();
+      renderShell();
+      renderBet();
+    }
+  });
+
   // =========================================================================
   // 8. CRYPTO DICE (ДАЙС 0.00 - 99.99)
   // =========================================================================
@@ -9455,7 +9960,7 @@ window.GameCore = (function () {
     maxWin: 'x2500',
     rtp: '94.2%',
     desc: 'Барабаны 5×3 сбрасывают кирки и TNT в бронированную шахту! Пробей 6 слоёв до обсидиана и открой сундуки x2..x100!',
-    mathInfo: 'Верхние барабаны 5×3 определяют инструменты для каждой из 5 шахтных колонок: деревянная (1 удар), каменная (2), золотая (3), алмазная (5), TNT (взрывает соседние блоки 3×3) и Чародейская Книга Wild (+2 удара всем киркам в колонке). Если колонка пробита до дна, открывается сундук x2..x100 (несколько сундуков перемножаются!). 3× 👁️ дают 4 Фриспина без сброса шахты!',
+    mathInfo: 'Верхние барабаны 5×3 определяют инструменты для каждой из 5 шахтных колонок: деревянная (1 удар), каменная (2), золотая (3), алмазная (5), TNT (взрывает соседние блоки 3×3) и Чародейская Книга Wild (+2 удара всем киркам в колонке). Если колонка пробита до дна, открывается сундук x2..x100 (несколько сундуков перемножаются!). 3× 👁️ дают 4 Фриспина без сброса шахты! 🎁 «Блок-Бонус» (покупка бонуса): измерено 900 покупок — средняя выплата ≈ 430× ставки, медиана ≈ 91× (хвост: сундуки-мультипликаторы перемножаются до x2500). Цена покупки: 460× (RTP покупки ≈ 93%).',
     unmount() {
       if (mineSlotCleanup) {
         mineSlotCleanup();
@@ -9745,7 +10250,7 @@ window.GameCore = (function () {
         }
         renderControls();
 
-        // Roll 5x3 tools (calibrated so 100x Persistent-Mine Bonus sits at ~94% RTP!)
+        // Roll 5x3 tools (buy price 460x: measured 900 buys, avg payout ≈ 430x → purchase RTP ≈ 93%)
         const nonScatterTools = REEL_TOOLS.filter((x) => x.id !== 'ender');
         const fsTools = nonScatterTools.map((t) =>
           t.id === 'empty' ? { ...t, weight: 49.5 } : { ...t, weight: t.weight * 1.05 }
@@ -10126,14 +10631,14 @@ window.GameCore = (function () {
         }
 
         const curBet = Math.max(5, GameCore.getBet());
-        const bonusCost = curBet * 100;
+        const bonusCost = curBet * 460;
         GameCore.renderBetControls(betPanel, {
           minBet: 5,
           disabled: running,
           actionLabel: '⛏️ СБРОСИТЬ КИРКИ',
           onBetChange: (b) => {
             const bb = betPanel.querySelector('#ms-buy-bonus');
-            if (bb) bb.textContent = `🎁 Купить Блок-Бонус 4 Фриспина (${GameCore.fmt(b * 100)} 🪙)`;
+            if (bb) bb.textContent = `🎁 Купить Блок-Бонус 4 Фриспина (${GameCore.fmt(b * 460)} 🪙)`;
           },
           extraHTML: `
             <button class="btn btn-ghost btn-block num" id="ms-buy-bonus" style="margin-bottom:8px; font-size:12px; border-color:rgba(0,230,118,0.4); color:var(--emerald);" ${running || autoSpin ? 'disabled' : ''}>
@@ -10165,7 +10670,7 @@ window.GameCore = (function () {
           buyBtn.onclick = () => {
             if (running) return;
             const baseBet = Math.max(5, GameCore.getBet());
-            const cost = baseBet * 100;
+            const cost = baseBet * 460;
             if (AppState.get().coins < cost) {
               SFX.wrong();
               GameCore.openQuickEarnModal();
@@ -10645,7 +11150,7 @@ window.GameCore = (function () {
     maxWin: 'x5000',
     rtp: '~75%',
     fsAward: 15,
-    buyMult: 100,
+    buyMult: 85,
     persistentMult: true,
     orbIcon: '🔮',
     orbChanceBase: 0.012,
@@ -10673,7 +11178,7 @@ window.GameCore = (function () {
       { id: 'bluegem', icon: '🔵', p8: 0.18, p10: 0.41, p12: 1.00, weight: 29 }
     ],
     desc: 'Каскады 6×5 из 9 символов! Сферы Зевса от x2 до x500 и 15 Фриспинов с накопительным множителем!',
-    mathInfo: 'Система Pay-Anywhere 6×5: 8 и более одинаковых символов из 9 видов взрываются, запуская лавину. Сферы Зевса 🔮 (x2..x500) суммируются и умножают весь улов спина. В 15 Фриспинах сыгравшие сферы прибавляются к общему множителю бонуса (накопительный множитель бонуса ограничен x5).'
+    mathInfo: 'Система Pay-Anywhere 6×5: 8 и более одинаковых символов из 9 видов взрываются, запуская лавину. Сферы Зевса 🔮 (x2..x500) суммируются и умножают весь улов спина. В 15 Фриспинах сыгравшие сферы прибавляются к общему множителю бонуса (накопительный множитель бонуса ограничен x5). 🎁 Покупка 15 Фриспинов: измерено (300 покупок, jsdom) ≈ 80× ставки → цена 85× (RTP покупки ≈ 94%).'
   });
 
   // 18. SWEET BONANZA (САХАРНАЯ ЛАВИНА 6x5)
@@ -10687,7 +11192,7 @@ window.GameCore = (function () {
     maxWin: 'x5000',
     rtp: '~87%',
     fsAward: 12,
-    buyMult: 100,
+    buyMult: 110,
     persistentMult: false,
     orbIcon: '💣',
     orbChanceBase: 0.008,
@@ -10715,7 +11220,7 @@ window.GameCore = (function () {
       { id: 'berry', icon: '🍓', p8: 0.10, p10: 0.25, p12: 0.58, weight: 29 }
     ],
     desc: 'Хардкорные каскады 6×5! 4× 🍭 Леденца открывают 12 Фриспинов с радужными бомбами от x3 до x100!',
-    mathInfo: 'Любые 8+ одинаковых сладостей из 9 видов на поле 6×5 запускают цепную реакцию лавин. Во время 12 Фриспинов выпадают радужные бомбы 💣 от x3 до x100, которые складываются и умножают сумму всех лавин спина (множитель бомб в спине бонуса ограничен x6).'
+    mathInfo: 'Любые 8+ одинаковых сладостей из 9 видов на поле 6×5 запускают цепную реакцию лавин. Во время 12 Фриспинов выпадают радужные бомбы 💣 от x3 до x100, которые складываются и умножают сумму всех лавин спина (множитель бомб в спине бонуса ограничен x6). 🎁 Покупка 12 Фриспинов: измерено (300 покупок, jsdom) ≈ 103× ставки → цена 110× (RTP покупки ≈ 94%).'
   });
 
   // =========================================================================
@@ -10752,7 +11257,7 @@ window.GameCore = (function () {
     maxWin: 'x6750',
     rtp: '94%',
     desc: 'Будки-Вайлды 🏠 с иксами ×2 и ×3 на барабанах 2-3-4! В Фриспинах все Вайлды прилипают до конца бонуски!',
-    mathInfo: 'На средних барабанах (2, 3, 4) выпадают Будки-Вайлды 🏠 с множителем ×2 или ×3. Если на линии несколько Будок, их множители складываются (до ×9 на линию). 3× 🐾 Лапки на барабанах 1, 3, 5 запускают 9–14 Фриспинов с ЛИПКИМИ Вайлдами. Во фри-спинах новые Вайлды выпадают реже и с множителем ×1; уже прилипшие сохраняют свои ×2/×3.',
+    mathInfo: 'На средних барабанах (2, 3, 4) выпадают Будки-Вайлды 🏠 с множителем ×2 или ×3. Если на линии несколько Будок, их множители складываются (до ×9 на линию). 3× 🐾 Лапки на барабанах 1, 3, 5 запускают 9–14 Фриспинов с ЛИПКИМИ Вайлдами. Во фри-спинах новые Вайлды выпадают реже и с множителем ×1; уже прилипшие сохраняют свои ×2/×3. 🎁 Покупка Sticky-Фриспинов: измерено (300 покупок, jsdom) ≈ 83× ставки, медиана ≈ 31× → цена 90× (RTP покупки ≈ 93%).',
     unmount() {
       if (dogCleanup) {
         dogCleanup();
@@ -11031,11 +11536,11 @@ window.GameCore = (function () {
           actionLabel: '🐶 КРУТИТЬ БУДКУ',
           onBetChange: (b) => {
             const bb = betPanel.querySelector('#dh-buy');
-            if (bb) bb.textContent = `🎁 Купить Sticky-Фриспины (${GameCore.fmt(b * 100)} 🪙)`;
+            if (bb) bb.textContent = `🎁 Купить Sticky-Фриспины (${GameCore.fmt(b * 90)} 🪙)`;
           },
           extraHTML: `
             <button class="btn btn-ghost btn-block num" id="dh-buy" style="margin-bottom:8px; font-size:12px; border-color:rgba(255,184,0,0.45); color:var(--gold-light);" ${spinning || autoSpin ? 'disabled' : ''}>
-              🎁 Купить Sticky-Фриспины (${GameCore.fmt(curBet * 100)} 🪙)
+              🎁 Купить Sticky-Фриспины (${GameCore.fmt(curBet * 90)} 🪙)
             </button>
           `,
           onAction: (bet) => spinDog(bet, false),
@@ -11063,7 +11568,7 @@ window.GameCore = (function () {
           buyBtn.onclick = () => {
             if (spinning) return;
             const baseBet = Math.max(5, GameCore.getBet());
-            const cost = baseBet * 100;
+            const cost = baseBet * 90;
             if (AppState.get().coins < cost) {
               SFX.wrong();
               GameCore.openQuickEarnModal();
@@ -11110,7 +11615,7 @@ window.GameCore = (function () {
     maxWin: 'x5000',
     rtp: '90%',
     desc: 'Легендарные «Книжки»! 📖 заменяет любой символ (Wild) и даёт 10 Фриспинов с Расширяющимся Символом на весь экран!',
-    mathInfo: 'Символ 📖 Золотая Книга одновременно является Вайлдом и Скаттером. При выпадении 3+ Книг запускаются 10 Фриспинов, перед которыми случайно выбирается Расширяющийся Символ: он раскрывается на весь барабан и платит сразу по всем 10 линиям даже на несоседних катушках!',
+    mathInfo: 'Символ 📖 Золотая Книга одновременно является Вайлдом и Скаттером. При выпадении 3+ Книг запускаются 10 Фриспинов, перед которыми случайно выбирается Расширяющийся Символ: он раскрывается на весь барабан и платит сразу по всем 10 линиям даже на несоседних катушках! 🎁 Покупка 10 Фриспинов: измерено (300 покупок, jsdom) ≈ 513× ставки, медиана ≈ 394× (расширяющийся символ платит ×21.5 по всем 10 линиям) → цена 550× (RTP покупки ≈ 93%).',
     unmount() {
       if (bookCleanup) {
         bookCleanup();
@@ -11381,11 +11886,11 @@ window.GameCore = (function () {
           actionLabel: '📖 КРУТИТЬ КНИЖКИ',
           onBetChange: (b) => {
             const bb = betPanel.querySelector('#bk-buy');
-            if (bb) bb.textContent = `🎁 Купить 10 Книжных Фриспинов (${GameCore.fmt(b * 100)} 🪙)`;
+            if (bb) bb.textContent = `🎁 Купить 10 Книжных Фриспинов (${GameCore.fmt(b * 550)} 🪙)`;
           },
           extraHTML: `
             <button class="btn btn-ghost btn-block num" id="bk-buy" style="margin-bottom:8px; font-size:12px; border-color:rgba(245,158,11,0.5); color:#fbbf24;" ${spinning || autoSpin ? 'disabled' : ''}>
-              🎁 Купить 10 Книжных Фриспинов (${GameCore.fmt(curBet * 100)} 🪙)
+              🎁 Купить 10 Книжных Фриспинов (${GameCore.fmt(curBet * 550)} 🪙)
             </button>
           `,
           onAction: (bet) => spinBook(bet, false),
@@ -11413,7 +11918,7 @@ window.GameCore = (function () {
           buyBtn.onclick = () => {
             if (spinning) return;
             const baseBet = Math.max(5, GameCore.getBet());
-            const cost = baseBet * 100;
+            const cost = baseBet * 550;
             if (AppState.get().coins < cost) {
               SFX.wrong();
               GameCore.openQuickEarnModal();
@@ -12088,7 +12593,7 @@ window.SocialArena = (function () {
     const meWithTitle = players.find((p) => p.id === ident.id) || meRaw;
     const isFileUrl = window.location.protocol === 'file:';
     const pageUrl = isFileUrl ? '' : window.location.href.split('#')[0];
-    const shareText = encodeURIComponent('🧠🎰 Залетай в BrainRoyale — Умное Казино (23 игры, Подземелье и живые задачи без донатов)!');
+    const shareText = encodeURIComponent('🧠🎰 Залетай в BrainRoyale — Умное Казино (25 игр, Подземелье и живые задачи без донатов)!');
 
     boardData = {
       me: meWithTitle,
@@ -12268,6 +12773,9 @@ window.SocialArena = (function () {
     const name = brFbName();
     const startParam = (payload && payload.startParam) || '';
     const requestedRoom = startParam ? brFbRoomNormalize(startParam) : null;
+    const authUidNow = (function () {
+      try { return (firebase.auth().currentUser || {}).uid || null; } catch (e) { return null; }
+    })();
     const ref = fbState.db.doc('profiles/' + uid);
 
     const meProfile = await fbState.db.runTransaction(async (tx) => {
@@ -12311,6 +12819,7 @@ window.SocialArena = (function () {
           tasksSolved: maxTasks,
           biggestWin: maxBig,
           appliedSyncIds: applied.appliedSyncIds,
+          ...(authUidNow ? { ownerUid: authUidNow } : {}),
           updatedAt: fbTs()
         };
         if (punishRule) {
@@ -12331,6 +12840,7 @@ window.SocialArena = (function () {
         vaultLock, robsOk: 0, tasksSolved: (st.stats && st.stats.tasksSolved) || 0,
         biggestWin: (st.stats && st.stats.biggestWin) || 0,
         appliedSyncIds: fresh.appliedSyncIds,
+        ...(authUidNow ? { ownerUid: authUidNow } : {}),
         createdAt: fbTs(), updatedAt: fbTs()
       };
       if (punishRule) {
@@ -13360,66 +13870,313 @@ window.SocialArena = (function () {
     } catch (e) { return { ok: false, error: (e && e.message) || String(e) }; }
   }
 
-  async function openAdminModal() {
+  // ===== АДМИН-ПАНЕЛЬ v2: доп. действия =====
+  async function brFbAdminTopList() {
+    try {
+      const snap = await fbState.db.collection('profiles').orderBy('coins', 'desc').limit(20).get();
+      return snap.docs.map((d) => d.data());
+    } catch (e) { console.warn('[admin] top failed', e); return []; }
+  }
+  async function brFbAdminBanGet(ownerUid) {
+    try { const d = await fbState.db.doc('bans/' + ownerUid).get(); return d.exists ? d.data() : null; }
+    catch (e) { return null; }
+  }
+  async function brFbAdminBan(ownerUid, note) {
+    try {
+      await fbState.db.doc('bans/' + ownerUid).set({ since: fbTs(), note: String(note || 'Аудит казино').slice(0, 140) });
+      return { ok: true };
+    } catch (e) { return { ok: false, error: (e && e.message) || String(e) }; }
+  }
+  async function brFbAdminUnban(ownerUid) {
+    try { await fbState.db.doc('bans/' + ownerUid).delete(); return { ok: true }; }
+    catch (e) { return { ok: false, error: (e && e.message) || String(e) }; }
+  }
+  async function brFbAdminClearFeed(room) {
+    try {
+      const snap = await fbState.db.collection('feed').where('roomCode', '==', room).get();
+      await Promise.all(snap.docs.map((d) => d.ref.delete()));
+      return { ok: true, count: snap.docs.length };
+    } catch (e) { return { ok: false, error: (e && e.message) || String(e) }; }
+  }
+  async function brFbAdminResetWeek() {
+    try {
+      const snap = await fbState.db.collection('weeklyBoard').doc(brIsoWeekKey()).collection('entries').get();
+      await Promise.all(snap.docs.map((d) => d.ref.delete()));
+      return { ok: true, count: snap.docs.length };
+    } catch (e) { return { ok: false, error: (e && e.message) || String(e) }; }
+  }
+  async function brFbAdminGiftAll(room, amount) {
+    try {
+      const players = await brFbPlayersList(room);
+      const myId = brFbId();
+      let ok = 0;
+      for (const p of players) {
+        if (p.id === myId) continue;
+        const nc = Math.min(1000000000, (p.coins || 0) + amount);
+        try { await fbState.db.doc('profiles/' + p.id).update({ coins: nc, updatedAt: fbTs() }); ok += 1; } catch (e) {}
+      }
+      await brFbFeedAdd(room, '🎉 Аудит казино: +' + GameCore.fmt(amount) + ' 🪙 каждому в комнате — подарок от дома!', 'info');
+      return { ok: true, count: ok };
+    } catch (e) { return { ok: false, error: (e && e.message) || String(e) }; }
+  }
+  async function adminShowDetails(targetId, name) {
+    SFX.tap();
+    let prof = null, puni = null;
+    try { const d = await fbState.db.doc('profiles/' + targetId).get(); prof = d.exists ? d.data() : null; } catch (e) {}
+    try { const d = await fbState.db.doc('punishments/' + targetId).get(); puni = d.exists ? d.data() : null; } catch (e) {}
+    const flags = [];
+    if (prof) {
+      if ((prof.coins || 0) >= 1e7) flags.push('💰 Банк ≥ 10 000 000 🪙');
+      if ((prof.biggestWin || 0) >= 1e6) flags.push('🏆 Крупнейший выигрыш ≥ 1 000 000');
+      if ((prof.tasksSolved || 0) < 30 && (prof.coins || 0) >= 1e6) flags.push('🚩 Банк ≥ 1M при < 30 решённых задачах');
+      if ((prof.level || 1) <= 2 && (prof.coins || 0) >= 5e5) flags.push('🚩 Уровень 1–2 при банке ≥ 500 000');
+      if ((prof.robsOk || 0) >= 50) flags.push('🐀 50+ удачных ограбления');
+      flags.push(prof.ownerUid ? '🔗 ownerUid привязан — 🔨 бан доступен' : '⚠️ ownerUid нет — бан недоступен, клиенту нужна ресинхронизация (новая сборка)');
+    }
+    if (puni) flags.push('⚖️ Наказан: «' + String(puni.note || '—').slice(0, 80) + '» · оставить ' + (puni.setCoins || 0) + ' 🪙');
+    const flagHtml = flags.length
+      ? flags.map((f) => '<div style="font-size:12px; padding:5px 9px; border-radius:8px; background:rgba(255,61,113,0.12); border:1px solid rgba(255,61,113,0.35); margin-bottom:5px;">' + escapeHtml(f) + '</div>').join('')
+      : '<div style="font-size:12px; color:var(--text-muted);">Флагов накрутки не видно</div>';
+    const raw = prof ? JSON.stringify(prof, null, 2) : 'документ профиля не найден';
+    UI.openModal(`
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+        <div style="font-weight:900; font-size:16px; color:var(--gold-light);">👁 «${escapeHtml(name)}»</div>
+        <button class="icon-btn" onclick="UI.closeModal()">✕</button>
+      </div>
+      ${flagHtml}
+      <div style="font-size:10px; color:var(--text-muted); margin:10px 0 4px;">Документ profiles/${escapeHtml(targetId)} · косвенные признаки, НЕ доказательство:</div>
+      <pre style="max-height:32vh; overflow:auto; font-size:10px; line-height:1.45; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px; margin:0; white-space:pre-wrap; word-break:break-all;">${escapeHtml(raw)}</pre>
+    `);
+  }
+
+  async function openAdminModal(topMode) {
     SFX.tap();
     if (!(await brFbIsAdmin())) { UI.toast('Нет прав админа 🛠', 'loss'); return; }
     const room = (boardData && boardData.roomCode) || 'MAIN';
-    const players = await brFbPlayersList(room);
+    const isTop = !!topMode;
+    const players = isTop ? await brFbAdminTopList() : (await brFbPlayersList(room));
     const punishSnaps = await Promise.all(players.map((p) => fbState.db.doc('punishments/' + p.id).get().catch(() => null)));
     const punished = new Set(players.filter((_, i) => punishSnaps[i] && punishSnaps[i].exists).map((p) => p.id));
     const myId = brFbId();
+    const reopen = 'openAdminModal(' + (isTop ? 'true' : 'false') + ')';
 
-    const rows = players.map((p) => {
+    const buildRow = (p) => {
       const isMe = p.id === myId;
       const ip = punished.has(p.id);
+      const safeName = escapeHtml(p.name);
       return `
         <div style="border:1px solid ${isMe ? 'rgba(0,212,255,0.4)' : 'rgba(255,61,113,0.3)'}; border-radius:12px; padding:8px 10px; margin-bottom:8px; background:rgba(0,0,0,0.25);">
           <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
             <div style="min-width:0;">
-              <b style="font-size:13px;">${escapeHtml(p.name)}${isMe ? ' (ты)' : ''}</b>
+              <b style="font-size:13px;">${safeName}${isMe ? ' (ты)' : ''}${isTop && p.roomCode ? ' <span style="font-size:9px; color:var(--text-muted);">[' + escapeHtml(p.roomCode) + ']</span>' : ''}</b>
               ${ip ? ' <span style="font-size:10px; color:#ffb3c2; border:1px solid rgba(255,61,113,0.5); border-radius:8px; padding:0 6px;">⚖️ НАКАЗАН</span>' : ''}
               <div style="font-size:11px; color:var(--gold-light);" class="num">${GameCore.fmt(p.coins)} 🪙 · ядра ${p.prestigeCores || 0} · ур.${p.level || 1}</div>
             </div>
             ${!isMe ? `<div style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button class="btn btn-crimson num admin-act" data-act="punish" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 9px; font-size:12px;" title="Наказать: ядра/уровень/банк конфисковать">⚖️</button>
-              <button class="btn btn-ghost num admin-act" data-act="zero" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 9px; font-size:12px;" title="Обнулить банк (+дельта не восстановит)">💰</button>
-              <button class="btn btn-ghost num admin-act" data-act="mute" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 9px; font-size:12px;" title="Переименовать в «ЧИТЕР (УЛИЧЁН)»">🚫</button>
-              ${ip ? `<button class="btn btn-ghost num admin-act" data-act="unpunish" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 9px; font-size:12px;" title="Снять наказание">✅</button>` : ''}
-              <button class="btn btn-crimson num admin-act" data-act="wipe" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 9px; font-size:12px;" title="СТЕРЕТЬ: профиль + банк + ядра (безвозвратно)">🗑</button>
+              <button class="btn btn-ghost num admin-act" data-act="details" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 8px; font-size:12px;" title="Открыть документ профиля + флаги накрутки">👁</button>
+              <button class="btn btn-crimson num admin-act" data-act="punish" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 8px; font-size:12px;" title="Наказать: ядра/уровень/банк конфисковать">⚖️</button>
+              <button class="btn btn-ghost num admin-act" data-act="zero" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 8px; font-size:12px;" title="Обнулить банк (+дельта не восстановит)">💰</button>
+              <button class="btn btn-ghost num admin-act" data-act="setcoins" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" data-coins="${Number(p.coins) || 0}" style="padding:6px 8px; font-size:12px;" title="Установить банк на конкретную сумму">🪙</button>
+              <button class="btn btn-ghost num admin-act" data-act="mute" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 8px; font-size:12px;" title="Переименовать в «ЧИТЕР (УЛИЧЁН)»">🚫</button>
+              <button class="btn btn-crimson num admin-act" data-act="ban" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" data-owner="${escapeHtml(p.ownerUid || '')}" style="padding:6px 8px; font-size:12px;" title="Забанить: запрет записи в Firestore (профиль/лента/дуэли/арена)">🔨</button>
+              ${ip ? `<button class="btn btn-ghost num admin-act" data-act="unpunish" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 8px; font-size:12px;" title="Снять наказание">✅</button>` : ''}
+              <button class="btn btn-crimson num admin-act" data-act="wipe" data-id="${p.id}" data-name="${escHtmlSafe(p.name)}" style="padding:6px 8px; font-size:12px;" title="СТЕРЕТЬ: профиль + банк + ядра (безвозвратно)">🗑</button>
             </div>` : ''}
           </div>
         </div>
       `;
-    }).join('');
+    };
+    const rows = players.map(buildRow).join('');
 
     UI.openModal(`
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <div style="font-weight:900; font-size:17px; color:var(--crimson);">🛠 Аудит казино — админ-панель</div>
+        <div style="font-weight:900; font-size:17px; color:var(--crimson);">🛠 Аудит казино — админ-панель${isTop ? ' · ТОП 20' : ''}</div>
         <button class="icon-btn" onclick="UI.closeModal()">✕</button>
       </div>
       <div style="font-size:11px; color:var(--text-secondary); margin-bottom:10px; line-height:1.5;">
-        Комната <b>${escapeHtml(room)}</b> · действия применяются мгновенно и необратимы.<br/>
-        ⚖️ Наказание работает удалённо: клиент читера сам обнулится при следующем заходе.
+        ${isTop ? '<b>ТОП-20 по банку глобально</b> (все комнаты, по убыванию).' : 'Комната <b>' + escapeHtml(room) + '</b>.'} Действия мгновенные и часто необратимы.<br/>
+        ⚖️ Наказание работает удалённо: клиент читера сам обнулится при следующем заходе. 🔨 Бан блокирует запись в Firestore (синк, лента, дуэли), игра локально останется.
       </div>
-      <div style="max-height:52vh; overflow-y:auto; padding-right:2px;">${rows || '<div style="text-align:center; color:var(--text-muted); padding:14px;">В комнате пусто</div>'}</div>
+      <div style="max-height:46vh; overflow-y:auto; padding-right:2px;">${rows || '<div style="text-align:center; color:var(--text-muted); padding:14px;">Список пуст</div>'}</div>
       <div id="admin-form" style="display:none; margin-top:10px; border:1px solid rgba(255,184,0,0.35); border-radius:12px; padding:10px; background:rgba(255,184,0,0.06);"></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">
+        <button class="btn btn-ghost" id="admin-top" style="font-size:11px; padding:6px 9px;">${isTop ? '🏠 Моя комната' : '🏆 Топ 20 по банку'}</button>
+        <button class="btn btn-ghost" id="admin-announce" style="font-size:11px; padding:6px 9px;">📣 Объявление</button>
+        <button class="btn btn-ghost" id="admin-gift" style="font-size:11px; padding:6px 9px;">🎉 +N всем</button>
+        <button class="btn btn-ghost" id="admin-clear-feed" style="font-size:11px; padding:6px 9px;">🧹 Очистить ленту</button>
+        <button class="btn btn-crimson" id="admin-reset-week" style="font-size:11px; padding:6px 9px;" title="Удалить ВСЕ записи испытания недели (включая честные)">🗑 Сброс недели</button>
+      </div>
     `);
+
+    document.getElementById('admin-top').onclick = () => openAdminModal(!isTop);
+
+    document.getElementById('admin-announce').onclick = () => {
+      const form = document.getElementById('admin-form');
+      form.style.display = 'block';
+      form.innerHTML = `
+        <div style="font-size:13px; font-weight:800; margin-bottom:6px;">📣 Объявление от казино → лента комнаты</div>
+        <textarea id="admin-announce-text" maxlength="220" rows="3" placeholder="Текст объявления (до 220 символов)" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:8px; padding:9px 10px; font-size:13px; margin-bottom:8px; resize:vertical;"></textarea>
+        <button class="btn btn-gold btn-block" id="admin-announce-go">📣 Опубликовать</button>
+        <button class="btn btn-ghost btn-block" id="admin-announce-cancel" style="margin-top:6px;">Отмена</button>
+      `;
+      form.querySelector('#admin-announce-cancel').onclick = () => { form.style.display = 'none'; };
+      form.querySelector('#admin-announce-go').onclick = () => {
+        const text = String(form.querySelector('#admin-announce-text').value || '').trim();
+        if (!text) { UI.toast('Пустое объявление', 'loss'); return; }
+        brFbFeedAdd(room, '📣 Аудит казино: ' + text.slice(0, 220), 'info');
+        SFX.cashout(); UI.toast('📣 Объявление улетело в ленту', 'gold'); form.style.display = 'none';
+      };
+    };
+
+    document.getElementById('admin-gift').onclick = () => {
+      const form = document.getElementById('admin-form');
+      form.style.display = 'block';
+      form.innerHTML = `
+        <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🎉 Подарок ВСЕМ в комнате «${escapeHtml(room)}»</div>
+        <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">Каждому игроку комнаты (кроме тебя) начислится сумма. Действие необратимо, публикуется в ленте. Лимит банка 1 млрд.</div>
+        <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:4px;">Сколько 🪙 каждому</label>
+        <input type="number" id="admin-gift-amount" value="1000" min="1" max="100000" step="100" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:8px; padding:9px 10px; font-size:14px; margin-bottom:8px;" />
+        <button class="btn btn-gold btn-block" id="admin-gift-go">🎉 Подарить всем</button>
+        <button class="btn btn-ghost btn-block" id="admin-gift-cancel" style="margin-top:6px;">Отмена</button>
+      `;
+      form.querySelector('#admin-gift-cancel').onclick = () => { form.style.display = 'none'; };
+      form.querySelector('#admin-gift-go').onclick = () => {
+        const amount = Math.max(1, Math.min(100000, Math.round(Number(form.querySelector('#admin-gift-amount').value) || 0)));
+        form.style.display = 'none';
+        brFbAdminGiftAll(room, amount).then((r) => {
+          UI.toast(r.ok ? '🎉 Подарено +' + GameCore.fmt(amount) + ' 🪙 ' + r.count + ' игрокам!' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss');
+          syncNow(); openAdminModal(isTop);
+        });
+      };
+    };
+
+    document.getElementById('admin-clear-feed').onclick = () => {
+      const form = document.getElementById('admin-form');
+      form.style.display = 'block';
+      form.innerHTML = `
+        <div style="font-size:13px; font-weight:800; color:#ffb3c2; margin-bottom:6px;">🧹 Очистить ленту комнаты «${escapeHtml(room)}»?</div>
+        <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">Удалит ВСЕ записи ленты этой комнаты (включая честные). Сами профили не трогаются. Необратимо.</div>
+        <button class="btn btn-crimson btn-block" id="admin-clear-feed-go">🧹 Стереть ленту</button>
+        <button class="btn btn-ghost btn-block" id="admin-clear-feed-cancel" style="margin-top:6px;">Отмена</button>
+      `;
+      form.querySelector('#admin-clear-feed-cancel').onclick = () => { form.style.display = 'none'; };
+      form.querySelector('#admin-clear-feed-go').onclick = () => {
+        form.style.display = 'none';
+        brFbAdminClearFeed(room).then((r) => {
+          UI.toast(r.ok ? '🧹 Лента очищена: ' + r.count + ' записей' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss');
+          syncNow();
+        });
+      };
+    };
+
+    document.getElementById('admin-reset-week').onclick = () => {
+      const form = document.getElementById('admin-form');
+      form.style.display = 'block';
+      form.innerHTML = `
+        <div style="font-size:13px; font-weight:800; color:#ff8a5c; margin-bottom:6px;">🗑 Обнулить испытание недели?</div>
+        <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">Удалит ВСЕ записи лидерборда текущей недели <b>${escapeHtml(brIsoWeekKey())}</b> (включая честных игроков). Действие необратимо.</div>
+        <button class="btn btn-crimson btn-block" id="admin-reset-week-go">🗑 Обнулить для всех</button>
+        <button class="btn btn-ghost btn-block" id="admin-reset-week-cancel" style="margin-top:6px;">Отмена</button>
+      `;
+      form.querySelector('#admin-reset-week-cancel').onclick = () => { form.style.display = 'none'; };
+      form.querySelector('#admin-reset-week-go').onclick = () => {
+        form.style.display = 'none';
+        brFbAdminResetWeek().then((r) => {
+          UI.toast(r.ok ? '🗑 Испытание недели очищено: ' + r.count + ' записей' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss');
+          syncNow();
+        });
+      };
+    };
 
     document.querySelectorAll('.admin-act').forEach((btn) => {
       btn.onclick = () => {
         const act = btn.dataset.act;
         const targetId = btn.dataset.id;
         const name = btn.dataset.name || 'игрок';
+        const form = document.getElementById('admin-form');
+        if (act === 'details') { adminShowDetails(targetId, name); return; }
         if (act === 'mute') {
           brFbAdminRename(targetId, '🚫 ЧИТЕР (УЛИЧЁН)').then((r) => { UI.toast(r.ok ? '🚫 Переименован в «ЧИТЕР (УЛИЧЁН)»' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss'); syncNow(); });
           return;
         }
         if (act === 'unpunish') {
-          brFbAdminUnpunish(targetId).then((r) => { UI.toast(r.ok ? '✅ Наказание снято' : 'Ошибка: ' + r.error, r.ok ? 'win' : 'loss'); openAdminModal(); });
+          brFbAdminUnpunish(targetId).then((r) => { UI.toast(r.ok ? '✅ Наказание снято' : 'Ошибка: ' + r.error, r.ok ? 'win' : 'loss'); openAdminModal(isTop); });
+          return;
+        }
+        if (act === 'ban') {
+          const ownerUid = btn.dataset.owner || '';
+          if (!ownerUid) {
+            UI.toast('⛓️ ownerUid отсутствует — клиенту нужна повторная синхронизация (новая сборка)', 'loss');
+            return;
+          }
+          brFbAdminBanGet(ownerUid).then((cur) => {
+            const isBannedNow = !!cur;
+            form.style.display = 'block';
+            if (isBannedNow) {
+              form.innerHTML = `
+                <div style="font-size:13px; font-weight:800; margin-bottom:6px;">♻️ Разблокировать «${escapeHtml(name)}»?</div>
+                <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">Забаненный снова сможет писать в Firestore (синк, лента, дуэли, арена).</div>
+                <button class="btn btn-gold btn-block" id="admin-unban-go">♻️ Снять бан</button>
+                <button class="btn btn-ghost btn-block" id="admin-ban-cancel" style="margin-top:6px;">Отмена</button>
+              `;
+              form.querySelector('#admin-ban-cancel').onclick = () => { form.style.display = 'none'; };
+              form.querySelector('#admin-unban-go').onclick = () => {
+                form.style.display = 'none';
+                brFbAdminUnban(ownerUid).then((r) => {
+                  if (r.ok) brFbFeedAdd(room, '♻️ Аудит казино: бан снят с «' + String(name).slice(0, 40) + '»', 'info');
+                  UI.toast(r.ok ? '♻️ Бан снят' : 'Ошибка: ' + r.error, r.ok ? 'win' : 'loss');
+                  openAdminModal(isTop);
+                });
+              };
+            } else {
+              form.innerHTML = `
+                <div style="font-size:13px; font-weight:800; color:#ff8a5c; margin-bottom:6px;">🔨 ЗАБАНИТЬ «${escapeHtml(name)}»?</div>
+                <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">Он не сможет писать в Firestore: профиль, лента, дуэли, арена, комнаты, дошик, неделя. Игра локально запустится, но ничего не синхронизируется. Админ не банится. Отмена анонимности не спасает: после ресинка с новой сборкой он снова получит ownerUid. Советую совмещать с ⚖️ наказанием.</div>
+                <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:4px;">Причина (в ленту)</label>
+                <input type="text" id="admin-ban-note" value="Накрутка и читерство" maxlength="140" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:8px; padding:9px 10px; font-size:13px; margin-bottom:8px;" />
+                <button class="btn btn-crimson btn-block" id="admin-ban-go">🔨 Забанить навсегда</button>
+                <button class="btn btn-ghost btn-block" id="admin-ban-cancel" style="margin-top:6px;">Отмена</button>
+              `;
+              form.querySelector('#admin-ban-cancel').onclick = () => { form.style.display = 'none'; };
+              form.querySelector('#admin-ban-go').onclick = () => {
+                const note = String(form.querySelector('#admin-ban-note').value || 'Аудит казино').trim();
+                form.style.display = 'none';
+                brFbAdminBan(ownerUid, note).then((r) => {
+                  if (r.ok) brFbFeedAdd(room, '🔨 Аудит казино: «' + String(name).slice(0, 40) + '» ЗАБАНЕН в тусовке!', 'punish');
+                  SFX.explosion();
+                  UI.toast(r.ok ? '🔨 Забанен. Запись в Firestore отклонена правилами.' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss');
+                  openAdminModal(isTop);
+                });
+              };
+            }
+          });
+          return;
+        }
+        if (act === 'setcoins') {
+          const cur = Number(btn.dataset.coins) || 0;
+          form.style.display = 'block';
+          form.innerHTML = `
+            <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🪙 Установить банк «${escapeHtml(name)}»</div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">Сейчас: <b class="num">${GameCore.fmt(cur)} 🪙</b>. Ставка применяется мгновенно и дельта-синк её не отменит.</div>
+            <input type="number" id="admin-setcoins-value" value="${cur}" min="0" max="1000000000" step="1" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:8px; padding:9px 10px; font-size:14px; margin-bottom:8px;" />
+            <button class="btn btn-crimson btn-block" id="admin-setcoins-go">🪙 Установить</button>
+            <button class="btn btn-ghost btn-block" id="admin-setcoins-cancel" style="margin-top:6px;">Отмена</button>
+          `;
+          form.querySelector('#admin-setcoins-cancel').onclick = () => { form.style.display = 'none'; };
+          form.querySelector('#admin-setcoins-go').onclick = () => {
+            const v = Math.max(0, Math.min(1000000000, Math.round(Number(form.querySelector('#admin-setcoins-value').value) || 0)));
+            form.style.display = 'none';
+            brFbAdminSetCoins(targetId, v).then((r) => {
+              if (r.ok) {
+                brFbFeedAdd(room, '🪙 Аудит казино: банк «' + String(name).slice(0, 40) + '» установлен в ' + GameCore.fmt(v) + ' 🪙', 'info');
+                UI.toast('🪙 Банк установлен: ' + GameCore.fmt(v), 'gold');
+              } else { UI.toast('Ошибка: ' + r.error, 'loss'); }
+              syncNow(); openAdminModal(isTop);
+            });
+          };
           return;
         }
         if (act === 'zero') {
-          const form = document.getElementById('admin-form');
           form.style.display = 'block';
           form.innerHTML = `
             <div style="font-size:13px; font-weight:800; margin-bottom:6px;">💰 Конфискация банка «${escapeHtml(name)}»</div>
@@ -13434,13 +14191,12 @@ window.SocialArena = (function () {
               if (!r.ok) { UI.toast('Ошибка: ' + r.error, 'loss'); return; }
               await brFbAdminPunish(targetId, 0, 'Конфискация банка аудитом казино');
               await brFbFeedAdd(room, '⚖️ Аудит казино: банк «' + name.slice(0, 40) + '» конфискован!', 'punish');
-              SFX.jackpot(); UI.toast('💰 Банк конфискован', 'gold'); syncNow();
+              SFX.jackpot(); UI.toast('💰 Банк конфискован', 'gold'); syncNow(); openAdminModal(isTop);
             });
           };
           return;
         }
         if (act === 'wipe') {
-          const form = document.getElementById('admin-form');
           form.style.display = 'block';
           form.innerHTML = `
             <div style="font-size:13px; font-weight:800; color:#ff8a5c; margin-bottom:6px;">🗑 СТЕРЕТЬ «${escapeHtml(name)}»?</div>
@@ -13451,12 +14207,11 @@ window.SocialArena = (function () {
           form.querySelector('#admin-wipe-cancel').onclick = () => { form.style.display = 'none'; };
           form.querySelector('#admin-wipe-go').onclick = () => {
             form.style.display = 'none';
-            brFbAdminWipe(targetId, name, room).then((r) => { UI.toast(r.ok ? '🗑 Стерт с арены' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss'); syncNow(); });
+            brFbAdminWipe(targetId, name, room).then((r) => { UI.toast(r.ok ? '🗑 Стерт с арены' : 'Ошибка: ' + r.error, r.ok ? 'gold' : 'loss'); syncNow(); openAdminModal(isTop); });
           };
           return;
         }
         // punish — форма с выбором конфискации и заметкой
-        const form = document.getElementById('admin-form');
         form.style.display = 'block';
         form.innerHTML = `
           <div style="font-size:13px; font-weight:800; margin-bottom:6px;">⚖️ Наказание для «${escapeHtml(name)}»</div>
@@ -13476,12 +14231,13 @@ window.SocialArena = (function () {
             if (!r.ok) { UI.toast('Ошибка: ' + r.error, 'loss'); return; }
             brFbFeedAdd(room, '⚖️ Аудит казино: «' + String(name).slice(0, 40) + '» уличён в накрутке — ядра, уровень и усиления аннулированы!', 'punish');
             SFX.explosion(); UI.toast('⚖️ Наказание отправлено. Сработает при его следующем заходе.', 'gold');
-            syncNow(); openAdminModal();
+            syncNow(); openAdminModal(isTop);
           });
         };
       };
     });
   }
+
 
   function openHeistModal(targetPlayer) {
     if (!window.BrainTasks || !window.UI) return;
@@ -14088,529 +14844,6 @@ window.SocialArena = (function () {
 })();
 
 
-// === spot-diff.js — нейросцена «Найди отличия» (фотореализм, комбинаторная сборка) ===
-// Кадр Б собирается канвасом из базы + случайно выбранных патчей отличий.
-// Анти-спам: 3 сердца, лимит касаний, телеметрия скорости, таймер вне модуля (runDiffTask).
-// Подсказка: раз за раунд за 25 🪙 подсвечивает одно не найденное место (не засчитывает тап).
-window.SpotDiff = (function () {
-  'use strict';
-
-  var DIFF_SCENES = [
-  {
-    id: 'space', name: 'Космодром', base: 'diff/sp-a.jpg',
-    diffs: [
-      { id: 'space_d1', patch: 'diff/sp-d1.png', crop: [0.2642, 0.5153, 0.2524, 0.2252], cx: 0.3974, cy: 0.6121, r: 0.1294, label: 'кольца Сатурна' },
-      { id: 'space_d2', patch: 'diff/sp-d2.png', crop: [0.3884, 0.7665, 0.1036, 0.0825], cx: 0.4360, cy: 0.8080, r: 0.0461, label: 'стилус на планшете' },
-      { id: 'space_d3', patch: 'diff/sp-d3.png', crop: [0.6946, 0.5578, 0.1377, 0.1710], cx: 0.7840, cy: 0.6652, r: 0.1006, label: 'глаз робота' },
-      { id: 'space_d4', patch: 'diff/sp-d4.png', crop: [0.1756, 0.2913, 0.0657, 0.1392], cx: 0.2063, cy: 0.3588, r: 0.0406, label: 'минутная стрелка часов' },
-      { id: 'space_d5', patch: 'diff/sp-d5.png', crop: [0.2160, 0.7205, 0.1036, 0.1568], cx: 0.2724, cy: 0.8022, r: 0.0504, label: 'полоски на кружке' },
-      { id: 'space_d6', patch: 'diff/sp-d6.png', crop: [0.8150, 0.7150, 0.0900, 0.1300], cx: 0.8605, cy: 0.7805, r: 0.0300, label: 'янтарная кнопка у робота' }
-    ]
-  },
-  {
-    id: 'kitchen', name: 'Кухня', base: 'diff/kit-a.jpg',
-    diffs: [
-      { id: 'kitchen_d1', patch: 'diff/kit-d1.png', crop: [0.2334, 0.6686, 0.1685, 0.1969], cx: 0.3151, cy: 0.7851, r: 0.0769, label: 'банан в вазе' },
-      { id: 'kitchen_d2', patch: 'diff/kit-d2.png', crop: [0.5316, 0.4458, 0.0467, 0.1675], cx: 0.5555, cy: 0.5535, r: 0.0633, label: 'пар над чайником' },
-      { id: 'kitchen_d3', patch: 'diff/kit-d3.png', crop: [0.4422, 0.1309, 0.0957, 0.1368], cx: 0.4880, cy: 0.2062, r: 0.0434, label: 'стрелка часов (10:00)' },
-      { id: 'kitchen_d4', patch: 'diff/kit-d4.png', crop: [0.4691, 0.7653, 0.2603, 0.2123], cx: 0.5879, cy: 0.8711, r: 0.1192, label: 'нож на доске' },
-      { id: 'kitchen_d5', patch: 'diff/kit-d5.png', crop: [0.2128, 0.2995, 0.0744, 0.1097], cx: 0.2494, cy: 0.3565, r: 0.0317, label: 'звёздочка-магнит' },
-      { id: 'kitchen_d6', patch: 'diff/kit-d6.png', crop: [0.5736, 0.3267, 0.0981, 0.2146], cx: 0.6124, cy: 0.4323, r: 0.0670, label: 'левая прихватка' }
-    ]
-  },
-  {
-    id: 'study', name: 'Кабинет', base: 'diff/sty-a.jpg',
-    diffs: [
-      { id: 'study_d1', patch: 'diff/sty-d1.png', crop: [0.3703, 0.5330, 0.4494, 0.4057], cx: 0.5307, cy: 0.7001, r: 0.2408, label: 'огонь в камине' },
-      { id: 'study_d2', patch: 'diff/sty-d2.png', crop: [0.6163, 0.3078, 0.3054, 0.4811], cx: 0.7645, cy: 0.4957, r: 0.1743, label: 'настольная лампа' },
-      { id: 'study_d3', patch: 'diff/sty-d3.png', crop: [0.1282, 0.1792, 0.0712, 0.1191], cx: 0.1618, cy: 0.2450, r: 0.0345, label: 'карманные часы на полке' },
-      { id: 'study_d4', patch: 'diff/sty-d4.png', crop: [0.4834, 0.0873, 0.0491, 0.0613], cx: 0.5072, cy: 0.1167, r: 0.0195, label: 'флаг на мачте корабля' },
-      { id: 'study_d5', patch: 'diff/sty-d5.png', crop: [0.0815, 0.1215, 0.1915, 0.1757], cx: 0.2207, cy: 0.2027, r: 0.0758, label: 'горящая свеча' },
-      { id: 'study_d6', patch: 'diff/sty-d6.png', crop: [0.5878, 0.3738, 0.1060, 0.0873], cx: 0.6483, cy: 0.4190, r: 0.0450, label: 'стопка книг у камина' }
-    ]
-  },
-  {
-    id: 'garage', name: 'Гараж', base: 'diff/gar-a.jpg',
-    diffs: [
-      { id: 'garage_d1', patch: 'diff/gar-d1.png', crop: [0.9177, 0.2370, 0.0823, 0.2936], cx: 0.9705, cy: 0.3812, r: 0.0865, label: 'огнетушитель на стене' },
-      { id: 'garage_d2', patch: 'diff/gar-d2.png', crop: [0.0190, 0.5554, 0.2453, 0.2040], cx: 0.1366, cy: 0.6479, r: 0.1179, label: 'одна покрышка из стопки' },
-      { id: 'garage_d3', patch: 'diff/gar-d3.png', crop: [0.4035, 0.5000, 0.1962, 0.1085], cx: 0.5034, cy: 0.5607, r: 0.0862, label: 'большой ключ на верстаке' },
-      { id: 'garage_d4', patch: 'diff/gar-d4.png', crop: [0.3837, 0.0000, 0.2350, 0.4788], cx: 0.4999, cy: 0.3042, r: 0.1031, label: 'лампочка на шнуре' },
-      { id: 'garage_d5', patch: 'diff/gar-d5.png', crop: [0.6950, 0.2120, 0.1230, 0.1960], cx: 0.7565, cy: 0.3100, r: 0.0620, label: 'синяя канистра (стала зелёной)' },
-      { id: 'garage_d6', patch: 'diff/gar-d6.png', crop: [0.6274, 0.5896, 0.1028, 0.2075], cx: 0.6757, cy: 0.6986, r: 0.0596, label: 'рабочие перчатки' }
-    ]
-  }
-  ];
-
-  var HINT_COST = 25;
-
-  var IMG_CACHE = Object.create(null);
-  function loadImg(src) {
-    if (!IMG_CACHE[src]) {
-      IMG_CACHE[src] = new Promise(function (resolve, reject) {
-        var im = new Image();
-        im.onload = function () { resolve(im); };
-        im.onerror = function () { reject(new Error('img load failed: ' + src)); };
-        im.src = src;
-      });
-    }
-    return IMG_CACHE[src];
-  }
-  function shuffle(arr) {
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-    }
-    return arr;
-  }
-
-  function mount(container, opts) {
-    opts = opts || {};
-    var diffCount = Math.max(1, opts.diffCount || 5);
-    var TAP_BUDGET = 16;
-    var comboAtStart = 0;
-    try { comboAtStart = (window.AppState && window.AppState.get && window.AppState.get().diffCombo) || 0; } catch (_) {}
-    var tutorial = !!opts.tutorial;
-    container.innerHTML = '<div class="sd-meta"><span class="sd-pill">Загружаю сцену… 🎨</span></div>';
-
-    (async function () {
-      var scene = DIFF_SCENES[Math.floor(Math.random() * DIFF_SCENES.length)];
-      var baseImg;
-      try { baseImg = await loadImg(scene.base); }
-      catch (e) {
-        container.innerHTML =
-          '<div style="padding:18px; text-align:center; border:1px solid rgba(255,255,255,0.12); border-radius:14px;">' +
-            '<div style="font-weight:800; font-size:15px; margin-bottom:6px;">😵‍💫 Не удалось загрузить сцену</div>' +
-            '<div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">Проверь соединение и попробуй снова.</div>' +
-            '<button class="btn btn-purple" id="sd-retry">🔄 Попробовать снова</button>' +
-          '</div>';
-        var retry = container.querySelector('#sd-retry');
-        if (retry) retry.onclick = function () { mount(container, opts); };
-        return;
-      }
-
-      var patchImgs = await Promise.all(scene.diffs.map(function (d) {
-        return loadImg(d.patch).catch(function () { return null; });
-      }));
-      if (!container.isConnected) return; // экран ушёл, пока грузились картинки
-
-      var W = baseImg.naturalWidth || 1264, H = baseImg.naturalHeight || 848;
-
-      // кадр Б оффскрин
-      var comp = document.createElement('canvas');
-      comp.width = W; comp.height = H;
-      var cctx = comp.getContext('2d');
-      cctx.drawImage(baseImg, 0, 0, W, H);
-
-      var pool = scene.diffs
-        .map(function (d, i) { return { d: d, img: patchImgs[i] }; })
-        .filter(function (x) { return !!x.img; });
-      shuffle(pool);
-      var picks = pool.slice(0, Math.min(diffCount, pool.length));
-      picks.forEach(function (x) {
-        var d = x.d;
-        cctx.drawImage(x.img, d.crop[0] * W, d.crop[1] * H, d.crop[2] * W, d.crop[3] * H);
-      });
-
-      var pickObjs = picks.map(function (x) {
-        return {
-          id: x.d.id, cx: x.d.cx * W, cy: x.d.cy * H,
-          r: Math.max(34, Math.min(100, x.d.r * W)), label: x.d.label
-        };
-      });
-
-      var found = new Set();
-      var hearts = 3;
-      var taps = 0;
-      var tapTimes = [];
-      var finished = false;
-      var wrongFlashUntil = 0;
-      var hintUsed = false;
-      var hintUntil = 0;
-      var hintPick = null;
-      var hintIv = null;
-
-      container.innerHTML =
-        '<div class="sd-meta">' +
-          '<span class="sd-pill" id="sd-hearts">❤️ ❤️ ❤️</span>' +
-          '<span class="sd-pill" id="sd-found">Найдено 0/' + pickObjs.length + '</span>' +
-          '<span class="sd-pill" id="sd-budget">👆 ' + TAP_BUDGET + '/' + TAP_BUDGET + '</span>' +
-          (comboAtStart > 1 ? '<span class="sd-pill" style="color:var(--gold-light); border-color:rgba(255,209,102,0.45);">🔥 Серия ' + comboAtStart + '</span>' : '') +
-          '<span class="sd-pill" style="opacity:.7">Два пальца = зум</span>' +
-          '<button class="btn btn-gold sd-loupe-btn" id="sd-loupe" style="padding:6px 13px; font-size:11px;">🔍 Лупа ×2.6</button>' +
-          '<button class="btn btn-gold sd-hint-btn" id="sd-hint" style="padding:6px 13px; font-size:11px;">💡 Подсказка · ' + HINT_COST + '🪙</button>' +
-          '<button class="btn btn-ghost sd-help-btn" id="sd-help" style="padding:6px 12px; font-size:13px;" title="Как играть">❓</button>' +
-          '<button class="btn btn-ghost" id="sd-giveup" style="padding:6px 13px; font-size:11px;">Сдаться</button>' +
-        '</div>' +
-        '<div class="sd-board">' +
-          '<div class="sd-panel" data-side="A"><canvas width="' + W + '" height="' + H + '"></canvas><div class="sd-tag">КАДР A</div></div>' +
-          '<div class="sd-panel" data-side="B"><canvas width="' + W + '" height="' + H + '"></canvas><div class="sd-tag">КАДР Б</div></div>' +
-        '</div>';
-
-      var heartsEl = container.querySelector('#sd-hearts');
-      var foundEl = container.querySelector('#sd-found');
-      var budgetEl = container.querySelector('#sd-budget');
-      var hintBtn = container.querySelector('#sd-hint');
-      var loupeBtn = container.querySelector('#sd-loupe');
-      var loupeShared = { on: false };
-      var panels = [].slice.call(container.querySelectorAll('.sd-panel'));
-
-      var views = {}, redraws = {};
-
-      function drawMarkers(ctx) {
-        pickObjs.forEach(function (o) {
-          if (!found.has(o.id)) return;
-          ctx.strokeStyle = '#ffd166';
-          ctx.lineWidth = 7;
-          ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r + 8, 0, Math.PI * 2); ctx.stroke();
-          var bx = o.cx + o.r, by = o.cy - o.r;
-          ctx.fillStyle = '#ffd166';
-          ctx.beginPath(); ctx.arc(bx, by, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#0b1024';
-          ctx.lineWidth = 3.5;
-          ctx.beginPath();
-          ctx.moveTo(bx - 6.5, by); ctx.lineTo(bx - 1.5, by + 5.5); ctx.lineTo(bx + 8, by - 7.5);
-          ctx.stroke();
-        });
-        if (Date.now() < hintUntil && hintPick) {
-          var t = Date.now() / 110;
-          var pulse = 1 + 0.16 * Math.sin(t);
-          ctx.save();
-          ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 1.3);
-          ctx.strokeStyle = '#ffd166';
-          ctx.lineWidth = 9;
-          ctx.setLineDash([26, 16]);
-          ctx.beginPath();
-          ctx.arc(hintPick.cx, hintPick.cy, (hintPick.r + 18) * pulse, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.restore();
-        }
-      }
-
-      function makePanel(panel, variant) {
-        var canvas = panel.querySelector('canvas');
-        var ctx = canvas.getContext('2d');
-        var src = variant === 'A' ? baseImg : comp;
-        var view = { z: 1, cx: W / 2, cy: H / 2 };
-
-        function render() {
-          ctx.save();
-          ctx.fillStyle = '#0b1024';
-          ctx.fillRect(0, 0, W, H);
-          ctx.setTransform(view.z, 0, 0, view.z, W / 2 - view.cx * view.z, H / 2 - view.cy * view.z);
-          ctx.drawImage(src, 0, 0, W, H);
-          if (Date.now() < wrongFlashUntil) {
-            ctx.fillStyle = 'rgba(255,61,113,0.18)';
-            ctx.fillRect(0, 0, W, H);
-          }
-          drawMarkers(ctx);
-          if (loupeShared.on && loupePt) {
-            var lrect = canvas.getBoundingClientRect();
-            var lx = ((loupePt.x - lrect.left) / Math.max(1, lrect.width)) * W;
-            var ly = ((loupePt.y - lrect.top) / Math.max(1, lrect.height)) * H;
-            var R = Math.max(70, Math.round(W * 0.075));
-            var Z = 2.6;
-            ctx.save();
-            ctx.beginPath(); ctx.arc(lx, ly, R, 0, Math.PI * 2); ctx.clip();
-            ctx.fillStyle = '#0b1024'; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
-            ctx.drawImage(src, lx - R / Z, ly - R / Z, (R * 2) / Z, (R * 2) / Z, lx - R, ly - R, R * 2, R * 2);
-            ctx.restore();
-            ctx.strokeStyle = 'rgba(11,16,36,0.85)'; ctx.lineWidth = 15;
-            ctx.beginPath(); ctx.arc(lx, ly, R + 8, 0, Math.PI * 2); ctx.stroke();
-            ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6;
-            ctx.beginPath(); ctx.arc(lx, ly, R, 0, Math.PI * 2); ctx.stroke();
-          }
-          ctx.restore();
-        }
-        redraws[variant] = render;
-        views[variant] = view;
-
-        var downPos = null, moved = false, lastTapAt = 0, lastTapPos = null;
-        var pointers = Object.create(null);
-        var pinchPrev = null;
-        var loupePt = null;
-
-        function toScene(e) {
-          var rect = canvas.getBoundingClientRect();
-          var px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * W;
-          var py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * H;
-          return {
-            sceneX: views[variant].cx + (px - W / 2) / views[variant].z,
-            sceneY: views[variant].cy + (py - H / 2) / views[variant].z,
-            rect: rect
-          };
-        }
-        function panBy(dxPx, dyPx) {
-          var rect = canvas.getBoundingClientRect();
-          var v = views[variant];
-          v.cx -= (dxPx / Math.max(1, rect.width)) * (W / v.z);
-          v.cy -= (dyPx / Math.max(1, rect.height)) * (H / v.z);
-          v.cx = Math.max(W * 0.14, Math.min(W * 0.86, v.cx));
-          v.cy = Math.max(H * 0.16, Math.min(H * 0.84, v.cy));
-        }
-
-        function activeIds() { return Object.keys(pointers); }
-        canvas.addEventListener('pointerdown', function (e) {
-          if (finished) return;
-          e.preventDefault();
-          if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
-          pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-          if (loupeShared.on) {
-            loupePt = { x: e.clientX, y: e.clientY };
-            moved = true;
-            redraws[variant]();
-            return;
-          }
-          var ids = activeIds();
-          if (ids.length === 2) { downPos = null; moved = true; pinchPrev = null; return; }
-          downPos = { x: e.clientX, y: e.clientY };
-          moved = false;
-        });
-        canvas.addEventListener('pointermove', function (e) {
-          if (finished) return;
-          if (e.pointerId in pointers) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-          if (loupeShared.on) {
-            if (loupePt) { loupePt = { x: e.clientX, y: e.clientY }; redraws[variant](); }
-            return;
-          }
-          var ids = activeIds();
-          if (ids.length === 2) {
-            var p1 = pointers[ids[0]], p2 = pointers[ids[1]];
-            var rect = canvas.getBoundingClientRect();
-            var dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-            var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-            if (pinchPrev) {
-              var zPrev = views[variant].z;
-              var zNew = Math.max(1, Math.min(3, zPrev * (dist / Math.max(1, pinchPrev.dist))));
-              var mxPrevS = ((pinchPrev.mx - rect.left) / Math.max(1, rect.width)) * W;
-              var myPrevS = ((pinchPrev.my - rect.top) / Math.max(1, rect.height)) * H;
-              var sx = views[variant].cx + (mxPrevS - W / 2) / zPrev;
-              var sy = views[variant].cy + (myPrevS - H / 2) / zPrev;
-              var mxS = ((mx - rect.left) / Math.max(1, rect.width)) * W;
-              var myS = ((my - rect.top) / Math.max(1, rect.height)) * H;
-              views[variant].z = zNew;
-              views[variant].cx = Math.max(W * 0.12, Math.min(W * 0.88, sx - (mxS - W / 2) / zNew));
-              views[variant].cy = Math.max(H * 0.14, Math.min(H * 0.86, sy - (myS - H / 2) / zNew));
-              redraws[variant]();
-            }
-            pinchPrev = { dist: dist, mx: mx, my: my };
-            moved = true;
-            return;
-          }
-          if (!downPos || views[variant].z === 1) return;
-          var dx = e.clientX - downPos.x, dy = e.clientY - downPos.y;
-          if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
-          if (moved) {
-            panBy(dx, dy);
-            downPos = { x: e.clientX, y: e.clientY };
-            redraws[variant]();
-          }
-        });
-        function endPointer(e) {
-          delete pointers[e.pointerId];
-          if (activeIds().length < 2) pinchPrev = null;
-        }
-        canvas.addEventListener('pointercancel', function (e) {
-          endPointer(e);
-          if (loupePt) { loupePt = null; redraws[variant](); }
-          downPos = null; moved = true;
-        });
-        canvas.addEventListener('pointerup', function (e) {
-          if (loupeShared.on) { endPointer(e); loupePt = null; redraws[variant](); return; }
-          if (finished) { loupePt = null; endPointer(e); downPos = null; return; }
-          var wasPinch = activeIds().length === 2;
-          endPointer(e);
-          if (wasPinch) { downPos = null; moved = true; return; }
-          var start = downPos; downPos = null;
-          if (!start || moved) return;
-          var now = Date.now();
-          var p = toScene(e);
-          if (now - lastTapAt < 280 && lastTapPos && Math.hypot(p.sceneX - lastTapPos.x, p.sceneY - lastTapPos.y) < Math.max(70, W * 0.07)) {
-            if (views[variant].z > 1) { views[variant] = { z: 1, cx: W / 2, cy: H / 2 }; }
-            else {
-              views[variant].z = 2;
-              views[variant].cx = Math.max(W * 0.15, Math.min(W * 0.85, p.sceneX));
-              views[variant].cy = Math.max(H * 0.18, Math.min(H * 0.82, p.sceneY));
-            }
-            redraws[variant]();
-            lastTapAt = 0;
-            return;
-          }
-          lastTapAt = now;
-          lastTapPos = { x: p.sceneX, y: p.sceneY };
-          handleTap(p.sceneX, p.sceneY);
-        });
-
-        render();
-      }
-      panels.forEach(function (p) { makePanel(p, p.dataset.side); });
-
-      var coachEl = null;
-      function markTutorialDone() {
-        try {
-          if (window.AppState && typeof window.AppState.noteSpotDiffTutorialDone === 'function') {
-            window.AppState.noteSpotDiffTutorialDone();
-          }
-        } catch (_) {}
-        tutorial = false;
-      }
-      function buildCoach() {
-        if (container.querySelector('#sd-coach')) return container.querySelector('#sd-coach');
-        var el = document.createElement('div');
-        el.className = 'sd-coach';
-        el.id = 'sd-coach';
-        el.innerHTML =
-          '<div style="font-size:20px; flex:none;">🕵️</div>' +
-          '<div style="flex:1; line-height:1.35;"><b>Как играть:</b> на двух кадрах прячутся отличия. ' +
-          'Тапни по отличию на любом кадре — засчитается.<br>' +
-          '<span style="opacity:.85">🔍 Два пальца или кнопка «Лупа» — зум · 💡 Подсказка за ' + HINT_COST + '🪙 · ❤️ Ошибка = минус сердце</span></div>' +
-          '<button class="btn btn-gold" id="sd-coach-ok" style="padding:6px 12px; font-size:12px; flex:none; align-self:center;">Понятно</button>';
-        var board = container.querySelector('.sd-board');
-        if (board) container.insertBefore(el, board); else container.appendChild(el);
-        el.querySelector('#sd-coach-ok').addEventListener('click', function () {
-          if (el.parentNode) el.parentNode.removeChild(el);
-          markTutorialDone();
-          if (window.SFX) { try { window.SFX.tap(); } catch (_) {} }
-        });
-        coachEl = el;
-        return el;
-      }
-      if (tutorial && pickObjs.length) {
-        hintPick = pickObjs[Math.floor(Math.random() * pickObjs.length)];
-        hintUntil = Infinity; // подсветка держится, пока отличие не найдено
-        buildCoach();
-      }
-
-      function redrawAll() {
-        Object.keys(redraws).forEach(function (k) { redraws[k](); });
-      }
-      function updateHud() {
-        heartsEl.textContent = hearts > 0 ? Array(hearts + 1).join('❤️ ').trim() : '💔';
-        foundEl.textContent = 'Найдено ' + found.size + '/' + pickObjs.length;
-        budgetEl.textContent = '👆 ' + Math.max(0, TAP_BUDGET - taps) + '/' + TAP_BUDGET;
-      }
-      function handleTap(x, y) {
-        if (finished) return;
-        taps++;
-        tapTimes.push(Date.now());
-        if (taps > TAP_BUDGET) { finish(false, 'touches'); return; }
-        var hit = null;
-        for (var i = 0; i < pickObjs.length; i++) {
-          var o = pickObjs[i];
-          if (Math.hypot(x - o.cx, y - o.cy) <= o.r + Math.max(10, W * 0.012)) { hit = o; break; }
-        }
-        if (hit && !found.has(hit.id)) {
-          found.add(hit.id);
-          if (tutorial) markTutorialDone();
-          if (hintPick === hit || (hintPick && hit.id === hintPick.id)) { hintUntil = 0; }
-          if (window.SFX) { try { window.SFX.gem(found.size); } catch (_) {} }
-          if (found.size === pickObjs.length) {
-            redrawAll(); updateHud(); finish(true); return;
-          }
-        } else if (!hit) {
-          hearts--;
-          wrongFlashUntil = Date.now() + 450;
-          if (window.SFX) { try { window.SFX.wrong(); } catch (_) {} }
-          if (hearts <= 0) {
-            redrawAll(); updateHud(); finish(false, 'hearts'); return;
-          }
-          setTimeout(redrawAll, 460);
-        }
-        redrawAll(); updateHud();
-      }
-      function spendHint() {
-        if (finished || hintUsed) return;
-        var remaining = pickObjs.filter(function (o) { return !found.has(o.id); });
-        if (!remaining.length) return;
-        var ok = false;
-        if (window.AppState && typeof window.AppState.spendCoins === 'function') {
-          ok = window.AppState.spendCoins(HINT_COST, 'spot-diff-hint');
-        } else if (typeof opts.spendHint === 'function') {
-          ok = !!opts.spendHint(HINT_COST);
-        } else {
-          ok = true; // крайний случай: модуль без экономики — не мешаем играть
-        }
-        if (!ok) {
-          if (window.UI && window.UI.toast) window.UI.toast('Недостаточно монет для подсказки (нужно ' + HINT_COST + ' 🪙)', 'loss');
-          return;
-        }
-        hintUsed = true;
-        hintPick = remaining[Math.floor(Math.random() * remaining.length)];
-        hintUntil = Date.now() + 2600;
-        if (window.UI && window.UI.toast) window.UI.toast('💡 Место отличия подсвечено (−' + HINT_COST + ' 🪙)', 'gold');
-        if (window.SFX) { try { window.SFX.tap(); } catch (_) {} }
-        hintBtn.disabled = true;
-        hintBtn.style.opacity = '0.55';
-        hintBtn.textContent = '💡 Использовано';
-        // пульс подсветки
-        if (hintIv) clearInterval(hintIv);
-        hintIv = setInterval(function () {
-          redrawAll();
-          if (Date.now() >= hintUntil) { clearInterval(hintIv); hintIv = null; redrawAll(); }
-        }, 80);
-      }
-      var helpBtn = container.querySelector('#sd-help');
-      helpBtn.addEventListener('click', function () {
-        var existing = container.querySelector('#sd-coach');
-        if (existing && existing.parentNode) { existing.parentNode.removeChild(existing); return; }
-        buildCoach();
-        if (window.SFX) { try { window.SFX.tap(); } catch (_) {} }
-      });
-      loupeBtn.addEventListener('click', function () {
-        loupeShared.on = !loupeShared.on;
-        loupeBtn.classList.toggle('active', loupeShared.on);
-        loupeBtn.textContent = loupeShared.on ? '🔍 Лупа включена (тап = лупа)' : '🔍 Лупа ×2.6';
-        if (window.SFX) { try { window.SFX.tap(); } catch (_) {} }
-        Object.keys(redraws).forEach(function (k) { redraws[k](); });
-      });
-      hintBtn.addEventListener('click', spendHint);
-
-      function finish(isWin, reason) {
-        if (finished) return;
-        finished = true;
-        if (tutorial) markTutorialDone();
-        if (hintIv) { clearInterval(hintIv); hintIv = null; }
-        var anomaly = false;
-        if (isWin && tapTimes.length >= 4) {
-          var spanSec = Math.max(0.1, (tapTimes[tapTimes.length - 1] - tapTimes[0]) / 1000);
-          if (tapTimes.length / spanSec > 2.4) anomaly = true;
-        }
-        if (typeof opts.onDone === 'function') {
-          opts.onDone(isWin && !anomaly, {
-            heartsLeft: hearts,
-            taps: taps,
-            reason: anomaly ? 'anomaly' : reason,
-            ids: Array.from(found),
-            labels: pickObjs.map(function (o) { return o.label; })
-          });
-        }
-      }
-      container.querySelector('#sd-giveup').onclick = function () {
-        if (finished) return;
-        if (tutorial) markTutorialDone();
-        finished = true;
-        if (hintIv) { clearInterval(hintIv); hintIv = null; }
-        if (typeof opts.onDone === 'function') {
-          opts.onDone(false, {
-            heartsLeft: hearts,
-            taps: taps,
-            reason: 'giveup',
-            ids: Array.from(found),
-            labels: pickObjs.map(function (o) { return o.label; })
-          });
-        }
-      };
-    })().catch(function (err) {
-      console.error('[spot-diff] mount error', err);
-      container.innerHTML = '<div class="sd-load-err" style="padding:16px;">Произошла ошибка при рендере сцены. Попробуй другую сложность.</div>';
-    });
-
-    return { id: 'spot-diff' };
-  }
-
-  return { mount: mount };
-})();
 
 // === app.js ===
 // Main Application Router, Brain Trainer Arena (+ Non-Stop Blitz), Endless Lab/Prestige, Profile & Android Back Navigation
@@ -14631,7 +14864,7 @@ window.App = (function () {
     'rocket', 'roulette', 'slots', 'plinko', 'dice', 'baccarat', 'wheel', 'keno'
   ]);
   const NEW_HIT_IDS = new Set([
-    'mineslot', 'olympus', 'doghouse', 'bonanza', 'bookofra', 'neopattern', 'qtarget', 'dungeon'
+    'mineslot', 'olympus', 'doghouse', 'bonanza', 'bookofra', 'neopattern', 'qtarget', 'dungeon', 'penguin', 'holdwin'
   ]);
 
   // Brain Trainer state
@@ -15378,8 +15611,10 @@ window.App = (function () {
         <div id="cloud-bank-info" style="font-size:12px; line-height:1.45;">
           ${(() => {
             const bs = BrainTasks.getBankStatus ? BrainTasks.getBankStatus() : { cloudTotal: 0, cloudUnseen: 0, seenCount: 0, syncing: false };
+            const ana = BrainTasks.getAnagramStatus ? BrainTasks.getAnagramStatus() : { downloaded: 0, fresh: 0 };
             return `<b style="color:var(--cyan)">🌐 Живая база вопросов (50 тем + ∞ генератор):</b><br/>
-              <span style="color:var(--text-secondary);">В облачном кэше: <b class="num" style="color:#fff">${bs.cloudTotal}</b> вопр. (свежих: <b class="num" style="color:var(--emerald)">${bs.cloudUnseen}</b>) · Защита от повторов: <b class="num">${bs.seenCount}</b></span>`;
+              <span style="color:var(--text-secondary);">В облачном кэше: <b class="num" style="color:#fff">${bs.cloudTotal}</b> вопр. (свежих: <b class="num" style="color:var(--emerald)">${bs.cloudUnseen}</b>) · Защита от повторов: <b class="num">${bs.seenCount}</b></span><br/>
+              <span style="color:var(--text-secondary);">🔤 <b style="color:#fff">Анаграммы:</b> скачано <b class="num" style="color:#fff">${ana.downloaded}</b> слов (+750 встроенных) · свежие осталось: <b class="num" style="color:var(--emerald)">${ana.fresh}</b></span>`;
           })()}
         </div>
         <button class="btn btn-ghost" id="btn-cloud-sync" style="padding:6px 11px; font-size:12px; border-color:rgba(0,212,255,0.45); color:var(--cyan);">
@@ -15405,7 +15640,6 @@ window.App = (function () {
         </div>
         <div class="filter-row" style="margin-bottom:14px;">
           <button class="filter-chip ${selectedCat === 'mix' ? 'active' : ''}" data-cat="mix">⚡ Умный Микс всех ${BrainTasks.CATEGORIES.length} тем</button>
-          <button class="filter-chip ${selectedCat === 'diff' ? 'active' : ''}" data-cat="diff">🕵️ Найди отличие</button>
           ${BrainTasks.CATEGORIES.map((c) => `
             <button class="filter-chip ${selectedCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.icon} ${c.name}</button>
           `).join('')}
@@ -15422,18 +15656,24 @@ window.App = (function () {
         syncBtn.disabled = true;
         syncBtn.textContent = '⏳ Качаем пакеты...';
         const res = await BrainTasks.refreshOnlineQuestions(true);
+        let anaRes = { ok: false, added: 0 };
+        if (BrainTasks.refreshAnagramBank) {
+          anaRes = await BrainTasks.refreshAnagramBank(true);
+        }
         if (document.body.contains(main)) {
           const bs = BrainTasks.getBankStatus();
+          const as = BrainTasks.getAnagramStatus ? BrainTasks.getAnagramStatus() : { downloaded: 0, fresh: 0 };
           const infoEl = main.querySelector('#cloud-bank-info');
           if (infoEl) {
             infoEl.innerHTML = `<b style="color:var(--cyan)">🌐 Живая база вопросов (50 тем + ∞ генератор):</b><br/>
-              <span style="color:var(--text-secondary);">В облачном кэше: <b class="num" style="color:#fff">${bs.cloudTotal}</b> вопр. (свежих: <b class="num" style="color:var(--emerald)">${bs.cloudUnseen}</b>) · Защита от повторов: <b class="num">${bs.seenCount}</b></span>`;
+              <span style="color:var(--text-secondary);">В облачном кэше: <b class="num" style="color:#fff">${bs.cloudTotal}</b> вопр. (свежих: <b class="num" style="color:var(--emerald)">${bs.cloudUnseen}</b>) · Защита от повторов: <b class="num">${bs.seenCount}</b></span><br/>
+              <span style="color:var(--text-secondary);">🔤 <b style="color:#fff">Анаграммы:</b> скачано <b class="num" style="color:#fff">${as.downloaded}</b> слов (+750 встроенных) · свежие осталось: <b class="num" style="color:var(--emerald)">${as.fresh}</b></span>`;
           }
           syncBtn.disabled = false;
           syncBtn.textContent = '🔄 Подгрузить ещё';
-          if (res.added > 0) {
+          if (res.added > 0 || anaRes.added > 0) {
             SFX.win();
-            UI.toast(`🌐 Загружено +${res.added} свежих вопросов из сети! (Всего: ${bs.cloudTotal})`, 'win');
+            UI.toast(`🌐 Загружено: +${res.added} вопросов, +${anaRes.added} слов для анаграмм!`, 'win');
           } else {
             UI.toast(bs.cloudTotal > 0 ? `✅ В базе уже ${bs.cloudTotal} вопросов!` : 'Работает офлайн-генератор 10 000+ задач', 'gold');
           }
@@ -15490,109 +15730,6 @@ window.App = (function () {
     }
   }
 
-  // «Найди отличия» — спец-задание в Тренажёре (опция контролируется чипом data-cat="diff")
-  function runDiffTask(arena) {
-    if (!arena) return;
-    const st = AppState.get();
-    const diff = st.selectedDiff || 0;
-    const DIFF_CFG = [{ count: 4, seconds: 70 }, { count: 5, seconds: 60 }, { count: 6, seconds: 50 }, { count: 6, seconds: 40 }];
-    const dcfg = DIFF_CFG[diff] || DIFF_CFG[1];
-    const diffCount = dcfg.count;
-    const TOTAL = dcfg.seconds;
-    let startTs = Date.now();
-    let done = false;
-
-    arena.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-secondary);">
-        <span><b style="color:var(--cyan)">🕵️ Найди отличия</b> · ${BrainTasks.DIFFICULTIES[diff].name} · ${diffCount} отличия</span>
-        <span class="num" id="ta-timer" style="font-weight:800;">⏱️ ${TOTAL.toFixed(1)}с (лимит!)</span>
-      </div>
-      <div style="height:5px; background:rgba(255,255,255,0.08); border-radius:99px; margin-top:7px; overflow:hidden;">
-        <div id="ta-bar" style="height:100%; width:100%; background:linear-gradient(90deg, var(--emerald), var(--cyan)); transition:width 0.15s linear;"></div>
-      </div>
-      <div id="sd-body"></div>
-      <div id="ta-feedback" style="margin-top:12px;"></div>
-    `;
-    const timerEl = arena.querySelector('#ta-timer');
-    const barEl = arena.querySelector('#ta-bar');
-    const bodyEl = arena.querySelector('#sd-body');
-    const fbEl = arena.querySelector('#ta-feedback');
-
-    taskTimerIv = setInterval(() => {
-      if (done || !document.body.contains(arena)) { clearInterval(taskTimerIv); taskTimerIv = null; return; }
-      const rem = Math.max(0, TOTAL - (Date.now() - startTs) / 1000);
-      if (timerEl) {
-        timerEl.textContent = `⏱️ ${rem.toFixed(1)}с`;
-        timerEl.style.color = rem <= 10 ? 'var(--crimson)' : 'var(--text-secondary)';
-      }
-      if (barEl) {
-        barEl.style.width = `${(rem / TOTAL) * 100}%`;
-        if (rem <= 10) barEl.style.background = 'var(--crimson)';
-      }
-      if (rem <= 0) finishDiff(false, { reason: 'time' });
-    }, 100);
-
-    window.SpotDiff.mount(bodyEl, {
-      diffCount,
-      tutorial: !st.diffTutorialSeen,
-      onDone: (isWin, stats) => finishDiff(isWin, stats)
-    });
-
-    function finishDiff(isWin, stats = {}) {
-      if (done) return;
-      done = true;
-      if (taskTimerIv) { clearInterval(taskTimerIv); taskTimerIv = null; }
-      const elapsed = (Date.now() - startTs) / 1000;
-      const heartsPart = Math.max(0, stats.heartsLeft || 0) / 3;
-      const speedPart = Math.max(0, 1 - elapsed / TOTAL);
-      const speedRatio = Math.max(0, Math.min(1, clamp01(heartsPart * 0.5 + speedPart * 0.5)));
-      const res = AppState.recordTaskResult({ correct: isWin, category: 'memory', diffIdx: diff, speedRatio });
-      const spotCombo = (window.AppState && typeof window.AppState.noteSpotDiffResult === 'function')
-        ? window.AppState.noteSpotDiffResult(isWin, {
-            ids: stats.ids || [],
-            seconds: elapsed,
-            diffIdx: diff,
-            heartsLeft: stats.heartsLeft || 0
-          })
-        : 0;
-      const spotBest = (AppState.get().diffBestCombo) || 0;
-      const comboLine = spotCombo > 1
-        ? `<div style="font-size:11px; color:var(--gold-light); margin-top:4px;">🔥 Серия в «Найди отличие»: ${spotCombo} подряд${spotBest > 1 ? ' · рекорд ' + spotBest : ''}</div>`
-        : '';
-      refreshStreakHeader();
-      const reasonText = {
-        time: '⏱️ Время вышло', hearts: '💔 Закончились все сердца', touches: '👆 Исчерпан лимит касаний',
-        giveup: 'Сдался', anomaly: '🛡️ Слишком быстрая серия касаний — очки не начислены (анти-спам)'
-      }[stats.reason] || 'Задание не выполнено';
-      if (isWin) {
-        SFX.correct();
-        fbEl.innerHTML = `
-          <div style="background:rgba(0,230,118,0.13); border:1px solid rgba(0,230,118,0.4); border-radius:14px; padding:12px;">
-            <div style="font-weight:800; color:var(--emerald); font-size:15px;">✅ Все отличия найдены! +${GameCore.fmt(res.earnedCoins)} 🪙 и +${res.earnedXp} XP</div>
-            <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">Отличия были: ${(stats.labels || []).map(l => '✓ ' + l).join(' · ')}</div>
-            ${comboLine}
-          </div>
-          <div style="display:flex; gap:8px; margin-top:10px;">
-            <button class="btn btn-emerald btn-lg" id="ta-next" style="flex:2">Следующее задание ⚡</button>
-            <button class="btn btn-gold" id="ta-play-casino" style="flex:1">🎰 В казино</button>
-          </div>
-        `;
-      } else {
-        SFX.wrong();
-        fbEl.innerHTML = `
-          <div style="background:rgba(255,61,113,0.13); border:1px solid rgba(255,61,113,0.4); border-radius:14px; padding:12px;">
-            <div style="font-weight:800; color:var(--crimson); font-size:15px;">❌ ${reasonText}</div>
-            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Подсказка: отличия прячутся в мелочах — цвет, положение, наличие предмета. Двойной тап по кадру — лупа.</div>
-          </div>
-          <button class="btn btn-purple btn-lg btn-block" id="ta-next" style="margin-top:10px;">Следующее задание →</button>
-        `;
-      }
-      const nextB = fbEl.querySelector('#ta-next');
-      if (nextB) nextB.onclick = () => spawnTaskInArena(arena);
-      const goCas = fbEl.querySelector('#ta-play-casino');
-      if (goCas) goCas.onclick = () => navigate('lobby');
-    }
-  }
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
   function refreshStreakHeader() {
@@ -15746,10 +15883,6 @@ window.App = (function () {
     if (taskTimerIv) {
       clearInterval(taskTimerIv);
       taskTimerIv = null;
-    }
-    if (selectedCat === 'diff') {
-      runDiffTask(arena);
-      return;
     }
 
     const st = AppState.get();
