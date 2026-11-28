@@ -1,6 +1,6 @@
 // BrainRoyale — сервис-воркер PWA.
 // Стратегия: навигация — network-first (свежие деплои важнее), ассеты — cache-first с фоновым докачиванием.
-const CACHE = 'brainroyale-2.19.0';
+const CACHE = 'brainroyale-2.21.0';
 const SHELL = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/games/penguin/bg.jpg', './assets/games/penguin/penguin.jpg', './assets/games/penguin/splash.jpg', './assets/games/holdwin/bg.jpg'];
 
 self.addEventListener('install', (event) => {

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <script>
-    window.BR_VERSION = '2.19.0';
+    window.BR_VERSION = '2.21.0';
     (function () {
       var KEY = 'br_error_log_v1';
       function push(msg, extra) {
@@ -46,7 +46,7 @@
       selection: function () { try { if (this.enabled()) this.tg().HapticFeedback.selectionChanged(); } catch (_) {} }
     };
   </script>
-  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.19.0)</title>
+  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.21.0)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BrainRoyale — Умное Казино 🧠🎰" />
   <meta property="og:description" content="Монеты только за решение задач! 25 игр, 7 тренажёров мозга, 0₽ донатов." />
@@ -1157,14 +1157,16 @@ html, body {
 .pgn-floe.done { background:rgba(0,230,118,0.22); border-color:rgba(0,230,118,0.6); box-shadow:0 0 12px rgba(0,230,118,0.35); }
 .pgn-floe.goal { border-color:rgba(255,213,74,0.75); background:rgba(255,213,74,0.14); }
 .pgn-msg { font-size:13px; font-weight:800; min-height:22px; color:#ffd54a; text-shadow:0 1px 4px #000; }
-.pgn-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
-.pgn-jump-btn { display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 6px !important; border:1px solid rgba(0,212,255,0.4) !important; background:rgba(3,28,38,0.85) !important; border-radius:14px !important; color:#d7f6ff !important; cursor:pointer; transition:transform .12s, box-shadow .12s; font-family:inherit; }
-.pgn-jump-btn:active { transform:scale(0.96); }
-.pgn-jump-btn:hover { box-shadow:0 0 14px rgba(0,212,255,0.35); }
-.pgn-lane-icon { font-size:22px; }
-.pgn-lane-name { font-size:11px; font-weight:800; }
-.pgn-lane-odds { font-size:10px; color:#8fd8ee; }
-.pgn-cash-row { display:flex; gap:8px; margin-top:10px; }
+.pgn-actions { display:flex; gap:8px; margin-top:10px; }
+.pgn-jump-big { flex:1.35; font-size:17px; font-weight:900; border:1px solid rgba(0,212,255,0.5) !important; background:linear-gradient(180deg, rgba(0,90,120,0.92), rgba(3,28,38,0.96)) !important; color:#d7f6ff !important; border-radius:14px !important; padding:12px 8px !important; cursor:pointer; letter-spacing:0.2px; transition:transform .12s, box-shadow .12s; font-family:inherit; text-shadow:0 1px 3px #000; }
+.pgn-jump-big:hover:not(:disabled) { box-shadow:0 0 18px rgba(0,212,255,0.45); }
+.pgn-jump-big:active:not(:disabled) { transform:scale(0.97); }
+.pgn-jump-big:disabled { opacity:0.5; cursor:not-allowed; }
+.pgn-act-sub { display:block; font-size:10px; font-weight:700; color:#8fd8ee; margin-top:3px; letter-spacing:0.2px; }
+.pgn-cashbtn { flex:1; align-self:stretch; font-size:15px !important; }
+.pgn-floe.crack { border-color:rgba(255,96,96,0.7); background:radial-gradient(circle, rgba(90,26,14,0.75), rgba(50,14,8,0.85)); box-shadow:inset 0 0 12px rgba(255,90,60,0.45); }
+@keyframes pgn-shiver { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-3px) rotate(-1.1deg); } 75% { transform:translateX(3px) rotate(1.1deg); } }
+.pgn-avatar.pgn-shiver img { animation:pgn-shiver 0.38s linear 2; }
 
 /* ===== Монеты Судьбы (Hold & Win) ===== */
 .hdw-stage { background:#100a04; border:1px solid rgba(255,213,74,0.32); border-radius:18px; padding:10px; overflow:hidden; box-shadow:inset 0 0 60px rgba(255,213,74,0.08); }
@@ -1180,6 +1182,14 @@ html, body {
 .hdw-cell.jack10 { background:radial-gradient(circle at 33% 30%, #efe0ff, #b47cf0 45%, #5b2d8f 85%); border-color:#d9b8ff; color:#2a0b47; box-shadow:0 0 17px rgba(180,124,240,0.62), inset 0 -4px 8px rgba(60,10,110,0.65), inset 0 4px 7px rgba(255,255,255,0.7); }
 .hdw-cell.jack100 { background:radial-gradient(circle at 33% 30%, #ffd1d1, #ff5a5a 45%, #7f1010 85%); border-color:#ffb0b0; color:#3d0505; box-shadow:0 0 20px rgba(255,90,90,0.7), inset 0 -4px 8px rgba(90,0,0,0.7), inset 0 4px 7px rgba(255,255,255,0.7); }
 @keyframes hdw-pop { 0% { transform:scale(0.25); opacity:0; } 55% { transform:scale(1.3); } 100% { transform:scale(1); } }
+@keyframes hdw-drop {
+  0% { transform:translate(var(--dx, 0px), -320px) rotate(-16deg) scale(0.6); opacity:0; }
+  52% { transform:translate(calc(var(--dx, 0px) * 0.35), 12px) rotate(7deg) scale(1.22); opacity:1; }
+  74% { transform:translate(0, -6px) rotate(-2.5deg) scale(0.95); }
+  88% { transform:translate(0, 3px) rotate(1deg) scale(1.04); }
+  100% { transform:translate(0, 0) rotate(0deg) scale(1); opacity:1; }
+}
+.hdw-cell.coin.hdw-drop { animation:hdw-drop 0.66s cubic-bezier(.22,.9,.32,1.15) both; }
 .hdw-msg { font-size:13px; font-weight:800; min-height:22px; color:#ffd54a; text-shadow:0 1px 5px #000; }
 
 
@@ -3570,6 +3580,51 @@ window.BrainTasks = (function () {
 
   const ANAGRAM_TIERS = [[4, 5], [6, 6], [7, 7], [8, 9]];
 
+  const AN_VOWELS = 'аеёиоуыэюя';
+  let anagramCacheStamp = '';
+  let anagramCacheMap = null;
+  let anagramCacheSet = null;
+
+  function anagramBankStamp() { return ANAGRAM_BUILTIN.length + ':' + anagramDownloadBank.length; }
+
+  // Индекс «ключ -> настоящие анаграммы в словаре» (перестраивается при докачке словаря)
+  function anagramIndex() {
+    const stamp = anagramBankStamp();
+    if (stamp !== anagramCacheStamp) {
+      const map = new Map();
+      const set = new Set();
+      for (const w of anagramAllWords()) {
+        set.add(w);
+        const k = w.split('').sort().join('');
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(w);
+      }
+      anagramCacheMap = map;
+      anagramCacheSet = set;
+      anagramCacheStamp = stamp;
+    }
+    return { map: anagramCacheMap, set: anagramCacheSet };
+  }
+
+  function shuffledLetters(word) {
+    const p = word.split('');
+    for (let i = p.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = p[i]; p[i] = p[j]; p[j] = t;
+    }
+    return p.join('');
+  }
+
+  // Штраф за «не по-русски»: 3+ гласные подряд или 4+ согласные подряд
+  function anagramPermScore(s) {
+    let penalty = 0, conRun = 0, vowRun = 0;
+    for (const ch of s) {
+      if (AN_VOWELS.includes(ch)) { vowRun++; conRun = 0; if (vowRun >= 3) penalty += 3; }
+      else { conRun++; vowRun = 0; if (conRun >= 4) penalty += 3; }
+    }
+    return penalty;
+  }
+
   function genAnagram(diffIdx) {
     const d = Math.max(0, Math.min(3, Number(diffIdx) || 0));
     const [lo, hi] = ANAGRAM_TIERS[d];
@@ -3592,22 +3647,38 @@ window.BrainTasks = (function () {
       scrambled = shuffle(word.split('')).join('');
     }
 
-    const all = anagramAllWords();
-    const sameLen = shuffle(all.filter((w) => w !== word && w.length === word.length));
-    const pool = sameLen.slice(0, 3);
+    // ВСЕ варианты — из ТОЧНО тех же букв: настоящие анаграммы из словаря +
+    // перестановки, которых в словаре нет. «Отгадать по исключениям» больше нельзя.
+    const idx = anagramIndex();
+    const key = word.split('').sort().join('');
+    const dictAna = (idx.map.get(key) || []).filter((w) => w !== word);
+    const pool = shuffle(dictAna.slice()).slice(0, 3);
+    const seen = new Set([word, ...pool]);
+    const candidates = [];
     let guard = 0;
-    while (pool.length < 3 && guard < 60) {
+    while (candidates.length < 6 && guard < 150) {
       guard++;
+      const s = shuffledLetters(word);
+      if (seen.has(s) || idx.set.has(s)) continue;
+      seen.add(s);
+      candidates.push({ s, score: anagramPermScore(s) });
+    }
+    candidates.sort((a, b) => a.score - b.score); // сначала «по-русски» выглядящие
+    while (pool.length < 3 && candidates.length > 0) pool.push(candidates.shift().s);
+    guard = 0;
+    while (pool.length < 3 && guard < 400) { // предохранитель: почти никогда не нужен
+      guard++;
+      const all = anagramAllWords();
       const w = all[randInt(0, all.length - 1)];
-      if (w !== word && pool.indexOf(w) === -1) pool.push(w);
+      if (w !== word && pool.indexOf(w) === -1 && w.length === word.length) pool.push(w);
     }
 
     return {
       type: 'choice',
-      question: `🔤 Какое слово зашифровано анаграммой «${scrambled.toUpperCase().split('').join(' ')}»?`,
+      question: `🔤 Какое слово зашифровано анаграммой «${scrambled.toUpperCase().split('').join(' ')}»? (все варианты — из тех же букв)`,
       options: shuffle([word].concat(pool.slice(0, 3))),
       answer: word,
-      explain: `«${scrambled.toUpperCase()}» → «${word}». Отгаданное слово больше не встретится, пока словарь не пройден целиком!`
+      explain: `«${scrambled.toUpperCase()}» → «${word}». Варианты собраны из тех же букв — решает только словарный запас!`
     };
   }
 
@@ -7838,7 +7909,8 @@ window.GameCore = (function () {
       const msgEl = root.querySelector('#hdw-msg');
       const betPanel = root.querySelector('#hdw-bet');
 
-      function renderGrid() {
+      function renderGrid(fresh = []) {
+        // fresh = индексы клеток с монетами, которые упали ИМЕННО в этом респине
         let html = '';
         for (let i = 0; i < HDW_CELLS; i++) {
           const v = cells[i];
@@ -7846,7 +7918,11 @@ window.GameCore = (function () {
             html += '<div class="hdw-cell"></div>';
           } else {
             const lbl = hdwCoinLabel(v);
-            html += '<div class="hdw-cell coin ' + hdwCoinClass(v) + '"><div class="hdw-val">×' + v + '</div>' +
+            const fi = fresh.indexOf(i);
+            const drop = fi >= 0 ? ' hdw-drop' : '';
+            const dx = fi >= 0 ? (Math.sin((i + 3) * 2.13 + spinNo * 1.71 + totalRaw) * 26).toFixed(1) + 'px' : '0px';
+            const style = fi >= 0 ? ' style="--dx:' + dx + '; animation-delay:' + (fi * 120) + 'ms"' : '';
+            html += '<div class="hdw-cell coin ' + hdwCoinClass(v) + drop + '"' + style + '><div class="hdw-val">×' + v + '</div>' +
               (lbl ? '<div class="hdw-lbl">' + lbl + '</div>' : '') + '</div>';
           }
         }
@@ -7902,7 +7978,7 @@ window.GameCore = (function () {
           if (respinsLeft > 0) msg('…пусто. Осталось респинов: <b>' + respinsLeft + '</b>');
           else msg('…монеты больше не прилипают.');
         }
-        renderGrid();
+        renderGrid(landed);
         renderHud();
         if (respinsLeft > 0) later(() => doRespin(), 720);
         else later(() => finishRound(), 650);
@@ -7953,17 +8029,16 @@ window.GameCore = (function () {
   });
 
   // =========================================================================
-  // 8.5 ПЕНГВИН И ЛЬДИНА (выбор прыжка: осторожный / с разгону / сверх-прыжок)
+  // 8.5 ПЕНГВИН И ЛЬДИНА (две кнопки: прыгнуть или вывести — без «безопасных» прыжков)
   // =========================================================================
   let pgnCleanup = null;
 
   const PGN_MAX = 9;
   const PGN_RAKE = 0.9;
-  const PGN_LANES = [
-    { id: 'safe', icon: '🧊', name: 'Осторожный', p: 0.90, b: 0.12 },
-    { id: 'mid',  icon: '💨', name: 'С разгону',  p: 0.70, b: 0.436 },
-    { id: 'mega', icon: '🚀', name: 'Сверх-прыжок', p: 0.55, b: 0.83 }
-  ];
+  // ОДИНАКОВЫЙ риск на каждом прыжке: 55% выдержать, банк ×1.827.
+  // EV прыжка 1.00485 → RTP растёт с глубиной кэшаута 90.4% → 94.0% (см. mathInfo).
+  const PGN_P = 0.55;
+  const PGN_MULT = 1.827;
 
   GameCore.registerGame({
     id: 'penguin',
@@ -7973,10 +8048,10 @@ window.GameCore = (function () {
     tag: 'НОВИНКА',
     tagColor: '#00d4ff',
     glow: '#00d4ff',
-    maxWin: 'x207',
-    rtp: '~94%',
-    desc: 'Пингвин прыгает по льдинам над полыньёй — и льдина в любой момент может уйти под воду. Осторожно? Азартно? Или с полным риском?',
-    mathInfo: '9 прыжков через полынью. Три типа прыжка, у каждого честные шансы, что льдина держится: 🧊 Осторожный (+12.0% к банку, выдержит в 90%), 💨 С разгону (+43.6%, в 70%), 🚀 Сверх-прыжок (+83.0%, в 55%). Выплата = ставка × банк × 0.9 (рак 10%). Кэшаут в любой момент после прыжка. Измеренная RTP по глубине кэшаута (Монте-Карло, 300k походов): 90.2–91.0 / 91.3–91.7 / 92.0 / 91.9–93.1 / 92.6–94.1 / 92.7–94.8 / 94.2–95.4 / 92.9–96.2 / 93.6–97.1 (%). Расчётный потолок (9 сверх-прыжков подряд): 1.83⁹×0.9 ≈ x207. Тактика простая: чем глубже, тем ближе к возврату ставки — но и риск утонуть растёт.',
+    maxWin: 'x204',
+    rtp: '90–94%',
+    desc: 'Пингвин прыгает по льдинам над полыньёй. Два решения: прыгнуть (льдина держится с шансом 55%, банк растёт ×1.827) или вывести банк. Никаких «безопасных» прыжков.',
+    mathInfo: '9 прыжков через полынью — два решения: 🐧 Прыгнуть или 💰 Вывести, больше кнопок нет. Каждый прыжок честный и одинаковый: льдина выдерживает с вероятностью 55%, банк множится на ×1.827. Никаких «безопасных» вариантов — риск растёт только потому, что ставка в игре. Выплата = ставка × банк × 0.9 (рак 10%). RTP по глубине кэшаута (из формулы, точная): 90.4 / 90.9 / 91.3 / 91.8 / 92.2 / 92.7 / 93.1 / 93.6 / 94.0 % — перевес всегда у казино, глубокий кэшаут выгоднее раннего. Полная вылазка 9 прыжков: 0.55⁹ ≈ 0.46% случаев, потолок 1.827⁹×0.9 ≈ x204. Тактика: чем глубже — тем ближе к возврату ставки, но каждая льдина может уйти под воду.',
     unmount() {
       if (pgnCleanup) {
         pgnCleanup();
@@ -8015,12 +8090,11 @@ window.GameCore = (function () {
               <div class="pgn-col">
                 <div class="pgn-hud"><span>Прыжок: <b class="num" id="pgn-jump">0/${PGN_MAX}</b></span><span>Банк: <b class="num" id="pgn-pot" style="color:#ffd54a">x1.00</b></span></div>
                 <div class="pgn-track" id="pgn-track"></div>
-                <div class="pgn-msg" id="pgn-msg">Берег впереди — полынья ждёт. Выбирай прыжок!</div>
+                <div class="pgn-msg" id="pgn-msg">Берег впереди — полынья ждёт. Жми «На лёд!»</div>
               </div>
             </div>
           </div>
-          <div class="pgn-choices" id="pgn-choices" style="display:none;"></div>
-          <div class="pgn-cash-row" id="pgn-cash-row" style="display:none;"></div>
+          <div class="pgn-actions" id="pgn-actions" style="display:none;"></div>
         </div>
         <div class="bet-panel" id="pgn-bet"></div>
       `;
@@ -8031,8 +8105,7 @@ window.GameCore = (function () {
       const potEl = root.querySelector('#pgn-pot');
       const trackEl = root.querySelector('#pgn-track');
       const msgEl = root.querySelector('#pgn-msg');
-      const choicesEl = root.querySelector('#pgn-choices');
-      const cashRow = root.querySelector('#pgn-cash-row');
+      const actionsEl = root.querySelector('#pgn-actions');
       const betPanel = root.querySelector('#pgn-bet');
 
       function cashWin() { return Math.round(betAmount * pot * PGN_RAKE); }
@@ -8044,6 +8117,7 @@ window.GameCore = (function () {
           let glyph = '🧊';
           if (i === PGN_MAX) { cls += ' goal'; glyph = '🚢'; }
           if (i <= jump) cls += ' done';
+          else if (jump >= 5) { cls += ' crack'; glyph = '🧨'; }  // лёд на исходе — визуал честного риска
           html += '<div class="' + cls + '">' + (i <= jump ? '✓' : glyph) + '</div>';
         }
         trackEl.innerHTML = html;
@@ -8055,59 +8129,51 @@ window.GameCore = (function () {
         renderTrack();
       }
 
-      function renderChoices() {
-        if (!active || jump >= PGN_MAX || busy) { choicesEl.style.display = 'none'; choicesEl.innerHTML = ''; return; }
-        choicesEl.style.display = 'grid';
-        choicesEl.innerHTML = PGN_LANES.map((L) => `
-          <button class="pgn-jump-btn" data-lane="${L.id}">
-            <span class="pgn-lane-icon">${L.icon}</span>
-            <span class="pgn-lane-name">${L.name}</span>
-            <span class="pgn-lane-odds">${Math.round(L.p * 100)}% выдержит · +${(L.b * 100).toFixed(1)}%</span>
-          </button>`).join('');
-        choicesEl.querySelectorAll('.pgn-jump-btn').forEach((btn) => {
-          btn.onclick = () => doJump(PGN_LANES.find((L) => L.id === btn.dataset.lane));
-        });
+      // ТОЛЬКО 2 КНОПКИ: 🐧 Прыгнуть и 💰 Вывести. Выбор сложности — иллюзия: решает каждый прыжок.
+      function renderActions() {
+        if (!active || busy) { actionsEl.style.display = 'none'; actionsEl.innerHTML = ''; return; }
+        if (jump >= PGN_MAX) { actionsEl.style.display = 'none'; actionsEl.innerHTML = ''; return; }
+        const win = jump >= 1 ? cashWin() : 0;
+        actionsEl.style.display = 'flex';
+        actionsEl.innerHTML = `
+          <button class="pgn-jump-big num" id="pgn-jumpbtn">🐧 Прыгнуть<span class="pgn-act-sub">льдина 55% · банк ×1.827</span></button>
+          <button class="btn btn-emerald btn-lg num pgn-cashbtn" id="pgn-cash" ${jump < 1 ? 'disabled' : ''}>💰 Вывести<span class="pgn-act-sub" style="color:#0b3d22;">${jump >= 1 ? '+' + GameCore.fmt(win) + ' 🪙' : 'нужен хотя бы 1 прыжок'}</span></button>
+        `;
+        actionsEl.querySelector('#pgn-jumpbtn').onclick = () => doJump();
+        const cashBtn = actionsEl.querySelector('#pgn-cash');
+        if (cashBtn) cashBtn.onclick = () => { if (jump >= 1 && !busy) endRun('cash'); };
       }
 
-      function renderCash() {
-        if (active && jump >= 1 && !busy) {
-          const win = cashWin();
-          cashRow.style.display = 'flex';
-          cashRow.innerHTML = `
-            <button class="btn btn-emerald btn-lg num" id="pgn-cash" style="flex:1.4;">💰 Забрать ${GameCore.fmt(win)} 🪙</button>
-            <button class="btn btn-purple btn-lg" id="pgn-stay" style="flex:1;">🐧 Ещё прыжок</button>
-          `;
-          cashRow.querySelector('#pgn-cash').onclick = () => endRun('cash');
-          cashRow.querySelector('#pgn-stay').onclick = () => { SFX.tap(); renderChoices(); };
-        } else {
-          cashRow.style.display = 'none';
-          cashRow.innerHTML = '';
-        }
+      function PGN_JUMP_MSGS(j) {
+        if (j <= 2) return '🧊 Льдина выдержала! Банк ×';
+        if (j <= 4) return '💨 Лёд трещит… выдержал! Банк ×';
+        if (j <= 6) return '⚡ Каждая льдина кричит! Банк ×';
+        return '🔥 Лёд ломается под лапами! Банк ×';
       }
 
-      function doJump(lane) {
+      function doJump() {
         if (!active || busy || jump >= PGN_MAX) return;
         busy = true;
         SFX.tap();
-        avatarEl.classList.remove('pgn-hop');
+        avatarEl.classList.remove('pgn-hop', 'pgn-shiver');
         void avatarEl.offsetWidth;
         avatarEl.classList.add('pgn-hop');
+        if (jump >= 6) avatarEl.classList.add('pgn-shiver');  // лёд на пределе — дрожим
         msgEl.textContent = '🐧 Пингвин прыгает, льдина трещит…';
-        choicesEl.style.display = 'none';
-        cashRow.style.display = 'none';
+        actionsEl.style.display = 'none';
+        actionsEl.innerHTML = '';
         later(() => {
-          const holds = Math.random() < lane.p;
+          const holds = Math.random() < PGN_P;
           if (holds) {
-            pot *= (1 + lane.b);
+            pot *= PGN_MULT;
             jump += 1;
-            SFX.gem(Math.min(jump, 8));
-            if (window.FX) window.FX.flash('rgba(0,212,255,0.22)');
-            msgEl.innerHTML = lane.icon + ' Льдина выдержала! Банк ×' + (1 + lane.b).toFixed(2);
+            SFX.gem(Math.min(jump + 1, 9));
+            if (window.FX) window.FX.flash(jump >= 6 ? 'rgba(0,230,118,0.32)' : 'rgba(0,212,255,0.22)');
+            msgEl.innerHTML = PGN_JUMP_MSGS(jump) + pot.toFixed(2);
             busy = false;
             renderShell();
             if (jump >= PGN_MAX) { later(() => endRun('max'), 700); return; }
-            renderCash();
-            renderChoices();
+            renderActions();
           } else {
             imgEl.src = 'assets/games/penguin/splash.jpg';
             avatarEl.classList.add('pgn-sink');
@@ -8123,10 +8189,8 @@ window.GameCore = (function () {
       function endRun(kind) {
         active = false;
         busy = false;
-        choicesEl.style.display = 'none';
-        choicesEl.innerHTML = '';
-        cashRow.style.display = 'none';
-        cashRow.innerHTML = '';
+        actionsEl.style.display = 'none';
+        actionsEl.innerHTML = '';
         if (kind === 'death') {
           msgEl.innerHTML = '🥶 Пингвин ушёл под лёд. Ставка сгорела.';
           renderShell();
@@ -8155,10 +8219,9 @@ window.GameCore = (function () {
             active = true;
             imgEl.src = 'assets/games/penguin/penguin.jpg';
             avatarEl.classList.remove('pgn-sink');
-            msgEl.textContent = 'Шаг 1. Впереди полынья — выбирай прыжок!';
+            msgEl.textContent = 'Шаг 1. Каждый прыжок: 55% выдержать, банк ×1.827. Прыгать или выводить?';
             renderShell();
-            renderChoices();
-            renderCash();
+            renderActions();
             betPanel.innerHTML = '';
           }
         });
