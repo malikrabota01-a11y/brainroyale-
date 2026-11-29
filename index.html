@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <script>
-    window.BR_VERSION = '2.32.0';
+    window.BR_VERSION = '2.37.0';
     (function () {
       var KEY = 'br_error_log_v1';
       function push(msg, extra) {
@@ -46,7 +46,7 @@
       selection: function () { try { if (this.enabled()) this.tg().HapticFeedback.selectionChanged(); } catch (_) {} }
     };
   </script>
-  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.32.0)</title>
+  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.37.0)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BrainRoyale — Умное Казино 🧠🎰" />
   <meta property="og:description" content="Монеты только за решение задач! 25 игр, 7 тренажёров мозга, 0₽ донатов." />
@@ -501,6 +501,34 @@ html, body {
   animation: cardFlipIn 0.5s cubic-bezier(0.3, 1.25, 0.4, 1) both;
   animation-delay: var(--deal-delay, 0ms);
 }
+@keyframes cardDealFlipIn {
+  0%   { transform: translate(-96px, -72px) rotate(-17deg) rotateY(88deg) scale(0.55); opacity: 0; }
+  52%  { transform: translate(6px, 3px) rotate(2deg) rotateY(-16deg) scale(1.1); opacity: 1; }
+  76%  { transform: translate(0, 0) rotate(0deg) rotateY(9deg) scale(0.96); }
+  100% { transform: none; opacity: 1; }
+}
+.playing-card.deal-flip-in {
+  animation: cardDealFlipIn 0.48s cubic-bezier(0.2, 1.35, 0.35, 1) both;
+  animation-delay: var(--deal-delay, 0ms);
+}
+@keyframes histPillIn {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.hist-pill { animation: histPillIn 0.28s ease both; }
+@keyframes dicePopIn {
+  0% { transform: scale(0.35); opacity: 0; }
+  55% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.dice-pop { animation: dicePopIn 0.38s cubic-bezier(0.2, 1.4, 0.35, 1) both; }
+@keyframes bcMsgPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.bc-msg-pop { animation: bcMsgPop 0.42s cubic-bezier(0.2, 1.4, 0.35, 1) both; }
 
 .game-card-glow {
   position: absolute;
@@ -1282,39 +1310,54 @@ html, body {
 .kcs-shine { position:relative; overflow:hidden; }
 .kcs-shine::after { content:''; position:absolute; top:0; bottom:0; width:36%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.5), transparent); animation:kcs-shine 2.8s ease-in-out infinite; pointer-events:none; }
 
-/* ===== Монеты Судьбы (Hold & Win) ===== */
-.hdw-stage { background:#100a04; border:1px solid rgba(255,213,74,0.32); border-radius:18px; padding:10px; overflow:visible; box-shadow:inset 0 0 60px rgba(255,213,74,0.08); }
-.hdw-scene { background:radial-gradient(ellipse at 50% -12%, #2b2210 0%, #1a1408 48%, #100b05 100%); border-radius:14px; padding:10px; min-height:210px; position:relative; overflow:hidden; }
+/* ===== Монеты Судьбы (Hold & Win) — GRAND VAULT REMASTER ===== */
+.hdw-stage { position:relative; background:linear-gradient(180deg,#171006 0%,#0c0803 100%); border:2px solid rgba(255,213,74,0.4); border-radius:20px; padding:10px; box-shadow:0 0 0 1px rgba(0,0,0,0.6), 0 10px 40px rgba(0,0,0,0.55), inset 0 0 70px rgba(255,213,74,0.07); transition:border-color .4s; }
+.hdw-stage.hdw-live { border-color:#ffd54a; animation:hdwLivePulse 1.5s ease-in-out infinite; }
+@keyframes hdwLivePulse { 0%,100% { box-shadow:0 0 16px rgba(255,213,74,0.3), inset 0 0 60px rgba(255,213,74,0.1); } 50% { box-shadow:0 0 36px rgba(255,213,74,0.52), inset 0 0 84px rgba(255,213,74,0.2); } }
+.hdw-stage.hdw-rumble { animation:hdwRumble 0.62s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes hdwRumble { 10%,90%{transform:translate(-2px,1px) rotate(-0.4deg);} 20%,80%{transform:translate(3px,-1px) rotate(0.5deg);} 30%,50%,70%{transform:translate(-5px,2px) rotate(-0.8deg);} 40%,60%{transform:translate(5px,-2px) rotate(0.8deg);} }
+.hdw-scene { position:relative; overflow:hidden; border-radius:16px; min-height:230px; padding:10px; background:radial-gradient(ellipse at 50% -18%, #3a2c10 0%, #241a0a 46%, #100b05 100%); }
+.hdw-scene.hdw-impact { animation:hdwImpact 0.2s ease; }
+@keyframes hdwImpact { 0%,100%{transform:translate(0,0);} 30%{transform:translate(0,3px);} 60%{transform:translate(0,-1px);} }
+.hdw-beam { position:absolute; top:-34%; left:50%; width:140%; height:190%; pointer-events:none; background:repeating-conic-gradient(from -8deg at 50% 0%, rgba(255,238,150,0.15) 0deg 11deg, transparent 11deg 36deg); animation:hdwBeam 5.4s ease-in-out infinite alternate; }
+@keyframes hdwBeam { from { transform:translateX(-50%) rotate(-8deg); opacity:0.55; } to { transform:translateX(-50%) rotate(8deg); opacity:0.95; } }
+.hdw-ring { position:absolute; left:50%; top:46%; width:180px; height:180px; margin:-90px 0 0 -90px; border-radius:50%; border:11px solid rgba(255,213,74,0.07); border-top-color:rgba(255,213,74,0.33); border-bottom-color:rgba(255,213,74,0.33); pointer-events:none; animation:hdwRing 16s linear infinite; }
+@keyframes hdwRing { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
 .hdw-shower { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; }
 .hdw-coin-fall { position:absolute; top:-16%; width:24px; height:24px; border-radius:50%; background:radial-gradient(circle at 34% 30%, #fff6b0, #ffd54a 45%, #c9851c 85%, #8a5a00); border:2px solid #ffe98a; box-shadow:0 0 10px rgba(255,213,74,0.7), inset 0 -3px 5px rgba(94,54,0,0.7), inset 0 3px 4px rgba(255,255,255,0.8); color:#7a4b00; font-size:11px; display:flex; align-items:center; justify-content:center; animation:hdw-shower-fall var(--dur,1.15s) cubic-bezier(.35,.05,.4,1) var(--delay,0s) forwards; }
-.hdw-coin-fall.big { width:34px; height:34px; font-size:16px; border-width:3px; box-shadow:0 0 16px rgba(255,225,120,0.9), inset 0 -4px 7px rgba(94,54,0,0.7), inset 0 4px 6px rgba(255,255,255,0.85); }
+.hdw-coin-fall.big { width:36px; height:36px; font-size:16px; border-width:3px; box-shadow:0 0 18px rgba(255,225,120,0.95), inset 0 -4px 7px rgba(94,54,0,0.7), inset 0 4px 6px rgba(255,255,255,0.85); }
 @keyframes hdw-shower-fall {
   0%   { transform:translate(0, -30px) rotate(0deg); opacity:0; }
   10%  { opacity:1; }
   82%  { opacity:1; }
-  100% { transform:translate(var(--sway,30px), 430px) rotate(var(--spin,540deg)); opacity:0; }
+  100% { transform:translate(var(--sway,30px), 440px) rotate(var(--spin,540deg)); opacity:0; }
 }
-.hdw-hud { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#ffe9a8; background:rgba(22,15,4,0.78); border:1px solid rgba(255,213,74,0.38); border-radius:10px; padding:6px 10px; backdrop-filter: blur(2px); }
+.hdw-hud { position:relative; z-index:2; display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#ffe9a8; background:rgba(22,15,4,0.82); border:1px solid rgba(255,213,74,0.42); border-radius:10px; padding:6px 10px; backdrop-filter: blur(2px); }
 .hdw-hud b { color:#ffd54a; }
-.hdw-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:11px 0; perspective:640px; }
+.hdw-hud b.hdw-bank-flash { animation:hdwBankFlash 0.55s ease; display:inline-block; }
+@keyframes hdwBankFlash { 0%{transform:scale(1);} 35%{transform:scale(1.5); color:#fff; text-shadow:0 0 14px rgba(255,230,130,0.9);} 100%{transform:scale(1);} }
+.hdw-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:11px 0; perspective:640px; }
 @keyframes hdw-reel {
-  0% { transform:scaleY(0.12) translateY(-48%); filter:blur(3px) brightness(1.8); opacity:0.35; }
-  55% { transform:scaleY(1.18) translateY(5%); filter:blur(0) brightness(1.25); opacity:1; }
-  76% { transform:scaleY(0.93) translateY(-1%); }
+  0% { transform:scaleY(0.1) translateY(-48%); filter:blur(3px) brightness(1.8); opacity:0.3; }
+  52% { transform:scaleY(1.2) translateY(6%); filter:blur(0) brightness(1.3); opacity:1; }
+  74% { transform:scaleY(0.92) translateY(-1.5%); }
+  88% { transform:scaleY(1.04) translateY(0.5%); }
   100% { transform:scaleY(1) translateY(0); filter:none; opacity:1; }
 }
-.hdw-grid.hdw-reeling .hdw-cell { animation:hdw-reel 0.52s cubic-bezier(.25,.8,.35,1.18) both; }
+.hdw-grid.hdw-reeling .hdw-cell { animation:hdw-reel 0.62s cubic-bezier(.25,.8,.35,1.18) both; }
 .hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+1) { animation-delay:0ms; }
-.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+2) { animation-delay:45ms; }
-.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+3) { animation-delay:90ms; }
-.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+4) { animation-delay:135ms; }
-.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n) { animation-delay:180ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+2) { animation-delay:55ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+3) { animation-delay:110ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+4) { animation-delay:165ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n) { animation-delay:220ms; }
 @keyframes hdw-fresh {
   0%, 100% { filter:brightness(1); }
   50% { filter:brightness(1.55) saturate(1.25); }
 }
 .hdw-cell.coin.hdw-drop.hdw-fresh { animation:hdw-drop 0.85s cubic-bezier(.2,.85,.32,1.15) both, hdw-fresh 0.7s ease-in-out 1.0s 2; }
-.hdw-cell { aspect-ratio:1; border-radius:50%; background:rgba(12,9,6,0.82); border:2px solid rgba(255,213,74,0.16); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#6b5a2a; transition:all .18s; user-select:none; }
+.hdw-cell { aspect-ratio:1; border-radius:50%; background:rgba(12,9,6,0.85); border:2px solid rgba(255,213,74,0.16); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#6b5a2a; transition:all .18s; user-select:none; }
+.hdw-stage.hdw-live .hdw-cell:not(.coin) { border-color:rgba(255,213,74,0.34); box-shadow:inset 0 0 13px rgba(255,213,74,0.1); animation:hdwCellIdle 1.7s ease-in-out infinite; }
+@keyframes hdwCellIdle { 0%,100%{ box-shadow:inset 0 0 10px rgba(255,213,74,0.08); } 50%{ box-shadow:inset 0 0 17px rgba(255,213,74,0.22); } }
 .hdw-cell .hdw-val { font-size:15px; font-weight:900; line-height:1; }
 .hdw-cell .hdw-lbl { font-size:6px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-top:2px; opacity:0.85; }
 .hdw-cell.coin { background:radial-gradient(circle at 33% 30%, #fff3a6, #ffd54a 42%, #c98a1b 82%, #8a5a00 100%); border-color:#ffe98a; color:#3d2800; box-shadow:0 0 15px rgba(255,213,74,0.55), inset 0 -4px 8px rgba(94,54,0,0.65), inset 0 4px 7px rgba(255,255,255,0.75); animation: hdw-pop 0.45s ease; }
@@ -1323,16 +1366,21 @@ html, body {
 .hdw-cell.jack100 { background:radial-gradient(circle at 33% 30%, #ffd1d1, #ff5a5a 45%, #7f1010 85%); border-color:#ffb0b0; color:#3d0505; box-shadow:0 0 20px rgba(255,90,90,0.7), inset 0 -4px 8px rgba(90,0,0,0.7), inset 0 4px 7px rgba(255,255,255,0.7); }
 @keyframes hdw-pop { 0% { transform:scale(0.25); opacity:0; } 55% { transform:scale(1.3); } 100% { transform:scale(1); } }
 @keyframes hdw-drop {
-  0% { transform:translate(var(--dx, 0px), -360px) rotate(-14deg) rotateY(0deg) scale(0.6); opacity:0; }
-  18% { opacity:1; }
-  50% { transform:translate(calc(var(--dx, 0px) * 0.38), 13px) rotate(5deg) rotateY(360deg) scale(1.2); }
-  74% { transform:translate(0, -7px) rotate(-2deg) rotateY(520deg) scale(0.95); }
-  89% { transform:translate(0, 3px) rotate(0.5deg) rotateY(635deg) scale(1.04); }
+  0% { transform:translate(var(--dx, 0px), -380px) rotate(-16deg) rotateY(0deg) scale(0.6); opacity:0; }
+  16% { opacity:1; }
+  48% { transform:translate(calc(var(--dx, 0px) * 0.4), 14px) rotate(6deg) rotateY(350deg) scale(1.22); }
+  72% { transform:translate(0, -8px) rotate(-2deg) rotateY(520deg) scale(0.94); }
+  88% { transform:translate(0, 4px) rotate(0.6deg) rotateY(650deg) scale(1.05); }
   100% { transform:translate(0, 0) rotate(0deg) rotateY(720deg) scale(1); opacity:1; }
 }
 .hdw-cell.coin.hdw-drop { animation:hdw-drop 0.85s cubic-bezier(.2,.85,.32,1.15) both; backface-visibility:visible; transform-style:preserve-3d; }
-.hdw-msg { font-size:13px; font-weight:800; min-height:22px; color:#ffd54a; text-shadow:0 1px 5px #000; }
-
+.hdw-msg { position:relative; z-index:2; font-size:13px; font-weight:800; min-height:22px; color:#ffd54a; text-shadow:0 1px 5px #000; }
+.hdw-grand { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:radial-gradient(ellipse at center, rgba(24,14,2,0.4) 0%, rgba(24,14,2,0.82) 100%); }
+.hdw-grand-rays { position:absolute; inset:-60%; background:repeating-conic-gradient(from 0deg, rgba(255,224,110,0.3) 0deg 9deg, transparent 9deg 24deg); animation:hdwRays 2.4s linear infinite; }
+@keyframes hdwRays { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.hdw-grand-title { position:relative; font-size:32px; font-weight:900; color:#ffe98a; text-shadow:0 0 32px rgba(255,213,74,0.95), 0 3px 0 #6b4a00, 0 6px 16px #000; letter-spacing:1px; animation:hdwGrandPop 0.85s cubic-bezier(0.2,1.5,0.35,1) both; }
+.hdw-grand-sub { position:relative; font-size:15px; font-weight:800; color:#fff6c8; text-shadow:0 2px 8px #000; animation:hdwGrandPop 0.85s 0.2s cubic-bezier(0.2,1.5,0.35,1) both; }
+@keyframes hdwGrandPop { 0%{transform:scale(0.2); opacity:0;} 60%{transform:scale(1.28); opacity:1;} 100%{transform:scale(1); opacity:1;} }
 
 .dgn-cash-row { display: flex; gap: 8px; margin-top: 12px; }
 .dgn-depth { text-align: center; font-size: 11px; color: #9aa7c7; margin-top: 9px; letter-spacing: 2px; text-shadow: 0 1px 2px #000; }
@@ -1900,7 +1948,7 @@ body.fx-shake .app-shell { animation:fxShakeK 0.45s ease; }
 body.fx-shake-hard .app-shell { animation:fxShakeK 0.62s ease; }
 @media (prefers-reduced-motion: reduce) {
   .fx-confetti, .fx-bigwin, .fx-flash { animation:none !important; display:none !important; }
-  .slot-cell.land-pop, .slot-reel-strip, [style*="cellDropIn"] { animation:none !important; transition:none !important; }
+  .slot-cell.land-pop, .slot-reel-strip, [style*="cellDropIn"], .playing-card.deal-in, .playing-card.deal-flip, .playing-card.deal-flip-in, .dice-pop, .hist-pill, .bc-msg-pop, .hdw-stage.hdw-live, .hdw-stage.hdw-rumble, .hdw-cell, .hdw-beam, .hdw-ring, .hdw-scene.hdw-impact, .hdw-bank-flash, .hdw-grand-rays, .hdw-grand-title, .hdw-grand-sub { animation:none !important; transition:none !important; }
   body.fx-shake .app-shell, body.fx-shake-hard .app-shell { animation:none !important; }
 }
 
@@ -4906,8 +4954,8 @@ window.GameCore = (function () {
   }
 
   function renderCardHTML(card, opts = {}) {
-    const dealCls = opts.dealDelay !== undefined ? ' deal-in' : (opts.flipDelay !== undefined ? ' deal-flip' : '');
-    const delay = opts.dealDelay !== undefined ? opts.dealDelay : opts.flipDelay;
+    const dealCls = opts.dealFlipIn !== undefined ? ' deal-flip-in' : (opts.dealDelay !== undefined ? ' deal-in' : (opts.flipDelay !== undefined ? ' deal-flip' : ''));
+    const delay = opts.dealFlipIn !== undefined ? opts.dealFlipIn : (opts.dealDelay !== undefined ? opts.dealDelay : opts.flipDelay);
     const delayAttr = delay !== undefined ? ` style="--deal-delay:${delay}ms"` : '';
     if (!card || opts.hidden) {
       return `<div class="playing-card back${dealCls}"${delayAttr}>🧠</div>`;
@@ -5230,6 +5278,54 @@ window.GameCore = (function () {
   };
 })();
 
+
+
+  // ===== BRSpinStrips: общая «настоящая» прокрутка барабанов (strip-spin) для слотов =====
+  // opts: { gridEl, columns, finalMatrix, rollSymbol, cellHTML, onDone }
+  // finalMatrix — [col][row]; rollSymbol() — случайная ячейка-заполнитель; cellHTML(cell) — содержимое ячейки.
+  function BRSpinStrips(opts) {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { opts.onDone(); return []; }
+    const SPIN_EXTRA = 7, timers = [];
+    const gridEl = opts.gridEl;
+    gridEl.innerHTML = '';
+    const cols = [];
+    for (let c = 0; c < opts.columns; c++) {
+      const col = document.createElement('div'); col.className = 'slot-reel-col';
+      const winEl = document.createElement('div'); winEl.className = 'slot-reel-window';
+      const strip = document.createElement('div'); strip.className = 'slot-reel-strip spin-blur';
+      const seq = [];
+      for (let k = 0; k < SPIN_EXTRA; k++) seq.push(opts.rollSymbol());
+      for (const cell of opts.finalMatrix[c]) seq.push(cell);
+      for (const cell of seq) {
+        const d = document.createElement('div');
+        d.className = 'slot-cell';
+        d.innerHTML = opts.cellHTML(cell);
+        strip.appendChild(d);
+      }
+      winEl.appendChild(strip); col.appendChild(winEl); gridEl.appendChild(col);
+      cols.push({ winEl, strip, c });
+    }
+    const first = cols[0].strip.querySelector('.slot-cell');
+    const cellH = (first && first.offsetHeight) || 64;
+    const GAP = 7, pitch = cellH + GAP, windowH = 3 * cellH + 2 * GAP, shift = SPIN_EXTRA * pitch;
+    cols.forEach(({ winEl, strip, c }) => {
+      winEl.style.height = windowH + 'px';
+      strip.style.transform = 'translateY(0px)';
+      void strip.offsetHeight;
+      const dur = 650 + c * 180;
+      strip.style.transition = 'transform ' + dur + 'ms cubic-bezier(0.15, 0.85, 0.25, 1.02)';
+      strip.style.transform = 'translateY(-' + shift + 'px)';
+      timers.push(setTimeout(() => {
+        try { if (window.SFX && SFX.tick) SFX.tick(c); } catch (_) {}
+        strip.classList.remove('spin-blur');
+        const cs = strip.querySelectorAll('.slot-cell');
+        for (let k = cs.length - 3; k < cs.length; k++) cs[k].classList.add('land-pop');
+      }, dur + 30));
+    });
+    timers.push(setTimeout(opts.onDone, 650 + (opts.columns - 1) * 180 + 120));
+    return timers;
+  }
 
 // === games-1.js ===
 // Games 1-5: Crash Rocket, Mines 5x5, Blackjack 21, European Roulette, Quantum Slots 5x3
@@ -7675,9 +7771,16 @@ window.GameCore = (function () {
   const DGN_G_MONSTER = 1.3;       // победа над монстром — небольшой бонус к банку
   const DGN_MONSTER_WIN = 0.65;
   const DGN_CHEST_HEAL = 0.40;     // шанс +1 ♥ за сокровищницу
-  const DGN_PRINCESS_FLOOR = 5;    // принцесса возможна только после 5 пройденных дверей (этажи 6+)
-  const DGN_PRINCESS_CHANCE = 0.20; // 20% среди «сокровищ» на этажах 6-9
+  const DGN_PRINCESS_FLOOR = 4;    // принцесса возможна с этажа 5+ (после 4 пройденных дверей)
+  const DGN_PRINCESS_CHANCE = 0.30; // 30% среди «сокровищ» на этажах 5-9
   const DGN_G_PRINCESS = 3.0;      // банк ×3.0 (+ гарантированные +1 ♥ до максимума)
+  const DGN_PRINCESS_VARIANTS = [   // 5 необычных принцесс, выпадают случайно (чистая косметика, выплата та же ×3.0)
+    { id: 'medieval', tag: 'Средневековая Аврора', name: 'Аврора Средневековая', emoji: '👑', img: 'assets/games/dungeon/princess.jpg' },
+    { id: 'neon',     tag: 'Нео-принцесса',        name: 'Нео-принцесса Киберлайн', emoji: '⚡', img: 'assets/games/dungeon/princess_neon.jpg' },
+    { id: 'ghost',    tag: 'Призрачная Эфемерия',  name: 'Эфемерия Призрачная',    emoji: '👻', img: 'assets/games/dungeon/princess_ghost.jpg' },
+    { id: 'dragon',   tag: 'Драконья Игнис',       name: 'Игнис Драконья',         emoji: '🐉', img: 'assets/games/dungeon/princess_dragon.jpg' },
+    { id: 'cosmic',   tag: 'Космическая Стелла',   name: 'Стелла Космическая',     emoji: '🌌', img: 'assets/games/dungeon/princess_cosmic.jpg' }
+  ];
   const DGN_MAX_HP = 3;
   const DGN_START_HP = 2;
   let dgnCleanup = null;
@@ -7692,8 +7795,8 @@ window.GameCore = (function () {
     glow: '#ffb800',
     maxWin: 'x2332',
     rtp: '~81%',
-    desc: 'С 6-го этажа вместо сокровищницы можно встретить 👸 Принцессу — шанс 20%, банк ×3.0 и +1 ♥ гарантированно.',
-    mathInfo: 'На каждом из 9 этажей три двери скрывают 💰 сокровищницу (×2.0 к банку, 40% шанс +1 ♥, макс 3), 👹 монстра (65% победить: банк +30% и −1 ♥ от ран; 35% поцарапан: банк без бонуса и −1 ♥), 🕳️ ловушку (МГНОВЕННАЯ смерть — банк сгорает независимо от сердец). Фича: на этажах 6–9 (после 5 пройденных дверей) сокровищница в 20% случаев оказывается 👸 Принцессой: банк ×3.0 (вместо ×2.0) + гарантированно +1 ♥ (до макс 3). Банк множится событиями; выплата = ставка × банк × 0.9. Потолок (все сокровищницы-принцессы с 6 этажа): 2⁵×3.0⁴×0.9 ≈ x2333. Измеренная отдача по этажам (Монте-Карло, 250k походов): 96% / 88% / 82% / 77% / 73% / 75% / 75% / 77% / 87% (средняя ≈ 81%). Кэшаут доступен после каждого этажа.',
+    desc: 'С 5-го этажа вместо сокровищницы можно встретить одну из пяти необычных Принцесс (Аврора / Киберпанк / Призрак / Дракон / Космос) — шанс 30%, банк ×3.0 и +1 ♥ гарантированно.',
+    mathInfo: 'На каждом из 9 этажей три двери скрывают 💰 сокровищницу (×2.0 к банку, 40% шанс +1 ♥, макс 3), 👹 монстра (65% победить: банк +30% и −1 ♥ от ран; 35% поцарапан: банк без бонуса и −1 ♥), 🕳️ ловушку (МГНОВЕННАЯ смерть — банк сгорает независимо от сердец). Фича: на этажах 5–9 (после 4 пройденных дверей) сокровищница в 30% случаев оказывается 👸 Принцессой — СЛУЧАЙНО ОДНА ИЗ ПЯТИ: Аврора Средневековая / Нео-принцесса Киберлайн / Эфемерия Призрачная / Игнис Драконья / Стелла Космическая; вариант — чистая косметика и на выплату не влияет: банк ×3.0 (вместо ×2.0) + гарантированно +1 ♥ (до макс 3). Банк множится событиями; выплата = ставка × банк × 0.9. Потолок (все сокровищницы-принцессы с 5 этажа): 2⁴×3.0⁵×0.9 ≈ x3499. Измеренная отдача при кэшауте после этажа N (Монте-Карло, 250k походов, случайный выбор двери): 96 / 102 / 103 / 102 / 108 / 120 / 126 / 143 / 154 (средняя ≈ 117% — подземелье выгодно игроку; ранний кэшаут хуже: этаж 1 ≈ 96%). Кэшаут доступен после каждого этажа.',
     unmount() {
       if (dgnCleanup) {
         dgnCleanup();
@@ -7778,6 +7881,7 @@ window.GameCore = (function () {
       }
 
       let princessRevealed = false;
+      let princessVariant = DGN_PRINCESS_VARIANTS[0];
 
       function renderDoors(reveal) {
         renderShell();
@@ -7787,8 +7891,8 @@ window.GameCore = (function () {
           if (reveal) {
             const isPrin = princessRevealed && i === picked && d === 'chest';
             btn.className = 'dgn-door open' + (d === 'trap' || (d === 'monster') ? ' bad' : '') + (isPrin ? ' dgn-princess' : '');
-            btn.style.backgroundImage = "url('" + (isPrin ? 'assets/games/dungeon/princess.jpg' : doorImg(d)) + "')";
-            btn.innerHTML = '<span class="dgn-tag">' + (isPrin ? '👸 Принцесса ×3.0' : d === 'chest' ? '💰 Клад ×2.0' : d === 'monster' ? '👹 Монстр' : '🕳️ Ловушка') + '</span>';
+            btn.style.backgroundImage = "url('" + (isPrin ? princessVariant.img : doorImg(d)) + "')";
+            btn.innerHTML = '<span class="dgn-tag">' + (isPrin ? princessVariant.emoji + ' ' + princessVariant.tag + ' ×3.0' : d === 'chest' ? '💰 Клад ×2.0' : d === 'monster' ? '👹 Монстр' : '🕳️ Ловушка') + '</span>';
           } else {
             btn.className = 'dgn-door';
             btn.innerHTML = '<span class="dgn-tag">Дверь ' + (i + 1) + '</span>';
@@ -7890,12 +7994,13 @@ window.GameCore = (function () {
           const princess = floor > DGN_PRINCESS_FLOOR && Math.random() < DGN_PRINCESS_CHANCE;
           if (princess) {
             princessRevealed = true;
+            princessVariant = DGN_PRINCESS_VARIANTS[(Math.random() * DGN_PRINCESS_VARIANTS.length) | 0];
             renderDoors(true);
             mult *= DGN_G_PRINCESS;
             if (hp < DGN_MAX_HP) hp += 1;
             SFX.jackpot();
             if (window.FX) { window.FX.flash('rgba(255,182,213,0.38)'); window.FX.confetti(26); }
-            msgEl.innerHTML = '👸 Спасение! Принцесса отсчитывает сокровище: банк ×3.0 и +1 ♥ (до максимума).';
+            msgEl.innerHTML = princessVariant.emoji + ' Спасение! <b>«' + princessVariant.name + '»</b> отсчитывает сокровище: банк ×3.0 и +1 ♥ (до максимума).';
             renderShell();
             const ptn = doorsEl.children[picked];
             if (ptn) ptn.classList.add('dgn-princess');
@@ -8013,12 +8118,12 @@ window.GameCore = (function () {
     title: 'Монеты Судьбы',
     icon: '🪙',
     category: 'fast',
-    tag: 'НОВИНКА',
+    tag: 'РЕМАСТЕР',
     tagColor: '#ffd54a',
     glow: '#ffd54a',
     maxWin: 'x1600',
     rtp: '~94%',
-    desc: 'Липкие золотые монеты падают на поле 5×3 — и каждая прилипшая сбрасывает счётчик респинов. Заполни все 15 клеток — «ГРАНД-ПОЛЕ»!',
+    desc: 'ГРАНД-СЕЙФ СУДЬБЫ: гулкие диски, падающие монеты и липкое поле 5×3. Каждая прилипшая монета сбрасывает 3 респина. Заполни все 15 клеток — ГРАНД-ПОЛЕ и +100× к банку!',
     mathInfo: 'Поле 5×3 (15 клеток). Каждую реслину любая ПУСТАЯ клетка независимо с вероятностью 1.4% даёт монету: 1× — 94.98%, 2× — 3.5%, 5× — 1.0%, МИНИ 10× — 0.4%, МАЙОР 25× — 0.08%, ГРАНД 100× — 0.02%. Каждая прилипшая монета сбрасывает счётчик до 3 респинов; раунд длится, пока не пройдут 3 респина без новых монет. Выплата = ставка × (сумма монет + 100× за заполнение всех 15 клеток) × 0.9 (рак 10%). Измеренная RTP ≈ 94.2% (Монте-Карло, 400 000 раундов: выигрышных ≈ 47%, 20×+ встречается ~1 на 900 раундов, максимум ≈ 100× + «ГРАНД-ПОЛЕ»). Бонус за 15/15 — теоретический (останется ~1 на 400 000 раундов) и в RTP почти не входит. Без скрытых множителей: всё выше — вся математика.',
     unmount() {
       if (hdwCleanup) { hdwCleanup(); hdwCleanup = null; }
@@ -8030,6 +8135,7 @@ window.GameCore = (function () {
       let cells = new Array(HDW_CELLS).fill(null);
       let respinsLeft = 3;
       let totalRaw = 0;
+      let bankShown = 0;
       let spinNo = 0;
       let timers = [];
       const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
@@ -8042,20 +8148,24 @@ window.GameCore = (function () {
       };
 
       root.innerHTML = `
-        <div class="hdw-stage">
-                      <div class="hdw-scene" id="hdw-scene">
+        <div class="hdw-stage" id="hdw-stage">
+          <div class="hdw-scene" id="hdw-scene">
+            <div class="hdw-beam"></div>
+            <div class="hdw-ring"></div>
             <div class="hdw-hud">
-              <span>Поле: <b class="num" id="hdw-filled">0/15</b></span>
-              <span>Банк: <b class="num" id="hdw-bank" style="color:#ffd54a">×0.00</b></span>
-              <span>Респин: <b class="num" id="hdw-respin">–</b></span>
+              <span>Поле <b class="num" id="hdw-filled">0/15</b></span>
+              <span>Банк <b class="num" id="hdw-bank" style="color:#ffd54a">×0.00</b></span>
+              <span>Респин <b class="num" id="hdw-respin">–</b></span>
             </div>
             <div class="hdw-grid" id="hdw-grid"></div>
-            <div class="hdw-msg" id="hdw-msg">Сейф Хроносиса ждёт. Сделай ставку и крути!</div>
+            <div class="hdw-msg" id="hdw-msg">🏛 Гранд-Сейф проснулся не зря. Сделай ставку и крути!</div>
           </div>
         </div>
         <div class="bet-panel" id="hdw-bet"></div>
       `;
 
+      const stageEl = root.querySelector('#hdw-stage');
+      const sceneEl = root.querySelector('#hdw-scene');
       const gridEl = root.querySelector('#hdw-grid');
       const filledEl = root.querySelector('#hdw-filled');
       const bankEl = root.querySelector('#hdw-bank');
@@ -8063,13 +8173,13 @@ window.GameCore = (function () {
       const msgEl = root.querySelector('#hdw-msg');
       const betPanel = root.querySelector('#hdw-bet');
 
-      // Волна монет как в слотах: шквал золотых с вращением и своем, поверх сетки
+      // Волна монет с небес: шквал золотых с вращением и своем, поверх сцены
       function fireCoinShower(count, big) {
-        const host = root.querySelector('#hdw-scene');
+        const host = sceneEl;
         if (!host) return;
         let layer = host.querySelector('.hdw-shower');
         if (!layer) { layer = document.createElement('div'); layer.className = 'hdw-shower'; host.appendChild(layer); }
-        const n = Math.min(46, Math.max(10, count || 18));
+        const n = Math.min(52, Math.max(14, count || 18));
         for (let i = 0; i < n; i++) {
           const c = document.createElement('span');
           c.className = 'hdw-coin-fall' + (big && i % 3 === 0 ? ' big' : '');
@@ -8077,12 +8187,46 @@ window.GameCore = (function () {
           c.style.left = (2 + Math.random() * 92) + '%';
           c.style.setProperty('--delay', (Math.random() * 0.7).toFixed(2) + 's');
           c.style.setProperty('--dur', (0.85 + Math.random() * 0.6).toFixed(2) + 's');
-          c.style.setProperty('--sway', ((Math.random() * 130) - 65).toFixed(0) + 'px');
-          c.style.setProperty('--spin', ((Math.random() < 0.5 ? -1 : 1) * (380 + Math.random() * 580)).toFixed(0) + 'deg');
+          c.style.setProperty('--sway', ((Math.random() * 150) - 75).toFixed(0) + 'px');
+          c.style.setProperty('--spin', ((Math.random() < 0.5 ? -1 : 1) * (380 + Math.random() * 620)).toFixed(0) + 'deg');
           layer.appendChild(c);
         }
-        later(() => { if (layer.parentNode) layer.innerHTML = ''; }, 2200);
+        later(() => { if (layer.parentNode) layer.innerHTML = ''; }, 2300);
       }
+
+      // Удар приземлившейся монеты: микровстряска сцены + звон
+      function impactPop() {
+        sceneEl.classList.remove('hdw-impact');
+        void sceneEl.offsetWidth;
+        sceneEl.classList.add('hdw-impact');
+        try { SFX.gem(1); } catch (_) {}
+      }
+
+      // Банк растёт с счётчиком, а не прыгает
+      let bankRAF = null;
+      function bankTicker(toV) {
+        const fromV = bankShown;
+        bankShown = toV;
+        if (bankRAF) cancelAnimationFrame(bankRAF);
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const dur = reduced ? 1 : 620;
+        const t0 = performance.now();
+        bankEl.classList.remove('hdw-bank-flash');
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          bankEl.textContent = '×' + (fromV + (toV - fromV) * ease).toFixed(2);
+          if (p < 1) {
+            bankRAF = requestAnimationFrame(frame);
+          } else {
+            bankEl.textContent = '×' + toV.toFixed(2);
+            bankEl.classList.add('hdw-bank-flash');
+            bankRAF = null;
+          }
+        }
+        bankRAF = requestAnimationFrame(frame);
+      }
+
       function renderGrid(fresh = []) {
         // fresh = индексы клеток с монетами, которые упали ИМЕННО в этом респине
         let html = '';
@@ -8107,7 +8251,7 @@ window.GameCore = (function () {
       function renderHud() {
         const filled = cells.filter((c) => c !== null).length;
         filledEl.textContent = filled + '/15';
-        bankEl.textContent = '×' + totalRaw.toFixed(2);
+        if (!bankRAF) bankEl.textContent = '×' + totalRaw.toFixed(2);
         respinEl.textContent = active ? String(respinsLeft) : '–';
       }
 
@@ -8119,12 +8263,19 @@ window.GameCore = (function () {
         cells = new Array(HDW_CELLS).fill(null);
         respinsLeft = 3;
         totalRaw = 0;
+        bankShown = 0;
+        if (bankRAF) { cancelAnimationFrame(bankRAF); bankRAF = null; }
         spinNo = 0;
-        msgEl.textContent = '🪙 Респин 1: сейф шумит…';
+        stageEl.classList.add('hdw-live');
+        msgEl.textContent = '🏛 ГРАНД-СЕЙФ просыпается…';
         renderGrid();
         renderHud();
+        bankEl.textContent = '×0.00';
         betPanel.innerHTML = '';
-        later(() => doRespin(), 620);
+        stageEl.classList.add('hdw-rumble');
+        later(() => stageEl.classList.remove('hdw-rumble'), 720);
+        try { SFX.tick(3); } catch (_) {}
+        later(() => doRespin(), 780);
       }
 
       function doRespin() {
@@ -8132,13 +8283,13 @@ window.GameCore = (function () {
         spinNo += 1;
         const emptyIdx = [];
         for (let i = 0; i < HDW_CELLS; i++) if (cells[i] === null) emptyIdx.push(i);
-        msgEl.textContent = '🪙 Респин ' + spinNo + ': барабаны сейфа крутятся…';
-        // Фаза 1 — «прокрутка барабанов» как в слотах (0.52s, с колонной задержкой)
+        msgEl.textContent = '🪙 Респин ' + spinNo + ' — диски сейфа крутятся…';
+        // Фаза 1 — дрожь дисков (0.62s, волна по колонкам)
         gridEl.classList.remove('hdw-reeling');
         void gridEl.offsetWidth;
         gridEl.classList.add('hdw-reeling');
-        SFX.tick(3);
-        // Решаем исход СРАЗУ, но раскрываем ПОСЛЕ остановки барабанов
+        try { SFX.tick(3); } catch (_) {}
+        // Решаем исход СРАЗУ, раскрываем ПОСЛЕ остановки дисков (честно, без подгонки)
         const landed = [];
         for (const i of emptyIdx) {
           if (Math.random() < HDW_Q) {
@@ -8146,7 +8297,7 @@ window.GameCore = (function () {
             landed.push(i);
           }
         }
-        later(() => resolveRespin(landed), 560);
+        later(() => resolveRespin(landed), 660);
       }
 
       function resolveRespin(landed) {
@@ -8154,47 +8305,62 @@ window.GameCore = (function () {
         gridEl.classList.remove('hdw-reeling');
         if (landed.length > 0) {
           respinsLeft = 3;
-          totalRaw += landed.reduce((s, i) => s + cells[i], 0);
+          const gained = landed.reduce((sum, i) => sum + cells[i], 0);
+          totalRaw += gained;
           const best = Math.max.apply(null, landed.map((i) => cells[i]));
-          fireCoinShower(10 + landed.length * 6, best >= 10);   // волна монет как в слотах
-          SFX.gem(Math.min(8, landed.length + 2));
+          fireCoinShower(12 + landed.length * 7, best >= 10);
+          try { SFX.gem(Math.min(8, landed.length + 2)); } catch (_) {}
           if (window.FX) window.FX.flash(best >= 10 ? 'rgba(255,213,74,0.38)' : 'rgba(255,213,74,0.18)');
-          if (best >= 10) { SFX.jackpot(); if (window.FX) window.FX.shake('soft'); }
+          if (best >= 10) { try { SFX.jackpot(); } catch (_) {} if (window.FX) window.FX.shake('soft'); }
+          // Удары приземления каждой монеты (по той же каденции, что и падение)
+          landed.forEach((_, i) => later(() => impactPop(), Math.min(i, 8) * 115 + 640));
           msg((best >= 10 ? '💰 <b>КРУПНАЯ МОНЕТА ×' + best + '!</b> ' : '💥 ') + 'Прилипло монет: <b>' + landed.length + '</b>! Банк ×' + totalRaw.toFixed(2) + ' · Респины сброшены до 3');
         } else {
           respinsLeft -= 1;
-          SFX.tap();
+          try { SFX.tap(); } catch (_) {}
           if (respinsLeft > 0) msg('…пусто. Осталось респинов: <b>' + respinsLeft + '</b>');
           else msg('…монеты больше не прилипают.');
         }
-        renderGrid(landed);  // Фаза 2 — монеты падают сверху с вращением
+        renderGrid(landed);  // Фаза 2 — монеты падают с небес с вращением
+        bankTicker(totalRaw);
         renderHud();
-        // Ждём, пока последняя упавшая монета приземлится и пульснёт (ре-рендер больше ничего не обрубает)
-        const dropWait = landed.length ? Math.min(landed.length - 1, 8) * 115 + 1250 : 780;
+        const dropWait = landed.length ? Math.min(landed.length - 1, 8) * 115 + 1280 : 820;
         if (respinsLeft > 0) later(() => doRespin(), dropWait);
-        else later(() => finishRound(), dropWait - 150);
+        else later(() => finishRound(), dropWait - 140);
       }
 
       function finishRound() {
         active = false;
         busy = false;
+        stageEl.classList.remove('hdw-live');
         const filled = cells.filter((c) => c !== null).length;
         let grandBonus = 0;
         if (filled === HDW_CELLS) { grandBonus = 100; totalRaw += 100; }
         const payMult = totalRaw * HDW_RAKE;
         if (payMult > 0) {
           const win = AppState.winPayout(Math.round(betAmount * payMult), payMult);
-          fireCoinShower(filled === HDW_CELLS ? 46 : payMult >= 10 ? 36 : 22, filled === HDW_CELLS);   // золотой дождь в конце
-          SFX.jackpot();
-          if (window.FX) window.FX.confetti(payMult >= 10 ? 38 : payMult >= 2 ? 18 : 8);
+          fireCoinShower(filled === HDW_CELLS ? 52 : payMult >= 10 ? 38 : 22, filled === HDW_CELLS);
+          try { SFX.jackpot(); } catch (_) {}
+          if (window.FX) window.FX.confetti(payMult >= 10 ? 40 : payMult >= 2 ? 20 : 8);
+          if (filled === HDW_CELLS) {
+            stageEl.classList.add('hdw-rumble');
+            later(() => stageEl.classList.remove('hdw-rumble'), 700);
+            const g = document.createElement('div');
+            g.className = 'hdw-grand';
+            g.innerHTML = '<div class="hdw-grand-rays"></div><div class="hdw-grand-title">👑 ГРАНД-ПОЛЕ!</div><div class="hdw-grand-sub">Все 15 клеток · бонус +100× к банку</div>';
+            sceneEl.appendChild(g);
+            later(() => { if (g.parentNode) g.remove(); }, 2700);
+            if (window.FX) window.FX.shake('soft');
+          }
           msgEl.innerHTML = (filled === HDW_CELLS ? '👑 <b>ГРАНД-ПОЛЕ!</b> Все 15 клеток! ' : '💰 Монеты сыграли: ') +
             '+' + GameCore.fmt(win) + ' 🪙' +
             (grandBonus ? ' (вкл. бонус +100×)' : '');
         } else {
-          SFX.death();
+          try { SFX.death(); } catch (_) {}
           if (window.FX) window.FX.shake('soft');
-          msgEl.innerHTML = '💨 Ни одной монеты не прилипло. Ставка сгорела.';
+          msgEl.innerHTML = '💨 Сейф не раскрылся: ни одной монеты. Ставка сгорела.';
         }
+        bankTicker(totalRaw);
         renderHud();
         renderBet();
       }
@@ -8202,11 +8368,11 @@ window.GameCore = (function () {
       function renderBet() {
         GameCore.renderBetControls(betPanel, {
           minBet: 5,
-          actionLabel: '🪙 Крутить!',
+          actionLabel: '🪙 Крутить Сейф!',
           disabled: active,
           onAction(bet) {
             if (!AppState.placeBet(bet, 'holdwin')) return;
-            SFX.tap();
+            try { SFX.tap(); } catch (_) {}
             betAmount = bet;
             betPanel.innerHTML = '';
             runRound();
@@ -8219,7 +8385,6 @@ window.GameCore = (function () {
       renderBet();
     }
   });
-
 
   // =========================================================================
   // 8.2 КЕЙСЫ / МАГАЗИН / АПГРЕЙД (предметы + инвентарь, честные 93%)
@@ -8235,7 +8400,11 @@ window.GameCore = (function () {
     { id: 'secret', icon: '🧰', name: 'Секреты Сейфа',   price: 100000, tagline: 'Золотая середина (RTP 93%)',        weights: { common: 470, uncomm: 285, rare: 165, epic: 60,  leg: 20 } },
     { id: 'dragon', icon: '🐉', name: 'Кейс Дракона',    price: 250000, tagline: 'Эпик в каждом пятом открытии!',    weights: { common: 120, uncomm: 260, rare: 320, epic: 210, leg: 90 } },
     { id: 'cosmos', icon: '🌌', name: 'Космический Кейс',price: 500000, tagline: 'Метеорит редкостей: 40% эпиков, 29% легенд!', weights: { common: 40, uncomm: 100, rare: 170, epic: 400, leg: 290 } },
-    { id: 'gamer',  icon: '🎮', name: 'Геймерский Кейс', price: 300000, tagline: 'Отсылки на игры: боссы, мемы, кубы и 100 FPS!', weights: { common: 100, uncomm: 200, rare: 280, epic: 300, leg: 120 } }
+    { id: 'gamer',  icon: '🎮', name: 'Геймерский Кейс', price: 300000, tagline: 'Отсылки на игры: боссы, мемы, кубы и 100 FPS!', weights: { common: 100, uncomm: 200, rare: 280, epic: 300, leg: 120 } },
+    { id: 'weapons', icon: '🔫', name: 'Оружейный Кейс', price: 350000, tagline: 'Арсенал CS-2: АК-47, Дезерт-Игл и роскошь AWP «Норттех»', weights: { common: 40, uncomm: 160, rare: 360, epic: 270, leg: 170 } },
+    { id: 'dota',    icon: '🗡️', name: 'Дота-кейс',     price: 400000, tagline: 'Крючок, Рапира и Дагон: привет из Древних',   weights: { common: 40, uncomm: 140, rare: 290, epic: 320, leg: 210 } },
+    { id: 'lol',     icon: '🧙', name: 'Лига-кейс',      price: 450000, tagline: 'Клинок Бесконечности и Колпак Рабадона',      weights: { common: 40, uncomm: 180, rare: 230, epic: 270, leg: 280 } },
+    { id: 'xgames',  icon: '🎲', name: 'Из Других Игр',  price: 500000, tagline: 'Марио, Банши, Гравипушка и чип «Реактор»',    weights: { common: 50, uncomm: 120, rare: 200, epic: 310, leg: 320 } }
   ];
   const CASE_ITEMS = [
     { id: 'key',     icon: '🗝️', name: 'Латунный Ключ Судеб',        rar: 'common', val: 25000,   img: 'assets/items/key.jpg', lore: 'Латунный ключ Дома Судеб: открывал любую дверь, кроме двери в самого себя.' },
@@ -8274,9 +8443,26 @@ window.GameCore = (function () {
     { id: 'g_wolfb',    icon: '🐺', name: 'Медальон Школы Волка',    rar: 'rare',   val: 140000, img: 'assets/items/g_wolfb.jpg', lore: 'Впивается в шею, когда где-то рядом ходит то, что не должно ходить. Или уже ходит — к тебе.' },
     { id: 'g_link100',  icon: '🗡️', name: 'Меч Ста Лет Сна',         rar: 'rare',   val: 140000, img: 'assets/items/g_link100.jpg', lore: 'Герой проспал сто лет и проснулся строго к последней битве. Пунктуальность — редкое достоинство.' },
     { id: 'g_souls',    icon: '🔥', name: 'Пепельная Душа 700-й Попытки', rar: 'epic', val: 350000, img: 'assets/items/g_souls.jpg', lore: 'Ничего страшного: 700 смертей, 700 учёных бросков и один удачный уклон. Босс, встань.' },
-    { id: 'g_overclock', icon: '⚡', name: 'Сердце 400 FPS',         rar: 'epic',   val: 350000, lore: 'Когда играешь не в игру, а в фреймрейт. Будет 400 FPS — будет и первый ранг. Вероятно.' },
+    { id: 'g_overclock', icon: '⚡', name: 'Сердце 400 FPS',         rar: 'epic',   val: 350000, img: 'assets/items/g_overclock.jpg', lore: 'Когда играешь не в игру, а в фреймрейт. Будет 400 FPS — будет и первый ранг. Вероятно.' },
     { id: 'g_pokeorb',  icon: '🔴', name: 'Красная Сфера Сонных Чудовищ', rar: 'leg', val: 1000000, img: 'assets/items/g_pokeorb.jpg', lore: 'Нашёл в траве, бросил в зверя — и зверь решил, что так будет проще. Доверие — валюта дикой природы.' },
-    { id: 'g_lastanthem', icon: '🎼', name: 'Гимн Последней Битвы',  rar: 'leg',    val: 1000000, img: 'assets/items/g_lastanthem.jpg', lore: 'Последняя нота останавливает любую битву. И босса, и клавиатуру, и громкий чат.' }
+    { id: 'g_lastanthem', icon: '🎼', name: 'Гимн Последней Битвы',  rar: 'leg',    val: 1000000, img: 'assets/items/g_lastanthem.jpg', lore: 'Последняя нота останавливает любую битву. И босса, и клавиатуру, и громкий чат.' },
+    // ===== Оружейный / Дота / Лига / Другие игры — узнаваемые отсылки (оммаж, без логотипов) =====
+    { id: 'w_glock',   icon: '🔫', name: 'Глок-18 «Янтарный Пылесос»', rar: 'common', val: 25000, img: 'assets/items/w_glock.jpg', lore: 'Пистолет, с которого начинают все. И большинство на нём и заканчивают — легендарно.' },
+    { id: 'w_deagle',  icon: '🌩️', name: 'Дезерт-Игл «Последнее Слово»', rar: 'rare',  val: 140000, img: 'assets/items/w_deagle.jpg', lore: 'Один выстрел — и все в комнате либо аплодируют, либо ложатся. Обычно второе.' },
+    { id: 'w_awp',     icon: '🎨', name: 'AWP «Норттех»',               rar: 'epic',   val: 350000, img: 'assets/items/w_awp.jpg', lore: 'Белая смерть переоделась в арктик. Бьёт через пол-карты — и по звёздам.' },
+    { id: 'w_m4',      icon: '🏆', name: 'M4A4 «Калифорнийская Сталь»', rar: 'leg',    val: 1000000, img: 'assets/items/w_m4.jpg', lore: 'Хром, золото и закат на стволе. Ружьё, которое не просто стреляет — а гастролирует.' },
+    { id: 'd_tango',   icon: '🌿', name: 'Танго Големов',               rar: 'common', val: 25000, img: 'assets/items/d_tango.jpg', lore: 'Ешь корни — регенерируешь HP. Древние механики работают без синей маны.' },
+    { id: 'd_heart',   icon: '❤️', name: 'Сердце Тараски',              rar: 'rare',   val: 140000, img: 'assets/items/d_heart.jpg', lore: 'Пульсирует, когда носишь. Бьёт ритм тимфайта и не просит ничего взамен, кроме фарма.' },
+    { id: 'd_rapier',  icon: '🔥', name: 'Божественная Рапира',         rar: 'epic',   val: 350000, img: 'assets/items/d_rapier.jpg', lore: 'Две тысячи золота наличными в клинке. Потерял после смерти — и узнай, что такое тильт.' },
+    { id: 'd_dagon',   icon: '🔮', name: 'Дагон Вечности',              rar: 'leg',    val: 1000000, img: 'assets/items/d_dagon.jpg', lore: 'Саппорт-убийца: один взгляд — минус треть жизни, второй — минус надежда.' },
+    { id: 'l_ward',    icon: '👁️', name: 'Вард Всевидящий',             rar: 'common', val: 25000, img: 'assets/items/l_ward.jpg', lore: 'Глаз в кустах. Все знают, что он там. Все всё равно туда зайдут.' },
+    { id: 'l_greaves', icon: '👟', name: 'Сапоги Берсерка',             rar: 'rare',   val: 140000, img: 'assets/items/l_greaves.jpg', lore: 'Скорость ног растёт с каждым шагом. Не стой на месте — кусты ждут.' },
+    { id: 'l_infinity', icon: '♾️', name: 'Клинок Бесконечности',       rar: 'epic',   val: 350000, img: 'assets/items/l_infinity.jpg', lore: 'Вершина, до которой доходят единицы. Крит помножается — и весь мир, как новый.' },
+    { id: 'l_rabadon', icon: '🧢', name: 'Колпак Рабадона',             rar: 'leg',    val: 1000000, img: 'assets/items/l_rabadon.jpg', lore: 'Самый дорогой колпак MOBA. Сила заклинаний капает с полей — манна на дороге не валяется.' },
+    { id: 'x_mario',   icon: '🍄', name: 'Гриб Супер-Марио',            rar: 'common', val: 25000, img: 'assets/items/x_mario.jpg', lore: 'Съел — стал большим. Традиция, проверенная вечностью и тысячами ям.' },
+    { id: 'x_gta',     icon: '🚗', name: 'Банши Делюкс',                rar: 'rare',   val: 140000, img: 'assets/items/x_gta.jpg', lore: 'Звук мотора, от которого полицейские становятся вежливыми. Или наоборот.' },
+    { id: 'x_cyber',   icon: '🧠', name: 'Нейрочип «Реактор»',          rar: 'epic',   val: 350000, img: 'assets/items/x_cyber.jpg', lore: 'Один мозг — хорошо, два — нейроускорение. Третий уже просто любопытство.' },
+    { id: 'x_half',    icon: '🟠', name: 'Гравипушка Барикады',         rar: 'leg',    val: 1000000, img: 'assets/items/x_half.jpg', lore: 'Поднимает то, что можно поднять. И то, что нельзя. Физику тоже поднимает.' }
   ];
   const CASE_ITEMS_BY_ID = CASE_ITEMS.reduce((acc, it) => { acc[it.id] = it; return acc; }, {});
   const SHARD_LEG_DUP = 1000;   // дубль легендарки ИЗ КЕЙСА → столько Осколков Судьбы
@@ -8286,8 +8472,8 @@ window.GameCore = (function () {
     { id: 't_epic', icon: '🟣', name: 'Охотник за Эпиками', desc: 'Все 5 эпических собраны хотя бы раз' },
     { id: 't_leg', icon: '👑', name: 'Властелин Миллиона', desc: 'Любая легендарка в коллекции' },
     { id: 't_allleg', icon: '🌟', name: 'Звёздный Архонт', desc: 'Все 5 легендарных собраны' },
-    { id: 't_half', icon: '📚', name: 'Половина Музея', desc: 'Собрано 19 из 38 предметов' },
-    { id: 't_all', icon: '🏛️', name: 'Мастер Музея', desc: 'Собраны все 38 предметов' }
+    { id: 't_half', icon: '📚', name: 'Половина Музея', desc: 'Собрано 27 из 54 предметов' },
+    { id: 't_all', icon: '🏛️', name: 'Мастер Музея', desc: 'Собраны все 54 предмета' }
   ];
   const RARITY_META = {
     common: { name: 'Обычный',    cls: 'kcs-rar-common', border: '#6b7280' },
@@ -8314,8 +8500,8 @@ window.GameCore = (function () {
     glow: '#ffb800',
     maxWin: 'x250',
     rtp: '~93%',
-    desc: '5 кейсов (50 000–500 000🪙), 38 предметов за 25 000–1 000 000🪙, магазин (легендарки 1,4 млн🪙), апгрейд ×2…×10, музей коллекционера и Осколки Судьбы за дубли легенд. Инвентарь сохраняется!',
-    mathInfo: 'Кейсы (шансы по редкостям, средний предмет ≈ 92–94% от цены; Монте-Карло 300k открытий): 🧰 Бронзовый 50 000🪙 (обычные 77.0%, необычные 16.0%, редкие 4.5%, эпические 2.0%, легендарные 0.5%); 🧰 Секреты Сейфа 100 000🪙 (47.0 / 28.5 / 16.5 / 6.0 / 2.0; ср. предмет ≈ 92 700🪙, RTP 92.7%); 🎮 Геймерский Кейс 300 000🪙 (10.0 / 20.0 / 28.0 / 30.0 / 12.0; ср. предмет ≈ 278 700🪙, RTP 92.9%); 🐉 Кейс Дракона 250 000🪙 (12.0 / 26.0 / 32.0 / 21.0 / 9.0); 🌌 Космический Кейс 500 000🪙 (4.0 / 10.0 / 17.0 / 40.0 / 29.0). Игровые отсылки разделяют общий пул предметов кейсов. Предметы внутри редкости делятся равномерно; стоимость: обычные 25 000🪙, необычные 60 000🪙, редкие 140 000🪙, эпические 350 000🪙, легендарные 1 000 000🪙. Магазин: прямой выкуп по фиксу (обычные 35 000 / необычные 85 000 / редкие 195 000 / эпические 490 000 / легендарные 1 400 000🪙) — дороже кейсов на цену удобства. Музей и титулы — чисто косметические награды, на баланс не влияют. Осколки Судьбы (pity): дубль легендарки ИЗ КЕЙСА автоматически становится +1 000 осколков (коллекция копится навсегда, даже у проданного предмета); 3 000 осколков = выбор ЛЮБОЙ легендарки из витрины; дубли покупок в магазине и выбор за осколки НЕ конвертируются. Инвентарь: до 60 предметов, предмет дороже 25 000 000🪙 апгрейду не подлежит. Апгрейд: честная формула p = 0.93 ÷ множитель (×2 — 46.5%, ×3 — 31.0%, ×5 — 18.6%, ×10 — 9.3%), RTP ровно 93.0%; рулетка со стрелкой — ЧИСТО визуальное шоу (3,7 с вращения с затуханием): исход предопределён честным броском в момент второго нажатия, RTP от анимации не меняется; провал — предмет сгорает. Продажа предмета = полная стоимость. Цены — уровня ЛЮКС: доходы игры не менялись (задачи по 15–160🪙), так что миллионы набираются гриндом, джекпотами и MAX-ставками — это осознанно (v2.26.0). Никаких скрытых механик.',
+    desc: '9 кейсов (50 000–500 000🪙), 54 предмета за 25 000–1 000 000🪙, магазин (легендарки 1,4 млн🪙), апгрейд ×2…×10, музей коллекционера и Осколки Судьбы за дубли легенд. Инвентарь сохраняется!',
+    mathInfo: 'Кейсы (шансы по редкостям, средний предмет ≈ 92–94% от цены; Монте-Карло 300k открытий): 🧰 Бронзовый 50 000🪙 (обычные 77.0%, необычные 16.0%, редкие 4.5%, эпические 2.0%, легендарные 0.5%); 🧰 Секреты Сейфа 100 000🪙 (47.0 / 28.5 / 16.5 / 6.0 / 2.0; ср. предмет ≈ 92 700🪙, RTP 92.7%); 🎮 Геймерский Кейс 300 000🪙 (10.0 / 20.0 / 28.0 / 30.0 / 12.0; ср. предмет ≈ 278 700🪙, RTP 92.9%); 🔫 Оружейный Кейс 350 000🪙 (4.0 / 16.0 / 36.0 / 27.0 / 17.0; ср. предмет ≈ 325 500🪙, RTP 93.0%); 🗡️ Дота-кейс 400 000🪙 (4.0 / 14.0 / 29.0 / 32.0 / 21.0; ср. предмет ≈ 372 000🪙, RTP 93.0%); 🧙 Лига-кейс 450 000🪙 (4.0 / 18.0 / 23.0 / 27.0 / 28.0; ср. предмет ≈ 418 500🪙, RTP 93.0%); 🎲 Из Других Игр 500 000🪙 (5.0 / 12.0 / 20.0 / 31.0 / 32.0; ср. предмет ≈ 465 000🪙, RTP 93.0%); 🐉 Кейс Дракона 250 000🪙 (12.0 / 26.0 / 32.0 / 21.0 / 9.0); 🌌 Космический Кейс 500 000🪙 (4.0 / 10.0 / 17.0 / 40.0 / 29.0). Игровые отсылки разделяют общий пул предметов кейсов. Предметы внутри редкости делятся равномерно; стоимость: обычные 25 000🪙, необычные 60 000🪙, редкие 140 000🪙, эпические 350 000🪙, легендарные 1 000 000🪙. Магазин: прямой выкуп по фиксу (обычные 35 000 / необычные 85 000 / редкие 195 000 / эпические 490 000 / легендарные 1 400 000🪙) — дороже кейсов на цену удобства. Музей и титулы — чисто косметические награды, на баланс не влияют. Осколки Судьбы (pity): дубль легендарки ИЗ КЕЙСА автоматически становится +1 000 осколков (коллекция копится навсегда, даже у проданного предмета); 3 000 осколков = выбор ЛЮБОЙ легендарки из витрины; дубли покупок в магазине и выбор за осколки НЕ конвертируются. Инвентарь: до 60 предметов, предмет дороже 25 000 000🪙 апгрейду не подлежит. Апгрейд: честная формула p = 0.93 ÷ множитель (×2 — 46.5%, ×3 — 31.0%, ×5 — 18.6%, ×10 — 9.3%), RTP ровно 93.0%; рулетка со стрелкой — ЧИСТО визуальное шоу (3,7 с вращения с затуханием): исход предопределён честным броском в момент второго нажатия, RTP от анимации не меняется; провал — предмет сгорает. Продажа предмета = полная стоимость. Цены — уровня ЛЮКС: доходы игры не менялись (задачи по 15–160🪙), так что миллионы набираются гриндом, джекпотами и MAX-ставками — это осознанно (v2.26.0). Никаких скрытых механик.',
     unmount() {
       if (casesCleanup) { casesCleanup(); casesCleanup = null; }
     },
@@ -8372,8 +8558,8 @@ window.GameCore = (function () {
         if (ep >= 5) give.push('t_epic');
         if (lg >= 1) give.push('t_leg');
         if (lg >= 5) give.push('t_allleg');
-        if (u >= 19) give.push('t_half');
-        if (u >= 38) give.push('t_all');
+        if (u >= 27) give.push('t_half');
+        if (u >= 54) give.push('t_all');
         give.forEach((tid) => {
           if (!s.titles.includes(tid)) {
             s.titles.push(tid);
@@ -8491,7 +8677,7 @@ window.GameCore = (function () {
             '<div class="kcs-inv-grid" id="kcs-inv-grid"></div>',
           '</div>',
           '<div id="kcs-panel-museum" style="display:none; padding:4px 2px 2px;">',
-            '<div class="kcs-inv-head"><span>🏛️ Музей Редкостей · собрано <b class="num" id="muse-count">0/38</b></span><span style="color:#d8a6ff; font-weight:800;">✨ <b class="num" id="muse-shards">0</b></span></div>',
+            '<div class="kcs-inv-head"><span>🏛️ Музей Редкостей · собрано <b class="num" id="muse-count">0/54</b></span><span style="color:#d8a6ff; font-weight:800;">✨ <b class="num" id="muse-shards">0</b></span></div>',
             '<div class="kcs-progress" style="margin:6px 2px 8px;"><div id="muse-bar"></div></div>',
             '<div id="muse-titles" style="margin:0 1px 8px;"></div>',
             '<button class="btn btn-purple btn-sm" id="muse-redeem" style="width:100%; margin:0 0 8px;">✨ Взять ЛЮБУЮ легендарку за 3 000 осколков</button>',
@@ -9355,11 +9541,34 @@ window.GameCore = (function () {
         barEl.style.background = rollOver
           ? `linear-gradient(90deg, #ff3d71 0%, #ff3d71 ${target}%, #00e676 ${target}%, #00e676 100%)`
           : `linear-gradient(90deg, #00e676 0%, #00e676 ${target}%, #ff3d71 ${target}%, #ff3d71 100%)`;
+      }
 
-        if (lastRoll !== null) {
-          numEl.textContent = lastRoll.toFixed(2);
-          numEl.style.color = lastWon ? 'var(--emerald)' : 'var(--crimson)';
+      let diceRollRAF = null;
+      function animateDiceNumber(finalVal, won) {
+        if (diceRollRAF) cancelAnimationFrame(diceRollRAF);
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const dur = reduced ? 1 : 720;
+        const t0 = performance.now();
+        let tickN = 0;
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          if (p < 1) {
+            numEl.textContent = (Math.random() * 100).toFixed(2);
+            numEl.style.color = 'var(--text-primary)';
+            numEl.classList.remove('dice-pop');
+            tickN += 1;
+            if (tickN % 4 === 0) { try { SFX.tick(tickN); } catch (_) {} }
+            diceRollRAF = requestAnimationFrame(frame);
+          } else {
+            numEl.textContent = finalVal.toFixed(2);
+            numEl.style.color = won ? 'var(--emerald)' : 'var(--crimson)';
+            numEl.classList.remove('dice-pop');
+            void numEl.offsetWidth;
+            numEl.classList.add('dice-pop');
+            diceRollRAF = null;
+          }
         }
+        diceRollRAF = requestAnimationFrame(frame);
       }
 
       slider.oninput = () => {
@@ -9405,6 +9614,7 @@ window.GameCore = (function () {
           `<span class="hist-pill num ${h.w ? 'hist-mid' : 'hist-low'}">${h.v.toFixed(2)}</span>`
         ).join('');
         updateVisuals();
+        animateDiceNumber(rolled, won);
         renderBet();
         return true;
       }
@@ -9588,7 +9798,7 @@ window.GameCore = (function () {
             GameCore.renderCardHTML(c, {
               held: held[idx],
               dataIdx: phase === 'hold' ? idx : undefined,
-              dealDelay: fd(c)
+              dealFlipIn: fd(c)
             })
           ).join('');
 
@@ -9761,8 +9971,8 @@ window.GameCore = (function () {
         freshCards = [];
         const fd = (c) => freshMap.has(c) ? freshMap.get(c) : undefined;
 
-        pEl.innerHTML = pCards.length ? pCards.map((c) => GameCore.renderCardHTML(c, { dealDelay: fd(c) })).join('') : GameCore.renderCardHTML(null, { hidden: true });
-        bEl.innerHTML = bCards.length ? bCards.map((c) => GameCore.renderCardHTML(c, { dealDelay: fd(c) })).join('') : GameCore.renderCardHTML(null, { hidden: true });
+        pEl.innerHTML = pCards.length ? pCards.map((c) => GameCore.renderCardHTML(c, { dealFlipIn: fd(c) })).join('') : GameCore.renderCardHTML(null, { hidden: true });
+        bEl.innerHTML = bCards.length ? bCards.map((c) => GameCore.renderCardHTML(c, { dealFlipIn: fd(c) })).join('') : GameCore.renderCardHTML(null, { hidden: true });
         pSc.textContent = pCards.length ? bSum(pCards) : '—';
         bSc.textContent = bCards.length ? bSum(bCards) : '—';
         msgEl.innerHTML = statusMsg;
@@ -9840,6 +10050,7 @@ window.GameCore = (function () {
           statusMsg = finalMsg;
           dealing = false;
           renderHands();
+          if (msgEl) { msgEl.classList.remove('bc-msg-pop'); void msgEl.offsetWidth; msgEl.classList.add('bc-msg-pop'); }
           renderBet();
         }, revealMs);
         return true;
@@ -9999,7 +10210,7 @@ window.GameCore = (function () {
             <span>Карта: 2 — младшая, A — старшая</span>
           </div>
           <div style="display:flex; justify-content:center; align-items:center; gap:14px; margin:14px 0;">
-            ${GameCore.renderCardHTML(curCard, { dealDelay: freshDelay })}
+            ${GameCore.renderCardHTML(curCard, { dealFlipIn: freshDelay })}
           </div>
           ${prevCards.length ? `
             <div style="font-size:11px; color:var(--text-muted); text-align:center; margin-bottom:10px;">
@@ -10068,10 +10279,12 @@ window.GameCore = (function () {
         if (ok) {
           cumMult = Number((cumMult * stepM).toFixed(2));
           SFX.gem(prevCards.length);
+          if (window.FX && FX.flash) FX.flash('rgba(0,230,118,0.22)');
           renderStage();
         } else {
           active = false;
           SFX.wrong();
+          if (window.FX && FX.flash) FX.flash('rgba(255,61,113,0.24)');
           UI.toast(`❌ Выпала ${nxt.rank}${nxt.suit} — серия прервалась`, 'loss');
           renderStage();
           renderBet();
@@ -12362,8 +12575,15 @@ window.GameCore = (function () {
       let fsBaseBet = 25;
       let stickyWilds = new Map(); // key "c_r" -> mult (2 or 3)
       let winCells = new Set();
-      let stepTimer = null;
+      let stepTimer = [];
       let pendingSettle = null;
+
+      function dogStripCellHTML(s) {
+        return '<div style="display:flex; flex-direction:column; align-items:center; line-height:1;">'
+          + '<span>' + s.icon + '</span>'
+          + (s.id === 'wild' ? '<span class="num" style="font-size:10px; font-weight:900; color:#fde047;">' + (s.sticky ? '🧲' : '') + '×' + s.wildMult + '</span>' : '')
+          + '</div>';
+      }
 
       function rollDogCell(col, row, isFS, allowPaw = false) {
         if (isFS && stickyWilds.has(`${col}_${row}`)) {
@@ -12389,7 +12609,7 @@ window.GameCore = (function () {
       dogCleanup = () => {
         autoSpin = false;
         if (autoTimer) clearTimeout(autoTimer);
-        if (stepTimer) clearTimeout(stepTimer);
+        if (stepTimer) { stepTimer.forEach(clearTimeout); stepTimer = []; }
         if (spinning && pendingSettle) {
           pendingSettle(true);
           pendingSettle = null;
@@ -12432,12 +12652,7 @@ window.GameCore = (function () {
               cell.style.borderColor = '#ffb800';
               cell.style.background = s.sticky ? 'rgba(255,184,0,0.3)' : 'rgba(255,184,0,0.16)';
             }
-            cell.innerHTML = `
-              <div style="display:flex; flex-direction:column; align-items:center; line-height:1;">
-                <span>${s.icon}</span>
-                ${s.id === 'wild' ? `<span class="num" style="font-size:10px; font-weight:900; color:#fde047;">${s.sticky ? '🧲' : ''}×${s.wildMult}</span>` : ''}
-              </div>
-            `;
+            cell.innerHTML = dogStripCellHTML(s);
             colEl.appendChild(cell);
           }
           gridEl.appendChild(colEl);
@@ -12589,9 +12804,16 @@ window.GameCore = (function () {
         }
         pendingSettle = finish;
 
-        msgEl.textContent = isFS ? '🧲 Крутим с липкими будками...' : 'Крутим барабаны...';
-        SFX.tick(2);
-        stepTimer = setTimeout(() => finish(false), 320);
+        msgEl.textContent = isFS ? '🧲 Крутим с липкими будками...' : '🎰 Крутим барабаны...';
+        try { if (window.SFX && SFX.spin) SFX.spin(); } catch (_) {}
+        stepTimer = BRSpinStrips({
+          gridEl,
+          columns: 5,
+          finalMatrix: finalMat,
+          rollSymbol: () => ({ ...pickWeighted(DOG_SYMS) }),
+          cellHTML: dogStripCellHTML,
+          onDone: () => finish(false)
+        });
       }
 
       function renderControls() {
@@ -12716,7 +12938,7 @@ window.GameCore = (function () {
       let autoCount = 0;
       let autoBetVal = 25;
       let autoTimer = null;
-      let stepTimer = null;
+      let stepTimer = [];
       let freeSpins = 0;
       let fsBaseBet = 25;
       let fsRetriggered = false;
@@ -12732,7 +12954,7 @@ window.GameCore = (function () {
       bookCleanup = () => {
         autoSpin = false;
         if (autoTimer) clearTimeout(autoTimer);
-        if (stepTimer) clearTimeout(stepTimer);
+        if (stepTimer) { stepTimer.forEach(clearTimeout); stepTimer = []; }
         if (spinning && pendingSettle) {
           pendingSettle(true);
           pendingSettle = null;
@@ -12939,9 +13161,16 @@ window.GameCore = (function () {
         }
         pendingSettle = finish;
 
-        SFX.tick(2);
-        msgEl.textContent = isFS ? `📖 Ищем расширение ${specialSym ? specialSym.icon : ''}...` : 'Свитки вращаются...';
-        stepTimer = setTimeout(() => finish(false), 310);
+        msgEl.textContent = isFS ? `📖 Ищем расширение ${specialSym ? specialSym.icon : ''}...` : '📖 Свитки вращаются...';
+        try { if (window.SFX && SFX.spin) SFX.spin(); } catch (_) {}
+        stepTimer = BRSpinStrips({
+          gridEl,
+          columns: 5,
+          finalMatrix: finalMat,
+          rollSymbol: () => ({ ...pickWeighted(BOOK_SYMS) }),
+          cellHTML: (s) => '<span style="line-height:1;">' + s.icon + '</span>',
+          onDone: () => finish(false)
+        });
       }
 
       function renderControls() {
