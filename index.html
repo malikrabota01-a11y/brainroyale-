@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <script>
-    window.BR_VERSION = '2.26.0';
+    window.BR_VERSION = '2.32.0';
     (function () {
       var KEY = 'br_error_log_v1';
       function push(msg, extra) {
@@ -46,7 +46,7 @@
       selection: function () { try { if (this.enabled()) this.tg().HapticFeedback.selectionChanged(); } catch (_) {} }
     };
   </script>
-  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.26.0)</title>
+  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.32.0)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BrainRoyale — Умное Казино 🧠🎰" />
   <meta property="og:description" content="Монеты только за решение задач! 25 игр, 7 тренажёров мозга, 0₽ донатов." />
@@ -1191,7 +1191,7 @@ html, body {
 .kcs-result-val { font-size:12px; color:#ffd54a; font-weight:800; }
 .kcs-inv-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:#cbb87f; background:rgba(255,184,0,0.06); border:1px solid rgba(255,184,0,0.25); border-radius:10px; padding:8px 10px; margin-bottom:10px; }
 .kcs-inv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:300px; overflow-y:auto; padding:2px; }
-.kcs-item { border-radius:12px; padding:8px 6px; text-align:center; background:rgba(255,255,255,0.04); border:2px solid #555; cursor:pointer; transition:transform .12s; }
+.kcs-item { position:relative; border-radius:12px; padding:8px 6px; text-align:center; background:rgba(255,255,255,0.04); border:2px solid #555; cursor:pointer; transition:transform .12s; }
 .kcs-item:active { transform:scale(0.96); }
 .kcs-item-icon { font-size:34px; line-height:1.1; }
 .kcs-item-name { font-size:8.5px; color:#cfc39c; min-height:22px; margin:3px 0 2px; line-height:1.15; }
@@ -1216,12 +1216,59 @@ html, body {
 .kcs-upg-action.arm { background:linear-gradient(180deg,#ff8844,#c22e00); color:#fff2e0; border-color:#ff5511; animation:kcs-arm-pulse 0.6s infinite; }
 @keyframes kcs-arm-pulse { 0%,100% { box-shadow:0 0 10px rgba(255,85,17,0.55); } 50% { box-shadow:0 0 26px rgba(255,85,17,0.85); } }
 .kcs-inv-strip { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; margin-bottom:4px; }
+.kcs-upg-groups { display:block; }
+.kcs-rar-tabs { display:flex; gap:4px; overflow-x:auto; padding:2px 2px 8px; }
+.kcs-rar-tab { flex:1 0 auto; border:1px solid #3a342a; background:#14100a; color:#a89878; border-radius:10px; padding:4px 9px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap; font-family:inherit; transition:all .15s; }
+.kcs-rar-tab b { color:#ffd54a; margin-left:2px; }
+.kcs-rar-tab.active { border-color:#ffd54a; color:#ffe98a; background:rgba(255,213,74,0.13); box-shadow:0 0 10px rgba(255,213,74,0.3); }
+.kcs-upg-group { margin:6px 0; }
+.kcs-upg-group-head { font-size:9px; font-weight:800; letter-spacing:.6px; padding:3px 8px; border-left:3px solid; background:rgba(255,255,255,0.04); border-radius:6px; margin-bottom:4px; display:flex; justify-content:space-between; gap:8px; }
+.kcs-item-max { position:absolute; top:3px; right:3px; background:#3b2f00; color:#ffd54a; font-size:8px; font-weight:900; padding:1px 5px; border-radius:6px; border:1px solid rgba(255,213,74,0.5); }
 .kcs-inv-strip .kcs-item { flex:0 0 96px; cursor:pointer; }
 .kcs-inv-strip .kcs-item.selected { outline:3px solid #ffd54a; outline-offset:1px; }
 
 .kcs-shop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:360px; overflow-y:auto; padding:2px; }
 .kcs-shop-item { border:2px solid #444; border-radius:12px; padding:7px 4px 9px; text-align:center; background:rgba(255,255,255,0.04); position:relative; overflow:hidden; transition:transform .15s, box-shadow .2s; }
 .kcs-shop-item:hover { transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+.kcs-shop-item img { transition:transform .25s ease; }
+.kcs-shop-item:hover img { transform:scale(1.12) rotate(-1deg); }
+.kcs-stage { position:relative; }
+.museum-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+@media (min-width:560px) { .museum-grid { grid-template-columns:repeat(5,1fr); } }
+.mcard { border:2px solid #333; border-radius:12px; padding:8px 4px 7px; text-align:center; background:rgba(255,255,255,0.03); }
+.mcard.locked .mcard-art img { filter:brightness(0.13) saturate(0.35); }
+.mcard-art { position:relative; display:flex; align-items:center; justify-content:center; height:64px; }
+.mcard.locked .mcard-q { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:900; color:rgba(255,255,255,0.35); }
+.mcard-name { font-size:9px; font-weight:700; margin:3px 0 1px; line-height:1.2; min-height:22px; }
+.mcard-lore { font-size:8px; color:#a89878; line-height:1.3; margin-top:3px; }
+.title-chip { display:inline-flex; align-items:center; gap:4px; border:1px solid rgba(255,213,74,0.45); background:rgba(255,213,74,0.08); border-radius:99px; padding:2px 9px; font-size:9px; font-weight:800; color:#ffe98a; margin:2px; }
+.title-chip.locked { border-color:#3a342a; background:#14100a; color:#6b6250; filter:grayscale(1); }
+.kcs-progress { height:9px; background:#241c0d; border-radius:99px; overflow:hidden; border:1px solid rgba(255,213,74,0.25); }
+.kcs-progress > div { height:100%; background:linear-gradient(90deg,#8a5a00,#ffb800 60%,#ffe98a); width:0%; transition:width .6s ease; }
+.kcs-overlay { position:absolute; inset:0; z-index:6; display:flex; align-items:center; justify-content:center; overflow:hidden; animation:kcsOverlayIn .25s ease both; }
+@keyframes kcsOverlayIn { from { opacity:0 } to { opacity:1 } }
+.kcs-rays { position:absolute; top:-40%; left:-40%; width:180%; height:180%; animation:kcsRaysSpin 9s linear infinite; }
+.kcs-rays.gold { background:repeating-conic-gradient(from 0deg, rgba(255,221,110,0.32) 0 8deg, transparent 8deg 26deg); }
+.kcs-rays.purple { background:repeating-conic-gradient(from 0deg, rgba(216,140,255,0.30) 0 8deg, transparent 8deg 26deg); animation-direction:reverse; }
+@keyframes kcsRaysSpin { from { transform:rotate(0deg) } to { transform:rotate(360deg) } }
+.ember { position:absolute; bottom:-14px; width:5px; height:5px; border-radius:50%; background:#ffd76a; box-shadow:0 0 8px 2px rgba(255,170,50,0.85); animation:kcsEmberRise linear infinite; }
+@keyframes kcsEmberRise { 0% { transform:translateY(0) scale(1); opacity:0 } 10% { opacity:1 } 100% { transform:translateY(-400px) translateX(var(--ex,20px)) scale(.2); opacity:0 } }
+.legend-banner { font-size:29px; font-weight:900; letter-spacing:5px; background:linear-gradient(180deg,#fffbe0,#ffd54a 40%,#ff9a00 72%,#7a4b00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 3px 14px rgba(255,190,0,0.6)); animation:kcsBannerZoom .65s cubic-bezier(.2,1.6,.4,1) both; }
+.epic-banner { font-size:25px; font-weight:900; letter-spacing:4px; background:linear-gradient(180deg,#f6dcff,#c57aff 40%,#8a2be2 75%,#3b0a63); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 3px 12px rgba(196,90,255,0.55)); animation:kcsBannerZoom .65s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes kcsBannerZoom { 0% { transform:scale(.15); opacity:0 } 62% { transform:scale(1.4); opacity:1 } 100% { transform:scale(1) } }
+.kcs-legimg { animation:kcsLegPulse 1.6s ease-in-out infinite; }
+.kcs-wheel { position:relative; width:166px; height:166px; margin:2px auto 6px; }
+.kcs-wheel-svg { width:100%; height:100%; display:block; }
+.kcs-needle { position:absolute; inset:0; transform:rotate(0deg); will-change:transform; }
+.kcs-needle-body { position:absolute; left:50%; top:9%; width:0; height:0; transform:translateX(-50%); border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:58px solid #ffd54a; filter:drop-shadow(0 0 7px rgba(255,213,74,0.75)); }
+.kcs-needle-body::before { content:''; position:absolute; left:-3px; top:58px; border-left:3px solid transparent; border-right:3px solid transparent; border-top:26px solid #d69a00; }
+.kcs-wheel-hub { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:66px; height:66px; border-radius:50%; background:radial-gradient(circle at 50% 32%, #ffe98a, #d69a00 68%, #7a4b00); border:2px solid #5a3a00; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; color:#241600; box-shadow:0 3px 12px rgba(0,0,0,0.65), inset 0 2px 4px rgba(255,255,255,0.6); pointer-events:none; }
+.kcs-wheel-hub span { font-size:19px; line-height:1; }
+.kcs-wheel-hub small { font-size:8.5px; font-weight:800; letter-spacing:.5px; margin-top:2px; }
+.kcs-upg-result { min-height:20px; font-size:12px; font-weight:900; letter-spacing:1px; margin:0 0 6px; }
+.kcs-upg-result.win { color:#7dffb0; text-shadow:0 0 14px rgba(0,255,150,0.55); animation:kcsBannerZoom .5s cubic-bezier(.2,1.6,.4,1) both; }
+.kcs-upg-result.loss { color:#ff9090; text-shadow:0 0 14px rgba(255,60,80,0.5); animation:kcsBannerZoom .5s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes kcsLegPulse { 0%,100% { transform:scale(1); filter:drop-shadow(0 0 18px rgba(255,210,80,0.7)) } 50% { transform:scale(1.06); filter:drop-shadow(0 0 34px rgba(255,225,140,0.95)) } }
 .kcs-shop-price { display:inline-flex; gap:4px; align-items:center; background:#1c1503; border:1px solid rgba(255,213,74,0.5); border-radius:99px; padding:2px 10px; font-size:11px; font-weight:800; color:#ffd54a; margin:4px 0 6px; }
 .kcs-buy { width:100%; border:none; background:#ffb800; color:#241600; font-weight:900; border-radius:8px; font-size:11px; padding:6px 0; cursor:pointer; transition:filter .15s; }
 .kcs-buy:hover { filter:brightness(1.1); }
@@ -1237,7 +1284,16 @@ html, body {
 
 /* ===== Монеты Судьбы (Hold & Win) ===== */
 .hdw-stage { background:#100a04; border:1px solid rgba(255,213,74,0.32); border-radius:18px; padding:10px; overflow:visible; box-shadow:inset 0 0 60px rgba(255,213,74,0.08); }
-.hdw-scene { background:#17110a url('assets/games/holdwin/bg.jpg') center 28%/cover no-repeat; border-radius:14px; padding:10px; min-height:210px; }
+.hdw-scene { background:radial-gradient(ellipse at 50% -12%, #2b2210 0%, #1a1408 48%, #100b05 100%); border-radius:14px; padding:10px; min-height:210px; position:relative; overflow:hidden; }
+.hdw-shower { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; }
+.hdw-coin-fall { position:absolute; top:-16%; width:24px; height:24px; border-radius:50%; background:radial-gradient(circle at 34% 30%, #fff6b0, #ffd54a 45%, #c9851c 85%, #8a5a00); border:2px solid #ffe98a; box-shadow:0 0 10px rgba(255,213,74,0.7), inset 0 -3px 5px rgba(94,54,0,0.7), inset 0 3px 4px rgba(255,255,255,0.8); color:#7a4b00; font-size:11px; display:flex; align-items:center; justify-content:center; animation:hdw-shower-fall var(--dur,1.15s) cubic-bezier(.35,.05,.4,1) var(--delay,0s) forwards; }
+.hdw-coin-fall.big { width:34px; height:34px; font-size:16px; border-width:3px; box-shadow:0 0 16px rgba(255,225,120,0.9), inset 0 -4px 7px rgba(94,54,0,0.7), inset 0 4px 6px rgba(255,255,255,0.85); }
+@keyframes hdw-shower-fall {
+  0%   { transform:translate(0, -30px) rotate(0deg); opacity:0; }
+  10%  { opacity:1; }
+  82%  { opacity:1; }
+  100% { transform:translate(var(--sway,30px), 430px) rotate(var(--spin,540deg)); opacity:0; }
+}
 .hdw-hud { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#ffe9a8; background:rgba(22,15,4,0.78); border:1px solid rgba(255,213,74,0.38); border-radius:10px; padding:6px 10px; backdrop-filter: blur(2px); }
 .hdw-hud b { color:#ffd54a; }
 .hdw-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:11px 0; perspective:640px; }
@@ -2512,6 +2568,9 @@ window.AppState = (function () {
         vault_lock: 0
       },
       inventory: [],
+      collectionLog: {},
+      titles: [],
+      shards: 0,
       stats: {
         tasksSolved: 0,
         tasksWrong: 0,
@@ -2574,6 +2633,13 @@ window.AppState = (function () {
         });
         if (!Array.isArray(state.inventory)) state.inventory = [];
         state.inventory = state.inventory.filter((it) => it && typeof it.id === 'string' && Number.isFinite(it.val)).slice(-60);
+        if (!state.collectionLog || typeof state.collectionLog !== 'object') {
+          const log = {};
+          state.inventory.forEach((it) => { log[it.id] = (log[it.id] || 0) + 1; });
+          state.collectionLog = log;
+        }
+        if (!Array.isArray(state.titles)) state.titles = [];
+        if (typeof state.shards !== 'number' || !Number.isFinite(state.shards) || state.shards < 0) state.shards = 0;
         if (!state.stats.gameLog) state.stats.gameLog = {};
         // Clamp legacy over-leveled caps safely
         if ((state.upgrades.combo_shield || 0) > 3) state.upgrades.combo_shield = 3;
@@ -7977,7 +8043,7 @@ window.GameCore = (function () {
 
       root.innerHTML = `
         <div class="hdw-stage">
-          <div class="hdw-scene">
+                      <div class="hdw-scene" id="hdw-scene">
             <div class="hdw-hud">
               <span>Поле: <b class="num" id="hdw-filled">0/15</b></span>
               <span>Банк: <b class="num" id="hdw-bank" style="color:#ffd54a">×0.00</b></span>
@@ -7997,6 +8063,26 @@ window.GameCore = (function () {
       const msgEl = root.querySelector('#hdw-msg');
       const betPanel = root.querySelector('#hdw-bet');
 
+      // Волна монет как в слотах: шквал золотых с вращением и своем, поверх сетки
+      function fireCoinShower(count, big) {
+        const host = root.querySelector('#hdw-scene');
+        if (!host) return;
+        let layer = host.querySelector('.hdw-shower');
+        if (!layer) { layer = document.createElement('div'); layer.className = 'hdw-shower'; host.appendChild(layer); }
+        const n = Math.min(46, Math.max(10, count || 18));
+        for (let i = 0; i < n; i++) {
+          const c = document.createElement('span');
+          c.className = 'hdw-coin-fall' + (big && i % 3 === 0 ? ' big' : '');
+          c.textContent = '✦';
+          c.style.left = (2 + Math.random() * 92) + '%';
+          c.style.setProperty('--delay', (Math.random() * 0.7).toFixed(2) + 's');
+          c.style.setProperty('--dur', (0.85 + Math.random() * 0.6).toFixed(2) + 's');
+          c.style.setProperty('--sway', ((Math.random() * 130) - 65).toFixed(0) + 'px');
+          c.style.setProperty('--spin', ((Math.random() < 0.5 ? -1 : 1) * (380 + Math.random() * 580)).toFixed(0) + 'deg');
+          layer.appendChild(c);
+        }
+        later(() => { if (layer.parentNode) layer.innerHTML = ''; }, 2200);
+      }
       function renderGrid(fresh = []) {
         // fresh = индексы клеток с монетами, которые упали ИМЕННО в этом респине
         let html = '';
@@ -8070,6 +8156,7 @@ window.GameCore = (function () {
           respinsLeft = 3;
           totalRaw += landed.reduce((s, i) => s + cells[i], 0);
           const best = Math.max.apply(null, landed.map((i) => cells[i]));
+          fireCoinShower(10 + landed.length * 6, best >= 10);   // волна монет как в слотах
           SFX.gem(Math.min(8, landed.length + 2));
           if (window.FX) window.FX.flash(best >= 10 ? 'rgba(255,213,74,0.38)' : 'rgba(255,213,74,0.18)');
           if (best >= 10) { SFX.jackpot(); if (window.FX) window.FX.shake('soft'); }
@@ -8097,6 +8184,7 @@ window.GameCore = (function () {
         const payMult = totalRaw * HDW_RAKE;
         if (payMult > 0) {
           const win = AppState.winPayout(Math.round(betAmount * payMult), payMult);
+          fireCoinShower(filled === HDW_CELLS ? 46 : payMult >= 10 ? 36 : 22, filled === HDW_CELLS);   // золотой дождь в конце
           SFX.jackpot();
           if (window.FX) window.FX.confetti(payMult >= 10 ? 38 : payMult >= 2 ? 18 : 8);
           msgEl.innerHTML = (filled === HDW_CELLS ? '👑 <b>ГРАНД-ПОЛЕ!</b> Все 15 клеток! ' : '💰 Монеты сыграли: ') +
@@ -8146,39 +8234,61 @@ window.GameCore = (function () {
     { id: 'bronze', icon: '🧰', name: 'Бронзовый Кейс',  price: 50000,  tagline: 'В основном обычное, шанс дельного', weights: { common: 770, uncomm: 160, rare: 45,  epic: 20,  leg: 5 } },
     { id: 'secret', icon: '🧰', name: 'Секреты Сейфа',   price: 100000, tagline: 'Золотая середина (RTP 93%)',        weights: { common: 470, uncomm: 285, rare: 165, epic: 60,  leg: 20 } },
     { id: 'dragon', icon: '🐉', name: 'Кейс Дракона',    price: 250000, tagline: 'Эпик в каждом пятом открытии!',    weights: { common: 120, uncomm: 260, rare: 320, epic: 210, leg: 90 } },
-    { id: 'cosmos', icon: '🌌', name: 'Космический Кейс',price: 500000, tagline: 'Метеорит редкостей: 40% эпиков, 29% легенд!', weights: { common: 40, uncomm: 100, rare: 170, epic: 400, leg: 290 } }
+    { id: 'cosmos', icon: '🌌', name: 'Космический Кейс',price: 500000, tagline: 'Метеорит редкостей: 40% эпиков, 29% легенд!', weights: { common: 40, uncomm: 100, rare: 170, epic: 400, leg: 290 } },
+    { id: 'gamer',  icon: '🎮', name: 'Геймерский Кейс', price: 300000, tagline: 'Отсылки на игры: боссы, мемы, кубы и 100 FPS!', weights: { common: 100, uncomm: 200, rare: 280, epic: 300, leg: 120 } }
   ];
   const CASE_ITEMS = [
-    { id: 'key',     icon: '🗝️', name: 'Латунный Ключ Судеб',        rar: 'common', val: 25000,   img: null },
-    { id: 'candle',  icon: '🕯️', name: 'Восковая Свеча Тихого Часа', rar: 'common', val: 25000,   img: null },
-    { id: 'bolt',    icon: '🔩', name: 'Гайка Праотца',              rar: 'common', val: 25000,   img: null },
-    { id: 'coinold', icon: '🪙', name: 'Старая Имперская Монета',    rar: 'common', val: 25000,   img: null },
-    { id: 'stone',   icon: '🪨', name: 'Космический Камень',         rar: 'common', val: 25000,   img: null },
-    { id: 'thread',  icon: '🧵', name: 'Золотая Нить Судьбы',        rar: 'common', val: 25000,   img: null },
-    { id: 'tonic',   icon: '🧪', name: 'Нейро-Тоник «Ясность»',      rar: 'uncomm', val: 60000,   img: null },
-    { id: 'orb',     icon: '🎱', name: 'Шар Точного Попадания',      rar: 'uncomm', val: 60000,   img: null },
-    { id: 'map',     icon: '🗺️', name: 'Карта Утопленных Сокровищ',  rar: 'uncomm', val: 60000,   img: null },
-    { id: 'hand',    icon: '🪬', name: 'Оберег «Рука Странника»',    rar: 'uncomm', val: 60000,   img: null },
-    { id: 'vase',    icon: '🏺', name: 'Ваза Династии Тан',          rar: 'uncomm', val: 60000,   img: null },
-    { id: 'die',     icon: '🎲', name: 'Кость Счастливчика',         rar: 'uncomm', val: 60000,   img: null },
-    { id: 'sphere',  icon: '🔮', name: 'Сфера Ясновидящей',          rar: 'rare',   val: 140000,  img: null },
-    { id: 'shield',  icon: '🛡️', name: 'Щит Гильдии Искателя',       rar: 'rare',   val: 140000,  img: null },
-    { id: 'compass', icon: '🧭', name: 'Компас Потерянного Пути',    rar: 'rare',   val: 140000,  img: null },
-    { id: 'axe',     icon: '🪓', name: 'Секира Древних',             rar: 'rare',   val: 140000,  img: null },
-    { id: 'bow',     icon: '🏹', name: 'Лук Лунной Охотницы',        rar: 'rare',   val: 140000,  img: null },
-    { id: 'idol',    icon: '🗿', name: 'Идол Древних Богов',         rar: 'rare',   val: 140000,  img: null },
-    { id: 'crown',   icon: '👑', name: 'Корона Вечного Бездны',      rar: 'epic',   val: 350000,  img: 'assets/items/crown.jpg' },
-    { id: 'blade',   icon: '⚔️', name: 'Клинок Девяти Штормов',      rar: 'epic',   val: 350000,  img: 'assets/items/blade.jpg' },
-    { id: 'drakeye', icon: '🐉', name: 'Око Дракона',                rar: 'epic',   val: 350000,  img: 'assets/items/drakeye.jpg' },
-    { id: 'trident', icon: '🔱', name: 'Трезубец Бездны',            rar: 'epic',   val: 350000,  img: 'assets/items/trident.jpg' },
-    { id: 'phoenix', icon: '🦅', name: 'Перо Феникса',               rar: 'epic',   val: 350000,  img: null },
-    { id: 'egg',     icon: '🐲', name: 'Яйцо Небесного Змея',        rar: 'leg',    val: 1000000, img: 'assets/items/egg.jpg' },
-    { id: 'heart',   icon: '💎', name: 'Сердце Умирающей Галактики', rar: 'leg',    val: 1000000, img: 'assets/items/heart.jpg' },
-    { id: 'star',    icon: '🌌', name: 'Звезда Титанов',             rar: 'leg',    val: 1000000, img: 'assets/items/star.jpg' },
-    { id: 'clock',   icon: '🕰️', name: 'Часы Конца Времён',          rar: 'leg',    val: 1000000, img: 'assets/items/clock.jpg' },
-    { id: 'eye',     icon: '👁️', name: 'Око Создателя',              rar: 'leg',    val: 1000000, img: 'assets/items/eye.jpg' }
+    { id: 'key',     icon: '🗝️', name: 'Латунный Ключ Судеб',        rar: 'common', val: 25000,   img: 'assets/items/key.jpg', lore: 'Латунный ключ Дома Судеб: открывал любую дверь, кроме двери в самого себя.' },
+    { id: 'candle',  icon: '🕯️', name: 'Восковая Свеча Тихого Часа', rar: 'common', val: 25000,   img: 'assets/items/candle.jpg', lore: 'Свеча Тихого Часа горит ровно шестьдесят секунд и освещает чужие воспоминания.' },
+    { id: 'bolt',    icon: '🔩', name: 'Гайка Праотца',              rar: 'common', val: 25000,   img: 'assets/items/bolt.jpg', lore: 'Гайка Праотца: ею закрутили первый болт первой машины мироздания.' },
+    { id: 'coinold', icon: '🪙', name: 'Старая Имперская Монета',    rar: 'common', val: 25000,   img: 'assets/items/coinold.jpg', lore: 'Империя пала, а монета звенит до сих пор — металл помнит руки богачей.' },
+    { id: 'stone',   icon: '🪨', name: 'Космический Камень',         rar: 'common', val: 25000,   img: 'assets/items/stone.jpg', lore: 'Осколок упавшей звезды. В нём спит космос, и ему снится наша земля.' },
+    { id: 'thread',  icon: '🧵', name: 'Золотая Нить Судьбы',        rar: 'common', val: 25000,   img: 'assets/items/thread.jpg', lore: 'Нить Судьбы, из которой распускаются любые узлы. Тяни — стянется петля.' },
+    { id: 'tonic',   icon: '🧪', name: 'Нейро-Тоник «Ясность»',      rar: 'uncomm', val: 60000,   img: 'assets/items/tonic.jpg', lore: 'Один глоток — и ты видишь решение задачи насквозь. Побочка: и остальное тоже.' },
+    { id: 'orb',     icon: '🎱', name: 'Шар Точного Попадания',      rar: 'uncomm', val: 60000,   img: 'assets/items/orb.jpg', lore: 'Шар знает восемь ответов и никогда не говорит, какой из них твой.' },
+    { id: 'map',     icon: '🗺️', name: 'Карта Утопленных Сокровищ',  rar: 'uncomm', val: 60000,   img: 'assets/items/map.jpg', lore: 'Карту нашли на дне. Её хозяин до сокровища так и не доплыл.' },
+    { id: 'hand',    icon: '🪬', name: 'Оберег «Рука Странника»',    rar: 'uncomm', val: 60000,   img: 'assets/items/hand.jpg', lore: 'Оберег того, кто прошёл тысячу дорог и ни разу не пропал. Почти.' },
+    { id: 'vase',    icon: '🏺', name: 'Ваза Династии Тан',          rar: 'uncomm', val: 60000,   img: 'assets/items/vase.jpg', lore: 'Ваза династии Тан. Пережила три империи и одного очень неосторожного мужа.' },
+    { id: 'die',     icon: '🎲', name: 'Кость Счастливчика',         rar: 'uncomm', val: 60000,   img: 'assets/items/die.jpg', lore: 'Кость, которая выпадает так, как игроку выгодно. Игрок того не знает.' },
+    { id: 'sphere',  icon: '🔮', name: 'Сфера Ясновидящей',          rar: 'rare',   val: 140000,  img: 'assets/items/sphere.jpg', lore: 'В сфере живёт шёпот. Он знает ответ, но говорит только правду намёками.' },
+    { id: 'shield',  icon: '🛡️', name: 'Щит Гильдии Искателя',       rar: 'rare',   val: 140000,  img: 'assets/items/shield.jpg', lore: 'Гильдия Искателя: вступил — молчи, пал — вставай, видел — забудь.' },
+    { id: 'compass', icon: '🧭', name: 'Компас Потерянного Пути',    rar: 'rare',   val: 140000,  img: 'assets/items/compass.jpg', lore: 'Стрелка указывает на то, что ты потерял. Но не говорит где и когда.' },
+    { id: 'axe',     icon: '🪓', name: 'Секира Древних',             rar: 'rare',   val: 140000,  img: 'assets/items/axe.jpg', lore: 'Секира Древних рубила горы ради дорог к звёздам. Горы проиграли.' },
+    { id: 'bow',     icon: '🏹', name: 'Лук Лунной Охотницы',        rar: 'rare',   val: 140000,  img: 'assets/items/bow.jpg', lore: 'Стрела лунной охотницы находит цель по свету, а не по зрению.' },
+    { id: 'idol',    icon: '🗿', name: 'Идол Древних Богов',         rar: 'rare',   val: 140000,  img: 'assets/items/idol.jpg', lore: 'Идол Древних Богов: не молись ему — он любит, когда не молятся.' },
+    { id: 'crown',   icon: '👑', name: 'Корона Вечного Бездны',      rar: 'epic',   val: 350000,  img: 'assets/items/crown.jpg', lore: 'Корона Вечной Бездны. Надеть её — услышать всё молчание сразу.' },
+    { id: 'blade',   icon: '⚔️', name: 'Клинок Девяти Штормов',      rar: 'epic',   val: 350000,  img: 'assets/items/blade.jpg', lore: 'Девять штормов в одном клинке. Десятый шторм — его хозяин.' },
+    { id: 'drakeye', icon: '🐉', name: 'Око Дракона',                rar: 'epic',   val: 350000,  img: 'assets/items/drakeye.jpg', lore: 'Око Дракона видело падение первого солнца. Моргнуло лишь однажды.' },
+    { id: 'trident', icon: '🔱', name: 'Трезубец Бездны',            rar: 'epic',   val: 350000,  img: 'assets/items/trident.jpg', lore: 'Трезубец Бездны поднимает то, что утонуло глубже всех слов.' },
+    { id: 'phoenix', icon: '🦅', name: 'Перо Феникса',               rar: 'epic',   val: 350000,  img: 'assets/items/phoenix.jpg', lore: 'Перо, которое догорает и не сгорает. Как и все, кто его находил.' },
+    { id: 'egg',     icon: '🐲', name: 'Яйцо Небесного Змея',        rar: 'leg',    val: 1000000, img: 'assets/items/egg.jpg', lore: 'В Яйце Небесного Змея спит буря, которая ещё не придумала себе имя.' },
+    { id: 'heart',   icon: '💎', name: 'Сердце Умирающей Галактики', rar: 'leg',    val: 1000000, img: 'assets/items/heart.jpg', lore: 'Сердце умирающей галактики: последнее, что она любила, — мы.' },
+    { id: 'star',    icon: '🌌', name: 'Звезда Титанов',             rar: 'leg',    val: 1000000, img: 'assets/items/star.jpg', lore: 'Звезда Титанов погасла добровольно, чтобы вечно светить нам сквозь вечность.' },
+    { id: 'clock',   icon: '🕰️', name: 'Часы Конца Времён',          rar: 'leg',    val: 1000000, img: 'assets/items/clock.jpg', lore: 'Часы Конца Времён остановятся тогда, когда время больше не спросят.' },
+    { id: 'eye',     icon: '👁️', name: 'Око Создателя',              rar: 'leg',    val: 1000000, img: 'assets/items/eye.jpg', lore: 'Око Создателя смотрит на нас и улыбается. Или это не улыбка, а прицел.' },
+    // ===== Геймерский Кейс: отсылки к играм (оммаж, не копии IP) =====
+    { id: 'g_cubepick', icon: '⛏️', name: 'Кирка Разрушителя Кубов', rar: 'common', val: 25000, img: 'assets/items/g_cubepick.jpg', lore: 'В мире, где всё квадратное, гвозди тоже кубы. Спашивай не деревья, а планы на верстак.' },
+    { id: 'g_lootbox',  icon: '📦', name: '«Последний» Лутбокс Жизни', rar: 'common', val: 25000, img: 'assets/items/g_lootbox.jpg', lore: 'Внутри был ещё один лутбокс. Он, наверное, честный. Настоящий. Почти.' },
+    { id: 'g_portal',   icon: '🌀', name: 'Портал Для Объездных Дел', rar: 'uncomm', val: 60000, img: 'assets/items/g_portal.jpg', lore: 'Течь, тетрадь, красивая стена — и вот ты уже на другой стороне комнаты. Закрыл — вернулся ни с чем.' },
+    { id: 'g_arcader',  icon: '🕹️', name: 'Ключ-Код Ретро-Аркады',  rar: 'uncomm', val: 60000, img: 'assets/items/g_arcader.jpg', lore: 'Вставляешь с первой попытки — получаешь три жизни. С двадцатой — пару плюсовых очков.' },
+    { id: 'g_wolfb',    icon: '🐺', name: 'Медальон Школы Волка',    rar: 'rare',   val: 140000, img: 'assets/items/g_wolfb.jpg', lore: 'Впивается в шею, когда где-то рядом ходит то, что не должно ходить. Или уже ходит — к тебе.' },
+    { id: 'g_link100',  icon: '🗡️', name: 'Меч Ста Лет Сна',         rar: 'rare',   val: 140000, img: 'assets/items/g_link100.jpg', lore: 'Герой проспал сто лет и проснулся строго к последней битве. Пунктуальность — редкое достоинство.' },
+    { id: 'g_souls',    icon: '🔥', name: 'Пепельная Душа 700-й Попытки', rar: 'epic', val: 350000, img: 'assets/items/g_souls.jpg', lore: 'Ничего страшного: 700 смертей, 700 учёных бросков и один удачный уклон. Босс, встань.' },
+    { id: 'g_overclock', icon: '⚡', name: 'Сердце 400 FPS',         rar: 'epic',   val: 350000, lore: 'Когда играешь не в игру, а в фреймрейт. Будет 400 FPS — будет и первый ранг. Вероятно.' },
+    { id: 'g_pokeorb',  icon: '🔴', name: 'Красная Сфера Сонных Чудовищ', rar: 'leg', val: 1000000, img: 'assets/items/g_pokeorb.jpg', lore: 'Нашёл в траве, бросил в зверя — и зверь решил, что так будет проще. Доверие — валюта дикой природы.' },
+    { id: 'g_lastanthem', icon: '🎼', name: 'Гимн Последней Битвы',  rar: 'leg',    val: 1000000, img: 'assets/items/g_lastanthem.jpg', lore: 'Последняя нота останавливает любую битву. И босса, и клавиатуру, и громкий чат.' }
   ];
   const CASE_ITEMS_BY_ID = CASE_ITEMS.reduce((acc, it) => { acc[it.id] = it; return acc; }, {});
+  const SHARD_LEG_DUP = 1000;   // дубль легендарки ИЗ КЕЙСА → столько Осколков Судьбы
+  const SHARD_REDEEM = 3000;    // цена выбора ЛЮБОЙ легендарки
+  const MUSEUM_TITLES = [
+    { id: 't_first', icon: '🥇', name: 'Первопроходец', desc: 'Первый предмет из кейса' },
+    { id: 't_epic', icon: '🟣', name: 'Охотник за Эпиками', desc: 'Все 5 эпических собраны хотя бы раз' },
+    { id: 't_leg', icon: '👑', name: 'Властелин Миллиона', desc: 'Любая легендарка в коллекции' },
+    { id: 't_allleg', icon: '🌟', name: 'Звёздный Архонт', desc: 'Все 5 легендарных собраны' },
+    { id: 't_half', icon: '📚', name: 'Половина Музея', desc: 'Собрано 19 из 38 предметов' },
+    { id: 't_all', icon: '🏛️', name: 'Мастер Музея', desc: 'Собраны все 38 предметов' }
+  ];
   const RARITY_META = {
     common: { name: 'Обычный',    cls: 'kcs-rar-common', border: '#6b7280' },
     uncomm: { name: 'Необычный',  cls: 'kcs-rar-uncomm', border: '#22c55e' },
@@ -8204,8 +8314,8 @@ window.GameCore = (function () {
     glow: '#ffb800',
     maxWin: 'x250',
     rtp: '~93%',
-    desc: '4 кейса (50 000–500 000🪙), 28 предметов за 25 000–1 000 000🪙, магазин с прямым выкупом легендарок по 1,4 млн🪙, апгрейд ×2…×10. Инвентарь сохраняется!',
-    mathInfo: 'Кейсы (шансы по редкостям, средний предмет ≈ 92–94% от цены; Монте-Карло 300k открытий): 🧰 Бронзовый 50 000🪙 (обычные 77.0%, необычные 16.0%, редкие 4.5%, эпические 2.0%, легендарные 0.5%); 🧰 Секреты Сейфа 100 000🪙 (47.0 / 28.5 / 16.5 / 6.0 / 2.0; ср. предмет ≈ 92 700🪙, RTP 92.7%); 🐉 Кейс Дракона 250 000🪙 (12.0 / 26.0 / 32.0 / 21.0 / 9.0); 🌌 Космический Кейс 500 000🪙 (4.0 / 10.0 / 17.0 / 40.0 / 29.0). Предметы внутри редкости делятся равномерно; стоимость: обычные 25 000🪙, необычные 60 000🪙, редкие 140 000🪙, эпические 350 000🪙, легендарные 1 000 000🪙. Магазин: прямой выкуп по фиксу (обычные 35 000 / необычные 85 000 / редкие 195 000 / эпические 490 000 / легендарные 1 400 000🪙) — дороже кейсов на цену удобства. Инвентарь: до 60 предметов, предмет дороже 25 000 000🪙 апгрейду не подлежит. Апгрейд: честная формула p = 0.93 ÷ множитель (×2 — 46.5%, ×3 — 31.0%, ×5 — 18.6%, ×10 — 9.3%), RTP ровно 93.0%; провал — предмет сгорает. Продажа предмета = полная стоимость. Цены — уровня ЛЮКС: доходы игры не менялись (задачи по 15–160🪙), так что миллионы набираются гриндом, джекпотами и MAX-ставками — это осознанно (v2.26.0). Никаких скрытых механик.',
+    desc: '5 кейсов (50 000–500 000🪙), 38 предметов за 25 000–1 000 000🪙, магазин (легендарки 1,4 млн🪙), апгрейд ×2…×10, музей коллекционера и Осколки Судьбы за дубли легенд. Инвентарь сохраняется!',
+    mathInfo: 'Кейсы (шансы по редкостям, средний предмет ≈ 92–94% от цены; Монте-Карло 300k открытий): 🧰 Бронзовый 50 000🪙 (обычные 77.0%, необычные 16.0%, редкие 4.5%, эпические 2.0%, легендарные 0.5%); 🧰 Секреты Сейфа 100 000🪙 (47.0 / 28.5 / 16.5 / 6.0 / 2.0; ср. предмет ≈ 92 700🪙, RTP 92.7%); 🎮 Геймерский Кейс 300 000🪙 (10.0 / 20.0 / 28.0 / 30.0 / 12.0; ср. предмет ≈ 278 700🪙, RTP 92.9%); 🐉 Кейс Дракона 250 000🪙 (12.0 / 26.0 / 32.0 / 21.0 / 9.0); 🌌 Космический Кейс 500 000🪙 (4.0 / 10.0 / 17.0 / 40.0 / 29.0). Игровые отсылки разделяют общий пул предметов кейсов. Предметы внутри редкости делятся равномерно; стоимость: обычные 25 000🪙, необычные 60 000🪙, редкие 140 000🪙, эпические 350 000🪙, легендарные 1 000 000🪙. Магазин: прямой выкуп по фиксу (обычные 35 000 / необычные 85 000 / редкие 195 000 / эпические 490 000 / легендарные 1 400 000🪙) — дороже кейсов на цену удобства. Музей и титулы — чисто косметические награды, на баланс не влияют. Осколки Судьбы (pity): дубль легендарки ИЗ КЕЙСА автоматически становится +1 000 осколков (коллекция копится навсегда, даже у проданного предмета); 3 000 осколков = выбор ЛЮБОЙ легендарки из витрины; дубли покупок в магазине и выбор за осколки НЕ конвертируются. Инвентарь: до 60 предметов, предмет дороже 25 000 000🪙 апгрейду не подлежит. Апгрейд: честная формула p = 0.93 ÷ множитель (×2 — 46.5%, ×3 — 31.0%, ×5 — 18.6%, ×10 — 9.3%), RTP ровно 93.0%; рулетка со стрелкой — ЧИСТО визуальное шоу (3,7 с вращения с затуханием): исход предопределён честным броском в момент второго нажатия, RTP от анимации не меняется; провал — предмет сгорает. Продажа предмета = полная стоимость. Цены — уровня ЛЮКС: доходы игры не менялись (задачи по 15–160🪙), так что миллионы набираются гриндом, джекпотами и MAX-ставками — это осознанно (v2.26.0). Никаких скрытых механик.',
     unmount() {
       if (casesCleanup) { casesCleanup(); casesCleanup = null; }
     },
@@ -8220,6 +8330,13 @@ window.GameCore = (function () {
       let armTimer = null;
       let armed = false;
       let chosenCaseId = 'secret';
+      let invFilter = 'all';
+      let invSort = 'val_desc';
+      let needleAngle = 0;
+      let upgSpinning = false;
+      const RAR_ORDER = ['leg', 'epic', 'rare', 'uncomm', 'common'];
+      const RAR_TAB_LABEL = { all: 'Все', common: 'Обычные', uncomm: 'Необычн.', rare: 'Редкие', epic: 'Эпич.', leg: 'Легенд.' };
+      const RAR_RANK = { leg: 5, epic: 4, rare: 3, uncomm: 2, common: 1 };
 
       function inv() { const s = AppState.get(); if (!Array.isArray(s.inventory)) s.inventory = []; return s.inventory; }
       function invTotal() { return inv().reduce((a, b) => a + (Number(b.val) || 0), 0); }
@@ -8236,12 +8353,55 @@ window.GameCore = (function () {
         const pool = itemsOfRarity(bucket);
         return pool[Math.floor(Math.random() * pool.length)].id;
       }
+      function collectionLog() { const s = AppState.get(); if (!s.collectionLog) s.collectionLog = {}; return s.collectionLog; }
+      function uniqueCollected() { return Object.keys(collectionLog()).length; }
+      function countRarity(rar) { return CASE_ITEMS.filter((i) => i.rar === rar && collectionLog()[i.id]).length; }
+      function noteCollection(id) {
+        const s = AppState.get();
+        if (!s.collectionLog) s.collectionLog = {};
+        s.collectionLog[id] = (s.collectionLog[id] || 0) + 1;
+        checkTitles();
+      }
+      function checkTitles() {
+        const s = AppState.get();
+        if (!Array.isArray(s.titles)) s.titles = [];
+        const u = Object.keys(s.collectionLog || {}).length;
+        const ep = countRarity('epic'); const lg = countRarity('leg');
+        const give = [];
+        if (u >= 1) give.push('t_first');
+        if (ep >= 5) give.push('t_epic');
+        if (lg >= 1) give.push('t_leg');
+        if (lg >= 5) give.push('t_allleg');
+        if (u >= 19) give.push('t_half');
+        if (u >= 38) give.push('t_all');
+        give.forEach((tid) => {
+          if (!s.titles.includes(tid)) {
+            s.titles.push(tid);
+            const t = MUSEUM_TITLES.find((x) => x.id === tid);
+            toast('🏛️ Титул «' + t.name + '» — ' + t.desc, 'gold');
+            if (window.FX) window.FX.confetti(18);
+          }
+        });
+        AppState.save();
+      }
       function grantItem(id) {
         const m = meta(id);
         const it = { uid: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), id: m.id, val: m.val };
         inv().push(it);
+        noteCollection(id);
         AppState.save();
         return it;
+      }
+      // Пити: дубль ЛЕГЕНДАРКИ из кейса не сгорает, а становится Осколками Судьбы
+      function grantCaseItem(id) {
+        if (meta(id).rar === 'leg' && inv().some((x) => x.id === id)) {
+          const s = AppState.get();
+          s.shards = (s.shards || 0) + SHARD_LEG_DUP;
+          noteCollection(id);
+          AppState.save();
+          return { converted: true, id: id };
+        }
+        return { converted: false, item: grantItem(id) };
       }
       function removeItem(uid) {
         const s = AppState.get();
@@ -8251,10 +8411,52 @@ window.GameCore = (function () {
       function toast(msg, type) { if (window.UI && UI.toast) UI.toast(msg, type || 'gold'); }
       function isShiny(rar) { return rar === 'epic' || rar === 'leg'; }
       function itemIconHTML(m, px) {
-        if (m.img) return '<img src="' + m.img + '" alt="' + m.name + '" loading="lazy" style="width:' + px + 'px; height:' + px + 'px; object-fit:cover; border-radius:12px; border:1px solid rgba(255,213,74,0.4); box-shadow:0 2px 10px rgba(0,0,0,0.6);">';
+        // emoji всегда лежит ПОД картинкой (display:none); если <img> не загрузился — onerror показывает emoji.
+        // loading=lazy не используем: картинки живут внутри display:none-вкладки, и lazy в ряде браузеров там не стреляет.
+        if (m.img) return '<span class="kcs-icon-fallback" style="display:none; font-size:' + Math.round(px * 0.66) + 'px; line-height:1;">' + m.icon + '</span><img src="' + m.img + '" alt="' + m.name + '" style="width:' + px + 'px; height:' + px + 'px; object-fit:cover; border-radius:12px; border:1px solid rgba(255,213,74,0.4); box-shadow:0 2px 10px rgba(0,0,0,0.6);" onerror="this.style.display=\'none\'; if (this.previousElementSibling) this.previousElementSibling.style.display=\'inline\';">';
         return '<span style="font-size:' + Math.round(px * 0.66) + 'px; line-height:1;">' + m.icon + '</span>';
       }
       function shineCls(rar) { return isShiny(rar) ? ' kcs-shine' : ''; }
+      // Эффект выпадения «дорогого шмота»: лучи, эмберы, баннер, затемнение сцены
+      function showRarityShowcase(m) {
+        if (!m || (m.rar !== 'epic' && m.rar !== 'leg')) return;
+        const stage = root.querySelector('.kcs-stage');
+        if (!stage) return;
+        const leg = m.rar === 'leg';
+        const ov = document.createElement('div');
+        ov.className = 'kcs-overlay';
+        ov.style.background = leg
+          ? 'radial-gradient(ellipse at center, rgba(66,44,0,0.88) 0%, rgba(9,6,0,0.96) 76%)'
+          : 'radial-gradient(ellipse at center, rgba(46,18,66,0.86) 0%, rgba(9,4,14,0.95) 76%)';
+        ov.innerHTML =
+          '<div class="kcs-rays ' + (leg ? 'gold' : 'purple') + '"></div>' +
+          '<div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; padding:0 14px; text-align:center; max-width:94%;">' +
+            '<div class="' + (leg ? 'kcs-legimg' : '') + '">' + itemIconHTML(m, leg ? 164 : 124) + '</div>' +
+            '<div class="' + (leg ? 'legend-banner' : 'epic-banner') + '">' + (leg ? 'ЛЕГЕНДАРНЫЙ!' : 'ЭПИЧЕСКИЙ!') + '</div>' +
+            '<div style="font-weight:800; font-size:14px; color:' + (leg ? '#ffe98a' : '#e0b3ff') + ';">«' + m.name + '»</div>' +
+            (leg ? '<div style="font-size:9px; letter-spacing:3px; color:#c9a86a;">ИСКРЫ · СУДЬБА · СИЛА</div>' : '<div style="font-size:9px; letter-spacing:3px; color:#a678d8;">РЕДКАЯ ДОБЫЧА</div>') +
+          '</div>';
+        if (leg) {
+          for (let i = 0; i < 26; i++) {
+            const e = document.createElement('span');
+            e.className = 'ember';
+            e.style.left = (Math.random() * 100) + '%';
+            e.style.animationDelay = (Math.random() * 1.7) + 's';
+            e.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+            e.style.setProperty('--ex', ((Math.random() * 90) - 45).toFixed(0) + 'px');
+            ov.appendChild(e);
+          }
+        }
+        stage.appendChild(ov);
+        if (leg) {
+          if (window.FX) { window.FX.flash('rgba(255,228,140,0.55)'); window.FX.shake('hard'); window.FX.confetti(70); }
+          if (window.BRVoice) { try { window.BRVoice.announce('bigwin'); } catch (_) {} }
+        } else if (window.FX) {
+          window.FX.flash('rgba(198,120,255,0.45)'); window.FX.confetti(30);
+        }
+        later(() => { ov.style.transition = 'opacity .4s'; ov.style.opacity = '0'; }, leg ? 3400 : 2300);
+        later(() => ov.remove(), leg ? 3900 : 2800);
+      }
 
       root.innerHTML = [
         '<div class="kcs-stage">',
@@ -8263,6 +8465,7 @@ window.GameCore = (function () {
             '<button class="kcs-tab" data-kcs-tab="shop">🛒 Магазин</button>',
             '<button class="kcs-tab" data-kcs-tab="inv">📦 <span id="kcs-invcount">0</span></button>',
             '<button class="kcs-tab" data-kcs-tab="upg">⬆️ Апгрейд</button>',
+            '<button class="kcs-tab" data-kcs-tab="museum">🏛️ Музей</button>',
           '</div>',
           '<div id="kcs-panel-case">',
             '<div class="kcs-case-chips" id="kcs-case-chips"></div>',
@@ -8283,12 +8486,29 @@ window.GameCore = (function () {
           '</div>',
           '<div id="kcs-panel-inv" style="display:none;">',
             '<div class="kcs-inv-head"><span>Предметов: <b class="num" id="kcs-inv-n">0/60</b> · Сумма: <b class="num" id="kcs-inv-sum">0 🪙</b></span><button class="btn btn-emerald btn-sm" id="kcs-sell-all">💰 Продать всё</button></div>',
+            '<div class="kcs-rar-tabs" id="kcs-inv-rar-tabs"></div>',
+            '<div style="display:flex; gap:6px; align-items:center; margin:0 2px 8px;"><button class="btn btn-ghost btn-sm" id="kcs-sell-tier" style="flex:1.4;">💰 Продать грейд</button><button class="btn btn-ghost btn-sm" id="kcs-sort-toggle" style="flex:1;">⇅ сорт: цена ↓</button></div>',
             '<div class="kcs-inv-grid" id="kcs-inv-grid"></div>',
           '</div>',
+          '<div id="kcs-panel-museum" style="display:none; padding:4px 2px 2px;">',
+            '<div class="kcs-inv-head"><span>🏛️ Музей Редкостей · собрано <b class="num" id="muse-count">0/38</b></span><span style="color:#d8a6ff; font-weight:800;">✨ <b class="num" id="muse-shards">0</b></span></div>',
+            '<div class="kcs-progress" style="margin:6px 2px 8px;"><div id="muse-bar"></div></div>',
+            '<div id="muse-titles" style="margin:0 1px 8px;"></div>',
+            '<button class="btn btn-purple btn-sm" id="muse-redeem" style="width:100%; margin:0 0 8px;">✨ Взять ЛЮБУЮ легендарку за 3 000 осколков</button>',
+            '<div id="muse-picker" style="display:none; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:8px;"></div>',
+            '<div id="muse-grid" class="museum-grid"></div>',
+            '<div style="font-size:9px; color:#8a7a55; margin-top:8px; text-align:center;">Дубль легендарки из кейса = +1 000 ✨ осколков · 3 дубля = выбор любой легендарки (магазин сиротливо плачет)</div>',
+          '</div>',
           '<div id="kcs-panel-upg" style="display:none;">',
-            '<div class="kcs-inv-strip" id="kcs-upg-strip"></div>',
+            '<div class="kcs-upg-groups" id="kcs-upg-strip"></div>',
             '<div class="kcs-upg-box">',
               '<div class="kcs-upg-selected" id="kcs-upg-selected"><div class="kcs-upg-icon">⬅️</div><div><div style="font-weight:800;">Выбери предмет сверху</div><div style="font-size:11px; color:#a89878;">Апгрейд повышает стоимость. Провал — предмет сгорает.</div></div></div>',
+              '<div class="kcs-wheel" id="kcs-wheel" aria-hidden="true">',
+                '<svg class="kcs-wheel-svg" id="kcs-wheel-svg" viewBox="0 0 200 200"></svg>',
+                '<div class="kcs-needle" id="kcs-needle"><div class="kcs-needle-body"></div></div>',
+                '<div class="kcs-wheel-hub"><span id="kcs-hub-mult">×2</span><small id="kcs-hub-chance">46,5%</small></div>',
+              '</div>',
+              '<div class="kcs-upg-result" id="kcs-upg-result"></div>',
               '<div class="kcs-mult-row" id="kcs-mult-row"></div>',
               '<button class="kcs-upg-action" id="kcs-upg-btn">⬆️ АПГРЕЙД</button>',
               '<div style="font-size:10px; color:#8a7a55; margin-top:8px;">p = 0.93 ÷ множитель (честно, RTP ровно 93%): ×2 — 46.5% · ×3 — 31% · ×5 — 18.6% · ×10 — 9.3% · предмет дороже 25 000 000🪙 не апгрейдится</div>',
@@ -8297,11 +8517,47 @@ window.GameCore = (function () {
         '</div>'
       ].join('');
 
+      function wheelArcPath(cx, cy, r, startDeg, endDeg) {
+        const a0 = (startDeg - 90) * Math.PI / 180, a1 = (endDeg - 90) * Math.PI / 180;
+        const large = (endDeg - startDeg) > 180 ? 1 : 0;
+        return 'M ' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) +
+               ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1);
+      }
+      function renderWheel(u) {
+        if (!wheelSvg) return;
+        const cx = 100, cy = 100, R = 72;
+        const span = u.chance * 360;
+        let ticks = '';
+        for (let d = 0; d < 360; d += 15) {
+          const rad = (d - 90) * Math.PI / 180;
+          const long = d % 45 === 0;
+          const r1 = long ? 52 : 58, r2 = 62;
+          const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
+          const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
+          ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + (long ? '#ffd54a' : 'rgba(255,255,255,0.22)') + '" stroke-width="' + (long ? 2.2 : 1.1) + '"/>';
+        }
+        let bulbs = '';
+        for (let d = 0; d < 360; d += 22.5) {
+          const rad = (d - 90) * Math.PI / 180;
+          const on = (d / 22.5) % 2 === 0;
+          bulbs += '<circle cx="' + (cx + 85 * Math.cos(rad)).toFixed(1) + '" cy="' + (cy + 85 * Math.sin(rad)).toFixed(1) + '" r="2.6" fill="' + (on ? '#ffd54a' : '#4a3a10') + '"/>';
+        }
+        wheelSvg.innerHTML =
+          '<circle cx="100" cy="100" r="86" fill="#171006" stroke="#3a2c07" stroke-width="9"/>' +
+          '<circle cx="100" cy="100" r="64" fill="#1d1508"/>' +
+          '<path d="' + wheelArcPath(cx, cy, R, 0, span) + '" fill="none" stroke="#22c55e" stroke-width="15" stroke-linecap="round" opacity="0.92"/>' +
+          '<path d="' + wheelArcPath(cx, cy, R, span, 360) + '" fill="none" stroke="#7f1d1d" stroke-width="15" stroke-linecap="round" opacity="0.95"/>' +
+          ticks + bulbs +
+          '<circle cx="100" cy="100" r="34" fill="#241a08" stroke="rgba(255,213,74,0.35)" stroke-width="1"/>';
+        if (hubMultEl) hubMultEl.textContent = '×' + u.m;
+        if (hubChanceEl) hubChanceEl.textContent = (Math.round(u.chance * 1000) / 10).toString().replace('.', ',') + '%';
+      }
       const tabBtns = root.querySelectorAll('.kcs-tab');
       const panelCase = root.querySelector('#kcs-panel-case');
       const panelShop = root.querySelector('#kcs-panel-shop');
       const panelInv = root.querySelector('#kcs-panel-inv');
       const panelUpg = root.querySelector('#kcs-panel-upg');
+      const panelMuseum = root.querySelector('#kcs-panel-museum');
       const invCountEl = root.querySelector('#kcs-invcount');
       const chipsEl = root.querySelector('#kcs-case-chips');
       const caseEmojiEl = root.querySelector('#kcs-case-emoji');
@@ -8317,10 +8573,18 @@ window.GameCore = (function () {
       const invSumEl = root.querySelector('#kcs-inv-sum');
       const invGridEl = root.querySelector('#kcs-inv-grid');
       const sellAllBtn = root.querySelector('#kcs-sell-all');
+      const rarTabsEl = root.querySelector('#kcs-inv-rar-tabs');
+      const sellTierBtn = root.querySelector('#kcs-sell-tier');
+      const sortToggleBtn = root.querySelector('#kcs-sort-toggle');
       const upgStripEl = root.querySelector('#kcs-upg-strip');
       const upgSelEl = root.querySelector('#kcs-upg-selected');
       const multRowEl = root.querySelector('#kcs-mult-row');
       const upgBtn = root.querySelector('#kcs-upg-btn');
+      const wheelSvg = root.querySelector('#kcs-wheel-svg');
+      const needleEl = root.querySelector('#kcs-needle');
+      const hubMultEl = root.querySelector('#kcs-hub-mult');
+      const hubChanceEl = root.querySelector('#kcs-hub-chance');
+      const upgResultEl = root.querySelector('#kcs-upg-result');
       let chosenMult = 2;
 
       function switchTab(tab) {
@@ -8330,7 +8594,9 @@ window.GameCore = (function () {
         panelShop.style.display = tab === 'shop' ? '' : 'none';
         panelInv.style.display = tab === 'inv' ? '' : 'none';
         panelUpg.style.display = tab === 'upg' ? '' : 'none';
+        panelMuseum.style.display = tab === 'museum' ? '' : 'none';
         if (tab === 'shop') renderShop();
+        if (tab === 'museum') renderMuseum();
         if (tab === 'inv') renderInventory();
         if (tab === 'upg') renderUpgrade();
       }
@@ -8410,12 +8676,51 @@ window.GameCore = (function () {
       function renderInventory() {
         renderCounts();
         const items = inv();
+        const counts = { all: items.length, common: 0, uncomm: 0, rare: 0, epic: 0, leg: 0 };
+        items.forEach((it) => { const r = meta(it.id).rar; counts[r] = (counts[r] || 0) + 1; });
+        rarTabsEl.innerHTML = ['all', 'common', 'uncomm', 'rare', 'epic', 'leg'].map((r) => {
+          const act = r === invFilter ? ' active' : '';
+          return '<button class="kcs-rar-tab' + act + '" data-inv-rar="' + r + '">' + RAR_TAB_LABEL[r] + '<b>' + counts[r] + '</b></button>';
+        }).join('');
+        rarTabsEl.querySelectorAll('[data-inv-rar]').forEach((b) => {
+          b.onclick = () => { SFX.tap(); invFilter = b.getAttribute('data-inv-rar'); renderInventory(); };
+        });
+
         invNEl.textContent = items.length + '/' + INV_CAP;
         invSumEl.textContent = GameCore.fmt(invTotal()) + ' 🪙';
-        if (items.length === 0) {
-          invGridEl.innerHTML = '<div class="kcs-empty" style="grid-column:1/-1;">Инвентарь пуст 🏜️<br>Открой кейс или выкупи что-нибудь в магазине!</div>';
+
+        const byValDesc = (a, b) => (Number(b.val) || 0) - (Number(a.val) || 0);
+        const view = items.filter((it) => invFilter === 'all' || meta(it.id).rar === invFilter);
+        if (invSort === 'val_desc') view.sort(byValDesc);
+        else if (invSort === 'val_asc') view.sort((a, b) => (Number(a.val) || 0) - (Number(b.val) || 0));
+        else view.sort((a, b) => (RAR_RANK[meta(b.id).rar] - RAR_RANK[meta(a.id).rar]) || byValDesc(a, b));
+
+        const sellable = invFilter !== 'all' && (invFilter === 'common' || invFilter === 'uncomm' || invFilter === 'rare');
+        const tierSum = sellable ? view.reduce((a, it) => a + (Number(it.val) || 0), 0) : 0;
+        sellTierBtn.disabled = !sellable || view.length === 0;
+        sellTierBtn.textContent = sellable
+          ? '💰 Продать «' + RAR_TAB_LABEL[invFilter] + '» (' + view.length + ' шт · ' + GameCore.fmt(tierSum) + ' 🪙)'
+          : (invFilter === 'all' ? '💰 «Продать грейд»: выбери вкладку выше' : '💰 EPIC и выше не сливаю — только обычные–редкие');
+        sellTierBtn.onclick = () => {
+          if (!sellable || view.length === 0) return;
+          const sum = tierSum;
+          const n = view.length;
+          const s = AppState.get();
+          s.inventory = s.inventory.filter((it) => meta(it.id).rar !== invFilter);
+          AppState.save();
+          AppState.grantCoins(sum, 'sell-tier');
+          SFX.jackpot();
+          toast('💰 Продано: ' + n + ' шт за ' + GameCore.fmt(sum) + ' 🪙', 'gold');
+          renderInventory();
+          renderUpgradeStrip();
+        };
+        sortToggleBtn.textContent = '⇅ сорт: ' + (invSort === 'val_desc' ? 'цена ↓' : invSort === 'val_asc' ? 'цена ↑' : 'по грейду');
+        sortToggleBtn.onclick = () => { SFX.tap(); invSort = invSort === 'val_desc' ? 'val_asc' : invSort === 'val_asc' ? 'rarity' : 'val_desc'; renderInventory(); };
+
+        if (view.length === 0) {
+          invGridEl.innerHTML = '<div class="kcs-empty" style="grid-column:1/-1;">' + (items.length === 0 ? 'Инвентарь пуст 🏜️<br>Открой кейс или выкупи что-нибудь в магазине!' : 'В этой вкладке пусто 🏜️') + '</div>';
         } else {
-          invGridEl.innerHTML = items.map(itemCardHTML).join('');
+          invGridEl.innerHTML = view.map(itemCardHTML).join('');
         }
         invGridEl.querySelectorAll('[data-sell]').forEach((btn) => {
           btn.onclick = () => {
@@ -8446,6 +8751,64 @@ window.GameCore = (function () {
         };
       }
 
+      function renderMuseum() {
+        renderCounts();
+        const s = AppState.get();
+        const log = collectionLog();
+        const total = CASE_ITEMS.length;
+        const u = uniqueCollected();
+        root.querySelector('#muse-count').textContent = u + '/' + total;
+        root.querySelector('#muse-shards').textContent = GameCore.fmt(s.shards || 0);
+        root.querySelector('#muse-bar').style.width = Math.round((u / total) * 100) + '%';
+        root.querySelector('#muse-titles').innerHTML = MUSEUM_TITLES.map((t) => {
+          const got = (s.titles || []).includes(t.id);
+          return '<span class="title-chip' + (got ? '' : ' locked') + '" title="' + t.desc + '">' + t.icon + ' ' + t.name + (got ? '' : ' 🔒') + '</span>';
+        }).join('');
+        const redeem = root.querySelector('#muse-redeem');
+        redeem.textContent = '✨ Взять ЛЮБУЮ легендарку за ' + GameCore.fmt(SHARD_REDEEM) + ' осколков (у тебя ' + GameCore.fmt(s.shards || 0) + ')';
+        redeem.onclick = () => {
+          const shards = (AppState.get().shards || 0);
+          if (shards < SHARD_REDEEM) { toast('Нужно ' + GameCore.fmt(SHARD_REDEEM) + ' ✨ — у тебя ' + shards, 'loss'); return; }
+          if (inv().length >= INV_CAP) { toast('Инвентарь полон — сначала продай что-нибудь 📦', 'loss'); return; }
+          const picker = root.querySelector('#muse-picker');
+          picker.style.display = picker.style.display === 'none' ? 'grid' : 'none';
+          if (picker.dataset.bound !== '1') {
+            picker.dataset.bound = '1';
+            picker.innerHTML = CASE_ITEMS.filter((i) => i.rar === 'leg').map((m) => {
+              return '<button class="kcs-item" data-redeem="' + m.id + '" style="cursor:pointer; border-color:#ffb800; background:rgba(255,184,0,0.05);"><div style="display:flex; justify-content:center; height:64px; align-items:center;">' + itemIconHTML(m, 56) + '</div><div style="font-size:9px; font-weight:700; line-height:1.25; margin-top:4px;">' + m.name + '</div></button>';
+            }).join('');
+            picker.querySelectorAll('[data-redeem]').forEach((btn) => {
+              btn.onclick = () => {
+                const id = btn.getAttribute('data-redeem');
+                const st2 = AppState.get();
+                if (inv().length >= INV_CAP) { toast('Инвентарь полон 📦', 'loss'); return; }
+                if ((st2.shards || 0) < SHARD_REDEEM) { toast('Осколков не хватает', 'loss'); return; }
+                st2.shards -= SHARD_REDEEM;
+                AppState.save();
+                grantItem(id);   // выбор за осколки — НЕ конвертируется в осколки (явный выбор игрока)
+                SFX.jackpot();
+                if (window.FX) { window.FX.confetti(45); window.FX.flash('rgba(255,225,130,0.5)'); }
+                toast('✨ Твой выбор: «' + meta(id).name + '»!', 'gold');
+                picker.style.display = 'none';
+                renderMuseum();
+                renderInventory();
+                renderUpgradeStrip();
+              };
+            });
+          }
+        };
+        root.querySelector('#muse-grid').innerHTML = CASE_ITEMS.map((m) => {
+          const r = RARITY_META[m.rar];
+          const cnt = log[m.id] || 0;
+          const owned = cnt > 0;
+          return '<div class="mcard' + (owned ? '' : ' locked') + '" style="border-color:' + (owned ? r.border : '#2a251d') + ';">' +
+            '<div class="mcard-art">' + itemIconHTML(m, 56) + (owned ? '' : '<div class="mcard-q">?</div>') + '</div>' +
+            '<div class="mcard-name" style="color:' + (owned ? r.border : '#6b6250') + ';">' + (owned ? m.name : '???') + '</div>' +
+            '<div style="font-size:8px; color:' + (owned ? r.border : '#554d40') + ';">' + r.name + (cnt > 1 ? ' · ×' + cnt : '') + '</div>' +
+            (owned && m.lore ? '<div class="mcard-lore">' + m.lore + '</div>' : '') +
+          '</div>';
+        }).join('');
+      }
       function renderUpgradeStrip() {
         renderCounts();
         const items = inv();
@@ -8453,16 +8816,31 @@ window.GameCore = (function () {
           upgStripEl.innerHTML = '<div class="kcs-empty" style="width:100%;">Нечего апгрейдить — сначала открой кейс!</div>';
           selectedUid = null;
         } else {
-          upgStripEl.innerHTML = items.map((it) => {
-            const m = meta(it.id); const r = rarOf(it);
-            const sel = it.uid === selectedUid ? ' selected' : '';
-            return '<div class="kcs-item ' + r.cls + sel + '" data-pick="' + it.uid + '" style="flex:0 0 84px; padding:6px 4px;">' +
-              '<div style="height:52px; display:flex; align-items:center; justify-content:center;">' + itemIconHTML(m, 48) + '</div>' +
-              '<div class="kcs-item-val">' + GameCore.fmt(it.val) + ' 🪙</div>' +
-            '</div>';
-          }).join('');
+          const html = [];
+          RAR_ORDER.forEach((rar) => {
+            const group = items.filter((it) => meta(it.id).rar === rar)
+                               .sort((a, b) => (Number(b.val) || 0) - (Number(a.val) || 0));
+            if (!group.length) return;
+            const r = RARITY_META[rar];
+            const sum = group.reduce((a, it) => a + (Number(it.val) || 0), 0);
+            html.push('<div class="kcs-upg-group">');
+            html.push('<div class="kcs-upg-group-head" style="border-left-color:' + r.border + '; color:' + r.border + ';"><span>' + r.name.toUpperCase() + ' · ' + group.length + ' шт</span><span>' + GameCore.fmt(sum) + ' 🪙</span></div>');
+            html.push('<div class="kcs-inv-strip" style="margin-bottom:0;">');
+            group.forEach((it) => {
+              const m = meta(it.id); const rr = rarOf(it);
+              const sel = it.uid === selectedUid ? ' selected' : '';
+              const maxed = it.val >= VAL_CAP;
+              html.push('<div class="kcs-item ' + rr.cls + sel + '" data-pick="' + it.uid + '" style="flex:0 0 84px; padding:6px 4px;">' +
+                (maxed ? '<div class="kcs-item-max">MAX</div>' : '') +
+                '<div style="height:52px; display:flex; align-items:center; justify-content:center;">' + itemIconHTML(m, 48) + '</div>' +
+                '<div class="kcs-item-val">' + GameCore.fmt(it.val) + ' 🪙</div>' +
+              '</div>');
+            });
+            html.push('</div></div>');
+          });
+          upgStripEl.innerHTML = html.join('');
           upgStripEl.querySelectorAll('[data-pick]').forEach((el) => {
-            el.onclick = () => { SFX.tap(); selectedUid = el.getAttribute('data-pick'); disarm(); renderUpgrade(); };
+            el.onclick = () => { if (upgSpinning) return; SFX.tap(); selectedUid = el.getAttribute('data-pick'); disarm(); renderUpgrade(); };
           });
         }
       }
@@ -8472,9 +8850,12 @@ window.GameCore = (function () {
         armed = false;
         if (armTimer) { clearTimeout(armTimer); armTimer = null; }
         if (upgBtn) upgBtn.classList.remove('arm');
+        if (upgResultEl) { upgResultEl.textContent = ''; upgResultEl.className = 'kcs-upg-result'; }
       }
       function renderUpgrade() {
         renderUpgradeStrip();
+        const curU = UPG_MULTS.find((x) => x.m === chosenMult) || UPG_MULTS[0];
+        renderWheel(curU);
         const it = selectedItem();
         if (!it) {
           upgSelEl.innerHTML = '<div class="kcs-upg-icon">⬅️</div><div><div style="font-weight:800;">Выбери предмет сверху</div><div style="font-size:11px; color:#a89878;">Апгрейд повышает стоимость. Провал — предмет сгорает.</div></div>';
@@ -8498,11 +8879,12 @@ window.GameCore = (function () {
         return '<button class="kcs-mult-btn' + active + '" data-mult="' + u.m + '"><div class="kcs-mult-x">×' + u.m + '</div><div class="kcs-mult-chance">шанс ' + Math.round(u.chance * 1000) / 10 + '%</div></button>';
       }
       function bindMultBtn(btn) {
-        btn.onclick = () => { SFX.tap(); chosenMult = Number(btn.getAttribute('data-mult')); disarm(); renderUpgrade(); };
+        btn.onclick = () => { if (upgSpinning) return; SFX.tap(); chosenMult = Number(btn.getAttribute('data-mult')); disarm(); renderUpgrade(); };
       }
 
       upgBtn.onclick = () => {
         const it = selectedItem();
+        if (upgSpinning) return;
         if (!it) { toast('Сначала выбери предмет в инвентаре', 'loss'); return; }
         if (it.val >= VAL_CAP) { toast('Этот предмет уже на потолке ' + GameCore.fmt(VAL_CAP) + ' 🪙', 'loss'); return; }
         const u = UPG_MULTS.find((x) => x.m === chosenMult);
@@ -8516,22 +8898,58 @@ window.GameCore = (function () {
           return;
         }
         disarm();
-        const ok = Math.random() < u.chance;
-        if (ok) {
-          it.val = Math.min(VAL_CAP, it.val * u.m);
-          AppState.save();
-          SFX.jackpot();
-          if (window.FX) { window.FX.confetti(it.val >= 1000000 ? 30 : 14); window.FX.flash('rgba(255,213,74,0.35)'); }
-          toast('⬆️ УСПЕХ! «' + meta(it.id).name + '» ×' + u.m + ' → ' + GameCore.fmt(it.val) + ' 🪙', 'gold');
-        } else {
-          removeItem(it.uid);
-          if (selectedUid === it.uid) selectedUid = null;
-          SFX.death();
-          if (window.FX) { window.FX.shake('hard'); window.FX.flash('rgba(255,61,113,0.35)'); }
-          toast('💥 Провал! Предмет сгорел безвозвратно', 'loss');
+        // Исход решаем СРАЗУ честным броском (как в кейсах: предмет/деньги — мгновенно),
+        // рулетка лишь «открывает» его зрелищно. Никакой подкрутки в полёте.
+        const success = Math.random() < u.chance;
+        const itemName = meta(it.id).name;
+        const finalVal = success ? Math.min(VAL_CAP, it.val * u.m) : 0;
+        if (success) { it.val = finalVal; AppState.save(); }
+        else { removeItem(it.uid); if (selectedUid === it.uid) selectedUid = null; }
+
+        upgSpinning = true;
+        upgBtn.disabled = true;
+        upgBtn.textContent = '🌀 КРУТИМ…';
+
+        // Куда должна лечь стрелка: внутрь зелёной (или красной) дуги
+        const span = u.chance * 360;
+        const margin = Math.min(16, span * 0.3);
+        const target = success
+          ? margin + Math.random() * Math.max(1, span - margin * 2)
+          : span + 10 + Math.random() * Math.max(1, 360 - span - 20);
+        const cur = ((needleAngle % 360) + 360) % 360;
+        const rel = (((target - cur) % 360) + 360) % 360;
+        const turns = 4 + Math.floor(Math.random() * 3);   // 4–6 полных оборотов
+        needleAngle = needleAngle + turns * 360 + rel;
+        needleEl.style.transition = 'transform 3.7s cubic-bezier(0.12, 0.9, 0.08, 1)';
+        needleEl.style.transform = 'rotate(' + needleAngle + 'deg)';
+
+        // Тики с затухающей частотой (как у реальной рулетки)
+        let tickAcc = 70, tickGap = 70;
+        while (tickAcc < 3450) {
+          const pitch = Math.min(24, Math.floor((tickAcc / 3450) * 24));
+          later(((pp) => () => { if (window.SFX && SFX.tick) { try { SFX.tick(pp); } catch (_) {} } })(pitch), tickAcc);
+          tickGap = Math.min(250, tickGap * 1.16);
+          tickAcc += tickGap;
         }
-        renderUpgrade();
-        renderInventory();
+
+        later(() => {
+          upgSpinning = false;
+          upgBtn.disabled = false;
+          if (success) {
+            SFX.jackpot();
+            if (window.FX) { window.FX.confetti(finalVal >= 1000000 ? 45 : 24); window.FX.flash('rgba(255,213,74,0.42)'); }
+            toast('⬆️ ВЗЛЕТЕЛО! «' + itemName + '» ×' + u.m + ' → ' + GameCore.fmt(finalVal) + ' 🪙', 'gold');
+            if (upgResultEl) { upgResultEl.textContent = '🎉 ВЗЛЕТЕЛО! ' + GameCore.fmt(finalVal) + ' 🪙'; upgResultEl.className = 'kcs-upg-result win'; }
+          } else {
+            SFX.death();
+            if (window.FX) { window.FX.shake('hard'); window.FX.flash('rgba(255,61,113,0.38)'); }
+            toast('💥 Сгорел! «' + itemName + '» потерян навсегда', 'loss');
+            if (upgResultEl) { upgResultEl.textContent = '💀 СГОРЕЛ НА ×' + u.m; upgResultEl.className = 'kcs-upg-result loss'; }
+          }
+          // Стрелка остаётся на месте — следующий спин продолжит с неё
+          renderUpgrade();
+          renderInventory();
+        }, 3850);
       };
 
       function showResult(m, val) {
@@ -8539,6 +8957,11 @@ window.GameCore = (function () {
         resultEl.innerHTML = '<div class="kcs-result-icon">' + itemIconHTML(m, 88) + '</div>' +
           '<div class="kcs-result-name" style="color:' + r.border + ';">' + m.name + '</div>' +
           '<div class="kcs-result-val">' + r.name + ' · ' + GameCore.fmt(val) + ' 🪙</div>';
+      }
+      function showShardResult(m) {
+        resultEl.innerHTML = '<div class="kcs-result-icon">' + itemIconHTML(m, 88) + '</div>' +
+          '<div class="kcs-result-name" style="color:#d8a6ff;">💫 ДУБЛЬ: ' + m.name + '</div>' +
+          '<div class="kcs-result-val">+1 000 ✨ Осколков Судьбы · 3 дубля = выбор любой легендарки</div>';
       }
 
       function openOne() {
@@ -8550,7 +8973,7 @@ window.GameCore = (function () {
         openBtn1.disabled = true;
         openBtn5.disabled = true;
         const winnerId = rollCaseItemId(c);
-        grantItem(winnerId);              // предмет выдаём СРАЗУ (не потеряется при уходе со страницы)
+        const grantRes = grantCaseItem(winnerId);   // дубль легендарки → осколки; иначе предмет выдаём сразу (не потеряется)
         const cells = [];
         const WIN_IDX = 34;
         for (let i = 0; i < 42; i++) cells.push(i === WIN_IDX ? winnerId : rollCaseItemId(c));
@@ -8567,11 +8990,18 @@ window.GameCore = (function () {
         later(() => { reelInner.style.transition = 'transform 3.5s cubic-bezier(.12,.62,.08,1)'; reelInner.style.transform = 'translateX(-' + target + 'px)'; }, 40);
         later(() => {
           const won = meta(winnerId);
-          showResult(won, won.val);
-          if (won.rar === 'leg') { SFX.jackpot(); if (window.FX) window.FX.confetti(36); }
-          else if (won.rar === 'epic') { SFX.jackpot(); if (window.FX) window.FX.confetti(16); }
-          else if (won.rar === 'rare') { SFX.gem(6); if (window.FX) window.FX.flash('rgba(96,165,250,0.3)'); }
-          else SFX.gem(3);
+          if (grantRes.converted) {
+            showShardResult(won);
+            SFX.jackpot();
+            toast('💫 Дубль «' + won.name + '» → +1 000 ✨ Осколков Судьбы', 'gold');
+          } else {
+            showResult(won, won.val);
+            if (won.rar === 'leg') { SFX.jackpot(); if (window.FX) window.FX.confetti(36); }
+            else if (won.rar === 'epic') { SFX.jackpot(); if (window.FX) window.FX.confetti(16); }
+            else if (won.rar === 'rare') { SFX.gem(6); if (window.FX) window.FX.flash('rgba(96,165,250,0.3)'); }
+            else SFX.gem(3);
+          }
+          showRarityShowcase(won);
           busy = false;
           openBtn1.disabled = false;
           openBtn5.disabled = false;
@@ -8592,11 +9022,21 @@ window.GameCore = (function () {
         busy = true;
         openBtn1.disabled = true;
         openBtn5.disabled = true;
-        const results = [];
-        for (let i = 0; i < 5; i++) results.push(grantItem(rollCaseItemId(c)));
-        const bestRar = results.some((it) => meta(it.id).rar === 'leg') ? 'leg' : results.some((it) => meta(it.id).rar === 'epic') ? 'epic' : results.some((it) => meta(it.id).rar === 'rare') ? 'rare' : 'common';
+        const dropIds = [];
+        const resList = [];
+        for (let i = 0; i < 5; i++) { const id = rollCaseItemId(c); dropIds.push(id); resList.push(grantCaseItem(id)); }
+        const bestRar = dropIds.some((id) => meta(id).rar === 'leg') ? 'leg' : dropIds.some((id) => meta(id).rar === 'epic') ? 'epic' : dropIds.some((id) => meta(id).rar === 'rare') ? 'rare' : 'common';
+        const bestId = dropIds.find((id) => meta(id).rar === bestRar);
+        const convertedCount = resList.filter((r) => r.converted).length;
         resultEl.innerHTML = '<div style="font-weight:900; margin-bottom:6px;">🧰×5 открыто:</div>' +
-          results.map((it) => { const m = meta(it.id); const r = rarOf(it); return '<div style="display:flex; align-items:center; gap:8px; font-size:12px;"><span style="display:inline-flex;">' + itemIconHTML(m, 30) + '</span><span style="color:' + r.border + ';">' + m.name + '</span><b style="color:#ffd54a;">' + GameCore.fmt(it.val) + ' 🪙</b></div>'; }).join('');
+          resList.map((r) => {
+            const id = r.converted ? r.id : r.item.id;
+            const m = meta(id); const rr = rarOf({ id });
+            if (r.converted) return '<div style="display:flex; align-items:center; gap:8px; font-size:12px;"><span style="display:inline-flex;">' + itemIconHTML(m, 30) + '</span><span style="color:#d8a6ff;">ДУБЛЬ «' + m.name + '» → +1 000 ✨</span></div>';
+            return '<div style="display:flex; align-items:center; gap:8px; font-size:12px;"><span style="display:inline-flex;">' + itemIconHTML(m, 30) + '</span><span style="color:' + rr.border + ';">' + m.name + '</span><b style="color:#ffd54a;">' + GameCore.fmt(m.val) + ' 🪙</b></div>';
+          }).join('') +
+          (convertedCount ? '<div style="margin-top:6px; font-size:11px; color:#d8a6ff; font-weight:800;">💫 Дублей легендарок: ' + convertedCount + ' → +' + (convertedCount * 1000) + ' ✨ осколков</div>' : '');
+        if (bestRar === 'leg' || bestRar === 'epic') showRarityShowcase(meta(bestId));
         if (bestRar === 'leg') { SFX.jackpot(); if (window.FX) window.FX.confetti(40); }
         else if (bestRar === 'epic') { SFX.jackpot(); if (window.FX) window.FX.confetti(22); }
         else SFX.gem(5);
@@ -16975,6 +17415,7 @@ window.App = (function () {
               Уровень интеллекта ${st.level} · 💠 Ядер: ${st.prestigeCores || 0} (x${AppState.getPrestigeMultiplier().toFixed(1)})
             </div>
             <div style="font-size:20px; font-weight:900;">${rank.title}</div>
+            ${(Array.isArray(st.titles) && st.titles.length) ? `<div style="margin-top:6px; font-size:11px; color:#ffd54a;">${st.titles.map((tid) => { const t = MUSEUM_TITLES.find((x) => x.id === tid); return t ? t.icon + ' ' + t.name : ''; }).filter(Boolean).join(' · ')}</div>` : ''}
             <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;" class="num">
               Опыт: ${st.xp} / ${needXp} XP · Доход от ранга: +${Math.min(60, (st.level - 1) * 2)}%
             </div>
