@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <script>
-    window.BR_VERSION = '2.22.0';
+    window.BR_VERSION = '2.26.0';
     (function () {
       var KEY = 'br_error_log_v1';
       function push(msg, extra) {
@@ -46,7 +46,7 @@
       selection: function () { try { if (this.enabled()) this.tg().HapticFeedback.selectionChanged(); } catch (_) {} }
     };
   </script>
-  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.22.0)</title>
+  <title>BrainRoyale — Умное Казино & Битва Друзей (v2.26.0)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BrainRoyale — Умное Казино 🧠🎰" />
   <meta property="og:description" content="Монеты только за решение задач! 25 игр, 7 тренажёров мозга, 0₽ донатов." />
@@ -1168,12 +1168,96 @@ html, body {
 @keyframes pgn-shiver { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-3px) rotate(-1.1deg); } 75% { transform:translateX(3px) rotate(1.1deg); } }
 .pgn-avatar.pgn-shiver img { animation:pgn-shiver 0.38s linear 2; }
 
+/* ===== Кейсы и Апгрейд ===== */
+.kcs-stage { background:#0d0a06; border:1px solid rgba(255,184,0,0.35); border-radius:18px; padding:12px; overflow:hidden; box-shadow:inset 0 0 60px rgba(255,184,0,0.07); }
+.kcs-tabs { display:flex; gap:6px; margin-bottom:12px; }
+.kcs-tab { flex:1; padding:9px 6px; border-radius:11px; border:1px solid rgba(255,184,0,0.3); background:rgba(255,184,0,0.05); color:#d8c890; font-size:12px; font-weight:800; cursor:pointer; transition:all .15s; font-family:inherit; }
+.kcs-tab.active { background:linear-gradient(180deg, rgba(255,213,74,0.22), rgba(255,184,0,0.08)); border-color:#ffb800; color:#ffd54a; box-shadow:0 0 14px rgba(255,184,0,0.28); }
+.kcs-case-box { position:relative; text-align:center; padding:18px 10px 14px; border-radius:14px; background:radial-gradient(circle at 50% 18%, rgba(255,184,0,0.22), rgba(13,10,6,0.2) 65%); border:1px solid rgba(255,184,0,0.4); }
+.kcs-case-emoji { font-size:92px; line-height:1; filter:drop-shadow(0 10px 22px rgba(255,184,0,0.4)); animation:kcs-case-bob 2.6s ease-in-out infinite; }
+@keyframes kcs-case-bob { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-10px) rotate(1.2deg); } }
+.kcs-case-title { font-size:20px; font-weight:900; color:#ffd54a; margin:8px 0 2px; text-shadow:0 1px 6px #000; }
+.kcs-case-sub { font-size:11.5px; color:#a89878; margin-bottom:10px; }
+.kcs-jackpot-odds { font-size:10px; color:#8a7a55; margin-top:8px; }
+.kcs-reel { position:relative; overflow:hidden; height:64px; border-radius:12px; border:1px solid rgba(255,184,0,0.4); background:#050403; margin:12px 0; }
+.kcs-reel-inner { position:absolute; top:0; left:0; height:100%; display:flex; align-items:center; will-change:transform; }
+.kcs-reel-cell { width:52px; height:52px; margin:0 3px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:30px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); flex:0 0 auto; }
+.kcs-reel-marker { position:absolute; top:-4px; bottom:-4px; left:50%; width:3px; background:#ffd54a; box-shadow:0 0 10px rgba(255,213,74,0.9); z-index:2; }
+.kcs-result { min-height:118px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px; margin:10px 0; border-radius:12px; border:1px dashed rgba(255,184,0,0.3); padding:10px; }
+.kcs-result-empty { color:#6b5f40; font-size:12px; }
+.kcs-result-icon { font-size:56px; line-height:1; animation:kcs-pop 0.5s cubic-bezier(.2,1.6,.4,1); }
+@keyframes kcs-pop { 0% { transform:scale(0.2); opacity:0; } 70% { transform:scale(1.4); } 100% { transform:scale(1); opacity:1; } }
+.kcs-result-name { font-weight:800; font-size:13.5px; }
+.kcs-result-val { font-size:12px; color:#ffd54a; font-weight:800; }
+.kcs-inv-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:#cbb87f; background:rgba(255,184,0,0.06); border:1px solid rgba(255,184,0,0.25); border-radius:10px; padding:8px 10px; margin-bottom:10px; }
+.kcs-inv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:300px; overflow-y:auto; padding:2px; }
+.kcs-item { border-radius:12px; padding:8px 6px; text-align:center; background:rgba(255,255,255,0.04); border:2px solid #555; cursor:pointer; transition:transform .12s; }
+.kcs-item:active { transform:scale(0.96); }
+.kcs-item-icon { font-size:34px; line-height:1.1; }
+.kcs-item-name { font-size:8.5px; color:#cfc39c; min-height:22px; margin:3px 0 2px; line-height:1.15; }
+.kcs-item-val { font-size:11.5px; font-weight:900; color:#ffd54a; }
+.kcs-item-sell { font-size:10px; color:#0b3d22; background:#00e676; border:none; border-radius:7px; padding:3px 8px; font-weight:800; margin-top:4px; cursor:pointer; width:100%; }
+.kcs-rar-common { border-color:#6b7280; } .kcs-rar-common .kcs-rar-tag { color:#9aa5b1; }
+.kcs-rar-uncomm { border-color:#22c55e; box-shadow:0 0 10px rgba(34,197,94,0.25); } .kcs-rar-uncomm .kcs-rar-tag { color:#4ade80; }
+.kcs-rar-rare { border-color:#3b82f6; box-shadow:0 0 12px rgba(59,130,246,0.35); } .kcs-rar-rare .kcs-rar-tag { color:#60a5fa; }
+.kcs-rar-epic { border-color:#a855f7; box-shadow:0 0 14px rgba(168,85,247,0.4); } .kcs-rar-epic .kcs-rar-tag { color:#c084fc; }
+.kcs-rar-leg { border-color:#ffb800; box-shadow:0 0 18px rgba(255,184,0,0.5); } .kcs-rar-leg .kcs-rar-tag { color:#ffd54a; }
+.kcs-rar-tag { font-size:8px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; }
+.kcs-empty { text-align:center; color:#6b5f40; font-size:13px; padding:30px 10px; }
+.kcs-upg-box { text-align:center; padding:10px; }
+.kcs-upg-selected { display:flex; align-items:center; gap:12px; background:rgba(255,184,0,0.06); border:1px solid rgba(255,184,0,0.3); border-radius:14px; padding:10px; margin-bottom:12px; text-align:left; }
+.kcs-upg-icon { font-size:46px; }
+.kcs-mult-row { display:flex; gap:6px; margin:12px 0; }
+.kcs-mult-btn { flex:1; border:1px solid rgba(255,213,74,0.4); background:rgba(255,213,74,0.07); color:#ffd54a; border-radius:12px; padding:10px 4px; cursor:pointer; transition:all .15s; font-family:inherit; }
+.kcs-mult-btn.active { background:rgba(255,213,74,0.22); border-color:#ffd54a; box-shadow:0 0 16px rgba(255,213,74,0.4); }
+.kcs-mult-x { font-size:17px; font-weight:900; }
+.kcs-mult-chance { font-size:10px; color:#cbb87f; margin-top:2px; }
+.kcs-upg-action { width:100%; padding:13px; font-size:16px; font-weight:900; border-radius:13px; border:1px solid #ffb800; background:linear-gradient(180deg,#ffd54a,#d69a00); color:#241600; cursor:pointer; transition:all .15s; font-family:inherit; }
+.kcs-upg-action.arm { background:linear-gradient(180deg,#ff8844,#c22e00); color:#fff2e0; border-color:#ff5511; animation:kcs-arm-pulse 0.6s infinite; }
+@keyframes kcs-arm-pulse { 0%,100% { box-shadow:0 0 10px rgba(255,85,17,0.55); } 50% { box-shadow:0 0 26px rgba(255,85,17,0.85); } }
+.kcs-inv-strip { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; margin-bottom:4px; }
+.kcs-inv-strip .kcs-item { flex:0 0 96px; cursor:pointer; }
+.kcs-inv-strip .kcs-item.selected { outline:3px solid #ffd54a; outline-offset:1px; }
+
+.kcs-shop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:360px; overflow-y:auto; padding:2px; }
+.kcs-shop-item { border:2px solid #444; border-radius:12px; padding:7px 4px 9px; text-align:center; background:rgba(255,255,255,0.04); position:relative; overflow:hidden; transition:transform .15s, box-shadow .2s; }
+.kcs-shop-item:hover { transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+.kcs-shop-price { display:inline-flex; gap:4px; align-items:center; background:#1c1503; border:1px solid rgba(255,213,74,0.5); border-radius:99px; padding:2px 10px; font-size:11px; font-weight:800; color:#ffd54a; margin:4px 0 6px; }
+.kcs-buy { width:100%; border:none; background:#ffb800; color:#241600; font-weight:900; border-radius:8px; font-size:11px; padding:6px 0; cursor:pointer; transition:filter .15s; }
+.kcs-buy:hover { filter:brightness(1.1); }
+.kcs-case-chips { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
+.kcs-case-chip { flex:1 1 44%; border:1px solid rgba(255,213,74,0.3); background:rgba(255,213,74,0.05); border-radius:12px; padding:7px 4px; cursor:pointer; color:#d8c890; font-family:inherit; text-align:center; transition:all .15s; min-width:0; }
+.kcs-case-chip.active { border-color:#ffd54a; background:rgba(255,213,74,0.16); color:#ffe98a; box-shadow:0 0 12px rgba(255,213,74,0.35); }
+.kcs-case-chip-icon { font-size:20px; }
+.kcs-case-chip-name { font-size:9px; font-weight:800; line-height:1.15; }
+.kcs-case-chip-price { font-size:11px; font-weight:900; color:#ffd54a; }
+@keyframes kcs-shine { 0% { transform:translateX(-130%) skewX(-18deg); } 100% { transform:translateX(260%) skewX(-18deg); } }
+.kcs-shine { position:relative; overflow:hidden; }
+.kcs-shine::after { content:''; position:absolute; top:0; bottom:0; width:36%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.5), transparent); animation:kcs-shine 2.8s ease-in-out infinite; pointer-events:none; }
+
 /* ===== Монеты Судьбы (Hold & Win) ===== */
 .hdw-stage { background:#100a04; border:1px solid rgba(255,213,74,0.32); border-radius:18px; padding:10px; overflow:visible; box-shadow:inset 0 0 60px rgba(255,213,74,0.08); }
 .hdw-scene { background:#17110a url('assets/games/holdwin/bg.jpg') center 28%/cover no-repeat; border-radius:14px; padding:10px; min-height:210px; }
 .hdw-hud { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#ffe9a8; background:rgba(22,15,4,0.78); border:1px solid rgba(255,213,74,0.38); border-radius:10px; padding:6px 10px; backdrop-filter: blur(2px); }
 .hdw-hud b { color:#ffd54a; }
 .hdw-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:11px 0; perspective:640px; }
+@keyframes hdw-reel {
+  0% { transform:scaleY(0.12) translateY(-48%); filter:blur(3px) brightness(1.8); opacity:0.35; }
+  55% { transform:scaleY(1.18) translateY(5%); filter:blur(0) brightness(1.25); opacity:1; }
+  76% { transform:scaleY(0.93) translateY(-1%); }
+  100% { transform:scaleY(1) translateY(0); filter:none; opacity:1; }
+}
+.hdw-grid.hdw-reeling .hdw-cell { animation:hdw-reel 0.52s cubic-bezier(.25,.8,.35,1.18) both; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+1) { animation-delay:0ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+2) { animation-delay:45ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+3) { animation-delay:90ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n+4) { animation-delay:135ms; }
+.hdw-grid.hdw-reeling .hdw-cell:nth-child(5n) { animation-delay:180ms; }
+@keyframes hdw-fresh {
+  0%, 100% { filter:brightness(1); }
+  50% { filter:brightness(1.55) saturate(1.25); }
+}
+.hdw-cell.coin.hdw-drop.hdw-fresh { animation:hdw-drop 0.85s cubic-bezier(.2,.85,.32,1.15) both, hdw-fresh 0.7s ease-in-out 1.0s 2; }
 .hdw-cell { aspect-ratio:1; border-radius:50%; background:rgba(12,9,6,0.82); border:2px solid rgba(255,213,74,0.16); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#6b5a2a; transition:all .18s; user-select:none; }
 .hdw-cell .hdw-val { font-size:15px; font-weight:900; line-height:1; }
 .hdw-cell .hdw-lbl { font-size:6px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-top:2px; opacity:0.85; }
@@ -2427,6 +2511,7 @@ window.AppState = (function () {
         prob_scanner: 0,
         vault_lock: 0
       },
+      inventory: [],
       stats: {
         tasksSolved: 0,
         tasksWrong: 0,
@@ -2487,6 +2572,8 @@ window.AppState = (function () {
           achievements: Object.assign({}, parsed.achievements || {}),
           endlessContract: parsed.endlessContract || createEndlessContract(1)
         });
+        if (!Array.isArray(state.inventory)) state.inventory = [];
+        state.inventory = state.inventory.filter((it) => it && typeof it.id === 'string' && Number.isFinite(it.val)).slice(-60);
         if (!state.stats.gameLog) state.stats.gameLog = {};
         // Clamp legacy over-leveled caps safely
         if ((state.upgrades.combo_shield || 0) > 3) state.upgrades.combo_shield = 3;
@@ -7923,7 +8010,8 @@ window.GameCore = (function () {
             const drop = fi >= 0 ? ' hdw-drop' : '';
             const dx = fi >= 0 ? (Math.sin((i + 3) * 2.13 + spinNo * 1.71 + totalRaw) * 26).toFixed(1) + 'px' : '0px';
             const style = fi >= 0 ? ' style="--dx:' + dx + '; animation-delay:' + (Math.min(fi, 8) * 115) + 'ms"' : '';
-            html += '<div class="hdw-cell coin ' + hdwCoinClass(v) + drop + '"' + style + '><div class="hdw-val">×' + v + '</div>' +
+            const freshCls = fi >= 0 ? ' hdw-fresh' : '';
+            html += '<div class="hdw-cell coin ' + hdwCoinClass(v) + drop + freshCls + '"' + style + '><div class="hdw-val">×' + v + '</div>' +
               (lbl ? '<div class="hdw-lbl">' + lbl + '</div>' : '') + '</div>';
           }
         }
@@ -7958,6 +8046,13 @@ window.GameCore = (function () {
         spinNo += 1;
         const emptyIdx = [];
         for (let i = 0; i < HDW_CELLS; i++) if (cells[i] === null) emptyIdx.push(i);
+        msgEl.textContent = '🪙 Респин ' + spinNo + ': барабаны сейфа крутятся…';
+        // Фаза 1 — «прокрутка барабанов» как в слотах (0.52s, с колонной задержкой)
+        gridEl.classList.remove('hdw-reeling');
+        void gridEl.offsetWidth;
+        gridEl.classList.add('hdw-reeling');
+        SFX.tick(3);
+        // Решаем исход СРАЗУ, но раскрываем ПОСЛЕ остановки барабанов
         const landed = [];
         for (const i of emptyIdx) {
           if (Math.random() < HDW_Q) {
@@ -7965,6 +8060,12 @@ window.GameCore = (function () {
             landed.push(i);
           }
         }
+        later(() => resolveRespin(landed), 560);
+      }
+
+      function resolveRespin(landed) {
+        if (!active) return;
+        gridEl.classList.remove('hdw-reeling');
         if (landed.length > 0) {
           respinsLeft = 3;
           totalRaw += landed.reduce((s, i) => s + cells[i], 0);
@@ -7979,12 +8080,12 @@ window.GameCore = (function () {
           if (respinsLeft > 0) msg('…пусто. Осталось респинов: <b>' + respinsLeft + '</b>');
           else msg('…монеты больше не прилипают.');
         }
-        renderGrid(landed);
+        renderGrid(landed);  // Фаза 2 — монеты падают сверху с вращением
         renderHud();
-        // Ждём, пока последняя упавшая монета приземлится (иначе ре-рендер обрубал анимацию на 720-й мс!)
-        const dropWait = landed.length ? Math.min(landed.length - 1, 8) * 115 + 1000 : 720;
+        // Ждём, пока последняя упавшая монета приземлится и пульснёт (ре-рендер больше ничего не обрубает)
+        const dropWait = landed.length ? Math.min(landed.length - 1, 8) * 115 + 1250 : 780;
         if (respinsLeft > 0) later(() => doRespin(), dropWait);
-        else later(() => finishRound(), dropWait - 100);
+        else later(() => finishRound(), dropWait - 150);
       }
 
       function finishRound() {
@@ -8028,6 +8129,487 @@ window.GameCore = (function () {
       renderGrid();
       renderHud();
       renderBet();
+    }
+  });
+
+
+  // =========================================================================
+  // 8.2 КЕЙСЫ / МАГАЗИН / АПГРЕЙД (предметы + инвентарь, честные 93%)
+  // =========================================================================
+  let casesCleanup = null;
+
+  const INV_CAP = 60;
+  const VAL_CAP = 25000000;
+  // Магазин: предмет можно купить напрямую за фикс (наценка над кейсом — цена за удобство)
+  const SHOP_PRICES = { common: 35000, uncomm: 85000, rare: 195000, epic: 490000, leg: 1400000 };
+  const CASE_TYPES = [
+    { id: 'bronze', icon: '🧰', name: 'Бронзовый Кейс',  price: 50000,  tagline: 'В основном обычное, шанс дельного', weights: { common: 770, uncomm: 160, rare: 45,  epic: 20,  leg: 5 } },
+    { id: 'secret', icon: '🧰', name: 'Секреты Сейфа',   price: 100000, tagline: 'Золотая середина (RTP 93%)',        weights: { common: 470, uncomm: 285, rare: 165, epic: 60,  leg: 20 } },
+    { id: 'dragon', icon: '🐉', name: 'Кейс Дракона',    price: 250000, tagline: 'Эпик в каждом пятом открытии!',    weights: { common: 120, uncomm: 260, rare: 320, epic: 210, leg: 90 } },
+    { id: 'cosmos', icon: '🌌', name: 'Космический Кейс',price: 500000, tagline: 'Метеорит редкостей: 40% эпиков, 29% легенд!', weights: { common: 40, uncomm: 100, rare: 170, epic: 400, leg: 290 } }
+  ];
+  const CASE_ITEMS = [
+    { id: 'key',     icon: '🗝️', name: 'Латунный Ключ Судеб',        rar: 'common', val: 25000,   img: null },
+    { id: 'candle',  icon: '🕯️', name: 'Восковая Свеча Тихого Часа', rar: 'common', val: 25000,   img: null },
+    { id: 'bolt',    icon: '🔩', name: 'Гайка Праотца',              rar: 'common', val: 25000,   img: null },
+    { id: 'coinold', icon: '🪙', name: 'Старая Имперская Монета',    rar: 'common', val: 25000,   img: null },
+    { id: 'stone',   icon: '🪨', name: 'Космический Камень',         rar: 'common', val: 25000,   img: null },
+    { id: 'thread',  icon: '🧵', name: 'Золотая Нить Судьбы',        rar: 'common', val: 25000,   img: null },
+    { id: 'tonic',   icon: '🧪', name: 'Нейро-Тоник «Ясность»',      rar: 'uncomm', val: 60000,   img: null },
+    { id: 'orb',     icon: '🎱', name: 'Шар Точного Попадания',      rar: 'uncomm', val: 60000,   img: null },
+    { id: 'map',     icon: '🗺️', name: 'Карта Утопленных Сокровищ',  rar: 'uncomm', val: 60000,   img: null },
+    { id: 'hand',    icon: '🪬', name: 'Оберег «Рука Странника»',    rar: 'uncomm', val: 60000,   img: null },
+    { id: 'vase',    icon: '🏺', name: 'Ваза Династии Тан',          rar: 'uncomm', val: 60000,   img: null },
+    { id: 'die',     icon: '🎲', name: 'Кость Счастливчика',         rar: 'uncomm', val: 60000,   img: null },
+    { id: 'sphere',  icon: '🔮', name: 'Сфера Ясновидящей',          rar: 'rare',   val: 140000,  img: null },
+    { id: 'shield',  icon: '🛡️', name: 'Щит Гильдии Искателя',       rar: 'rare',   val: 140000,  img: null },
+    { id: 'compass', icon: '🧭', name: 'Компас Потерянного Пути',    rar: 'rare',   val: 140000,  img: null },
+    { id: 'axe',     icon: '🪓', name: 'Секира Древних',             rar: 'rare',   val: 140000,  img: null },
+    { id: 'bow',     icon: '🏹', name: 'Лук Лунной Охотницы',        rar: 'rare',   val: 140000,  img: null },
+    { id: 'idol',    icon: '🗿', name: 'Идол Древних Богов',         rar: 'rare',   val: 140000,  img: null },
+    { id: 'crown',   icon: '👑', name: 'Корона Вечного Бездны',      rar: 'epic',   val: 350000,  img: 'assets/items/crown.jpg' },
+    { id: 'blade',   icon: '⚔️', name: 'Клинок Девяти Штормов',      rar: 'epic',   val: 350000,  img: 'assets/items/blade.jpg' },
+    { id: 'drakeye', icon: '🐉', name: 'Око Дракона',                rar: 'epic',   val: 350000,  img: 'assets/items/drakeye.jpg' },
+    { id: 'trident', icon: '🔱', name: 'Трезубец Бездны',            rar: 'epic',   val: 350000,  img: 'assets/items/trident.jpg' },
+    { id: 'phoenix', icon: '🦅', name: 'Перо Феникса',               rar: 'epic',   val: 350000,  img: null },
+    { id: 'egg',     icon: '🐲', name: 'Яйцо Небесного Змея',        rar: 'leg',    val: 1000000, img: 'assets/items/egg.jpg' },
+    { id: 'heart',   icon: '💎', name: 'Сердце Умирающей Галактики', rar: 'leg',    val: 1000000, img: 'assets/items/heart.jpg' },
+    { id: 'star',    icon: '🌌', name: 'Звезда Титанов',             rar: 'leg',    val: 1000000, img: 'assets/items/star.jpg' },
+    { id: 'clock',   icon: '🕰️', name: 'Часы Конца Времён',          rar: 'leg',    val: 1000000, img: 'assets/items/clock.jpg' },
+    { id: 'eye',     icon: '👁️', name: 'Око Создателя',              rar: 'leg',    val: 1000000, img: 'assets/items/eye.jpg' }
+  ];
+  const CASE_ITEMS_BY_ID = CASE_ITEMS.reduce((acc, it) => { acc[it.id] = it; return acc; }, {});
+  const RARITY_META = {
+    common: { name: 'Обычный',    cls: 'kcs-rar-common', border: '#6b7280' },
+    uncomm: { name: 'Необычный',  cls: 'kcs-rar-uncomm', border: '#22c55e' },
+    rare:   { name: 'Редкий',     cls: 'kcs-rar-rare',   border: '#3b82f6' },
+    epic:   { name: 'Эпический',  cls: 'kcs-rar-epic',   border: '#a855f7' },
+    leg:    { name: 'Легендарный',cls: 'kcs-rar-leg',    border: '#ffb800' }
+  };
+  // Апгрейд: p = 0.93 / множитель ⇒ RTP ровно 93.0%. Провал — предмет сгорает.
+  const UPG_MULTS = [
+    { m: 2,  chance: 0.465 },
+    { m: 3,  chance: 0.31 },
+    { m: 5,  chance: 0.186 },
+    { m: 10, chance: 0.093 }
+  ];
+
+  GameCore.registerGame({
+    id: 'cases',
+    title: 'Кейсы и Апгрейд',
+    icon: '🎁',
+    category: 'fast',
+    tag: 'НОВИНКА',
+    tagColor: '#ffb800',
+    glow: '#ffb800',
+    maxWin: 'x250',
+    rtp: '~93%',
+    desc: '4 кейса (50 000–500 000🪙), 28 предметов за 25 000–1 000 000🪙, магазин с прямым выкупом легендарок по 1,4 млн🪙, апгрейд ×2…×10. Инвентарь сохраняется!',
+    mathInfo: 'Кейсы (шансы по редкостям, средний предмет ≈ 92–94% от цены; Монте-Карло 300k открытий): 🧰 Бронзовый 50 000🪙 (обычные 77.0%, необычные 16.0%, редкие 4.5%, эпические 2.0%, легендарные 0.5%); 🧰 Секреты Сейфа 100 000🪙 (47.0 / 28.5 / 16.5 / 6.0 / 2.0; ср. предмет ≈ 92 700🪙, RTP 92.7%); 🐉 Кейс Дракона 250 000🪙 (12.0 / 26.0 / 32.0 / 21.0 / 9.0); 🌌 Космический Кейс 500 000🪙 (4.0 / 10.0 / 17.0 / 40.0 / 29.0). Предметы внутри редкости делятся равномерно; стоимость: обычные 25 000🪙, необычные 60 000🪙, редкие 140 000🪙, эпические 350 000🪙, легендарные 1 000 000🪙. Магазин: прямой выкуп по фиксу (обычные 35 000 / необычные 85 000 / редкие 195 000 / эпические 490 000 / легендарные 1 400 000🪙) — дороже кейсов на цену удобства. Инвентарь: до 60 предметов, предмет дороже 25 000 000🪙 апгрейду не подлежит. Апгрейд: честная формула p = 0.93 ÷ множитель (×2 — 46.5%, ×3 — 31.0%, ×5 — 18.6%, ×10 — 9.3%), RTP ровно 93.0%; провал — предмет сгорает. Продажа предмета = полная стоимость. Цены — уровня ЛЮКС: доходы игры не менялись (задачи по 15–160🪙), так что миллионы набираются гриндом, джекпотами и MAX-ставками — это осознанно (v2.26.0). Никаких скрытых механик.',
+    unmount() {
+      if (casesCleanup) { casesCleanup(); casesCleanup = null; }
+    },
+    mount(root) {
+      const timers = [];
+      const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+      casesCleanup = () => { timers.forEach((t) => clearTimeout(t)); timers.length = 0; };
+
+      let busy = false;
+      let activeTab = 'case';
+      let selectedUid = null;
+      let armTimer = null;
+      let armed = false;
+      let chosenCaseId = 'secret';
+
+      function inv() { const s = AppState.get(); if (!Array.isArray(s.inventory)) s.inventory = []; return s.inventory; }
+      function invTotal() { return inv().reduce((a, b) => a + (Number(b.val) || 0), 0); }
+      function meta(id) { return CASE_ITEMS_BY_ID[id] || CASE_ITEMS[0]; }
+      function rarOf(it) { return RARITY_META[meta(it.id).rar]; }
+      function itemsOfRarity(rar) { return CASE_ITEMS.filter((i) => i.rar === rar); }
+      function chosenCase() { return CASE_TYPES.find((c) => c.id === chosenCaseId) || CASE_TYPES[1]; }
+      function rollCaseItemId(ct) {
+        const entries = Object.entries(ct.weights);
+        const total = entries.reduce((a, [, v]) => a + v, 0);
+        let roll = Math.random() * total;
+        let bucket = entries[entries.length - 1][0];
+        for (const [rar, ww] of entries) { if (roll < ww) { bucket = rar; break; } roll -= ww; }
+        const pool = itemsOfRarity(bucket);
+        return pool[Math.floor(Math.random() * pool.length)].id;
+      }
+      function grantItem(id) {
+        const m = meta(id);
+        const it = { uid: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), id: m.id, val: m.val };
+        inv().push(it);
+        AppState.save();
+        return it;
+      }
+      function removeItem(uid) {
+        const s = AppState.get();
+        s.inventory = inv().filter((x) => x.uid !== uid);
+        AppState.save();
+      }
+      function toast(msg, type) { if (window.UI && UI.toast) UI.toast(msg, type || 'gold'); }
+      function isShiny(rar) { return rar === 'epic' || rar === 'leg'; }
+      function itemIconHTML(m, px) {
+        if (m.img) return '<img src="' + m.img + '" alt="' + m.name + '" loading="lazy" style="width:' + px + 'px; height:' + px + 'px; object-fit:cover; border-radius:12px; border:1px solid rgba(255,213,74,0.4); box-shadow:0 2px 10px rgba(0,0,0,0.6);">';
+        return '<span style="font-size:' + Math.round(px * 0.66) + 'px; line-height:1;">' + m.icon + '</span>';
+      }
+      function shineCls(rar) { return isShiny(rar) ? ' kcs-shine' : ''; }
+
+      root.innerHTML = [
+        '<div class="kcs-stage">',
+          '<div class="kcs-tabs">',
+            '<button class="kcs-tab active" data-kcs-tab="case">🎁 Кейсы</button>',
+            '<button class="kcs-tab" data-kcs-tab="shop">🛒 Магазин</button>',
+            '<button class="kcs-tab" data-kcs-tab="inv">📦 <span id="kcs-invcount">0</span></button>',
+            '<button class="kcs-tab" data-kcs-tab="upg">⬆️ Апгрейд</button>',
+          '</div>',
+          '<div id="kcs-panel-case">',
+            '<div class="kcs-case-chips" id="kcs-case-chips"></div>',
+            '<div class="kcs-case-box">',
+              '<div class="kcs-case-emoji" id="kcs-case-emoji">🧰</div>',
+              '<div class="kcs-case-title" id="kcs-case-title">СЕКРЕТЫ СЕЙФА</div>',
+              '<div class="kcs-case-sub" id="kcs-case-sub"></div>',
+              '<div class="kcs-reel" id="kcs-reel"><div class="kcs-reel-inner" id="kcs-reel-inner"></div><div class="kcs-reel-marker"></div></div>',
+              '<div class="kcs-result" id="kcs-result"><div class="kcs-result-empty">Жми «Открыть» — сейф решит, что тебе досталось 🤫</div></div>',
+              '<button class="btn btn-emerald btn-lg" id="kcs-open-1" style="width:100%;">🧰 Открыть за 100 000 🪙</button>',
+              '<button class="btn btn-ghost" id="kcs-open-5" style="width:100%; margin-top:6px;">🧰🧰 Открыть ×5 (500 000 🪙)</button>',
+              '<div class="kcs-jackpot-odds" id="kcs-case-odds"></div>',
+            '</div>',
+          '</div>',
+          '<div id="kcs-panel-shop" style="display:none;">',
+            '<div class="kcs-inv-head"><span>🛒 Витрина: прямой выкуп предметов (наценка = цена удобства)</span></div>',
+            '<div class="kcs-shop-grid" id="kcs-shop-grid"></div>',
+          '</div>',
+          '<div id="kcs-panel-inv" style="display:none;">',
+            '<div class="kcs-inv-head"><span>Предметов: <b class="num" id="kcs-inv-n">0/60</b> · Сумма: <b class="num" id="kcs-inv-sum">0 🪙</b></span><button class="btn btn-emerald btn-sm" id="kcs-sell-all">💰 Продать всё</button></div>',
+            '<div class="kcs-inv-grid" id="kcs-inv-grid"></div>',
+          '</div>',
+          '<div id="kcs-panel-upg" style="display:none;">',
+            '<div class="kcs-inv-strip" id="kcs-upg-strip"></div>',
+            '<div class="kcs-upg-box">',
+              '<div class="kcs-upg-selected" id="kcs-upg-selected"><div class="kcs-upg-icon">⬅️</div><div><div style="font-weight:800;">Выбери предмет сверху</div><div style="font-size:11px; color:#a89878;">Апгрейд повышает стоимость. Провал — предмет сгорает.</div></div></div>',
+              '<div class="kcs-mult-row" id="kcs-mult-row"></div>',
+              '<button class="kcs-upg-action" id="kcs-upg-btn">⬆️ АПГРЕЙД</button>',
+              '<div style="font-size:10px; color:#8a7a55; margin-top:8px;">p = 0.93 ÷ множитель (честно, RTP ровно 93%): ×2 — 46.5% · ×3 — 31% · ×5 — 18.6% · ×10 — 9.3% · предмет дороже 25 000 000🪙 не апгрейдится</div>',
+            '</div>',
+          '</div>',
+        '</div>'
+      ].join('');
+
+      const tabBtns = root.querySelectorAll('.kcs-tab');
+      const panelCase = root.querySelector('#kcs-panel-case');
+      const panelShop = root.querySelector('#kcs-panel-shop');
+      const panelInv = root.querySelector('#kcs-panel-inv');
+      const panelUpg = root.querySelector('#kcs-panel-upg');
+      const invCountEl = root.querySelector('#kcs-invcount');
+      const chipsEl = root.querySelector('#kcs-case-chips');
+      const caseEmojiEl = root.querySelector('#kcs-case-emoji');
+      const caseTitleEl = root.querySelector('#kcs-case-title');
+      const caseSubEl = root.querySelector('#kcs-case-sub');
+      const caseOddsEl = root.querySelector('#kcs-case-odds');
+      const reelInner = root.querySelector('#kcs-reel-inner');
+      const resultEl = root.querySelector('#kcs-result');
+      const openBtn1 = root.querySelector('#kcs-open-1');
+      const openBtn5 = root.querySelector('#kcs-open-5');
+      const shopGridEl = root.querySelector('#kcs-shop-grid');
+      const invNEl = root.querySelector('#kcs-inv-n');
+      const invSumEl = root.querySelector('#kcs-inv-sum');
+      const invGridEl = root.querySelector('#kcs-inv-grid');
+      const sellAllBtn = root.querySelector('#kcs-sell-all');
+      const upgStripEl = root.querySelector('#kcs-upg-strip');
+      const upgSelEl = root.querySelector('#kcs-upg-selected');
+      const multRowEl = root.querySelector('#kcs-mult-row');
+      const upgBtn = root.querySelector('#kcs-upg-btn');
+      let chosenMult = 2;
+
+      function switchTab(tab) {
+        activeTab = tab;
+        tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.kcsTab === tab));
+        panelCase.style.display = tab === 'case' ? '' : 'none';
+        panelShop.style.display = tab === 'shop' ? '' : 'none';
+        panelInv.style.display = tab === 'inv' ? '' : 'none';
+        panelUpg.style.display = tab === 'upg' ? '' : 'none';
+        if (tab === 'shop') renderShop();
+        if (tab === 'inv') renderInventory();
+        if (tab === 'upg') renderUpgrade();
+      }
+      tabBtns.forEach((b) => { b.onclick = () => { SFX.tap(); switchTab(b.dataset.kcsTab); }; });
+
+      function renderCounts() { if (invCountEl) invCountEl.textContent = String(inv().length); }
+
+      function renderChips() {
+        chipsEl.innerHTML = CASE_TYPES.map((c) => {
+          const active = c.id === chosenCaseId ? ' active' : '';
+          return '<button class="kcs-case-chip' + active + '" data-case="' + c.id + '">' +
+            '<div class="kcs-case-chip-icon">' + c.icon + '</div>' +
+            '<div class="kcs-case-chip-name">' + c.name + '</div>' +
+            '<div class="kcs-case-chip-price">' + GameCore.fmt(c.price) + ' 🪙</div>' +
+          '</button>';
+        }).join('');
+        chipsEl.querySelectorAll('[data-case]').forEach((el) => {
+          el.onclick = () => { SFX.tap(); chosenCaseId = el.getAttribute('data-case'); renderChips(); renderCaseBox(); };
+        });
+      }
+
+      function renderCaseBox() {
+        const c = chosenCase();
+        caseEmojiEl.textContent = c.icon;
+        caseTitleEl.textContent = c.name.toUpperCase();
+        caseSubEl.textContent = c.tagline;
+        openBtn1.textContent = '🧰 Открыть за ' + GameCore.fmt(c.price) + ' 🪙';
+        openBtn5.textContent = '🧰🧰 Открыть ×5 (' + GameCore.fmt(c.price * 5) + ' 🪙)';
+        caseOddsEl.textContent = 'Обычное ' + c.weights.common / 10 + '% · Необычное ' + c.weights.uncomm / 10 + '% · Редкое ' + c.weights.rare / 10 + '% · Эпическое ' + c.weights.epic / 10 + '% · Легендарное ' + c.weights.leg / 10 + '%';
+      }
+
+      function shopCardHTML(m) {
+        const r = RARITY_META[m.rar];
+        const price = SHOP_PRICES[m.rar];
+        return '<div class="kcs-shop-item' + shineCls(m.rar) + '" style="border-color:' + r.border + ';">' +
+          '<div class="kcs-rar-tag">' + r.name + '</div>' +
+          '<div style="margin:4px auto 2px; height:64px; display:flex; align-items:center; justify-content:center;">' + itemIconHTML(m, 60) + '</div>' +
+          '<div class="kcs-item-name">' + m.name + '</div>' +
+          '<div class="kcs-shop-price">🪙 ' + GameCore.fmt(price) + '</div>' +
+          '<button class="kcs-buy" data-buy="' + m.id + '" data-price="' + price + '">Купить</button>' +
+        '</div>';
+      }
+
+      function renderShop() {
+        renderCounts();
+        shopGridEl.innerHTML = CASE_ITEMS.map(shopCardHTML).join('');
+        shopGridEl.querySelectorAll('[data-buy]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-buy');
+            const price = Number(btn.getAttribute('data-price'));
+            const items = inv();
+            if (items.length >= INV_CAP) { toast('Инвентарь полон (' + INV_CAP + ')! Продай лишнее 📦', 'loss'); return; }
+            if (!AppState.spendCoins(price, 'shop-buy')) { toast('Не хватает ' + GameCore.fmt(price) + ' 🪙 — реши пару задач 🧠', 'loss'); if (GameCore.openQuickEarnModal) GameCore.openQuickEarnModal(); return; }
+            const it = grantItem(id);
+            SFX.gem(4);
+            const rar = meta(id).rar;
+            if (rar === 'leg') { SFX.jackpot(); if (window.FX) window.FX.confetti(24); }
+            else if (rar === 'epic' && window.FX) window.FX.confetti(10);
+            toast('🛒 Куплено: «' + meta(id).name + '» за ' + GameCore.fmt(price) + ' 🪙', 'win');
+            renderShop();
+            renderInventory();
+          };
+        });
+      }
+
+      function itemCardHTML(it) {
+        const m = meta(it.id); const r = rarOf(it);
+        return '<div class="kcs-item ' + r.cls + shineCls(m.rar) + '" data-uid="' + it.uid + '">' +
+          '<div class="kcs-rar-tag">' + r.name + '</div>' +
+          '<div style="margin:2px auto; height:60px; display:flex; align-items:center; justify-content:center;">' + itemIconHTML(m, 56) + '</div>' +
+          '<div class="kcs-item-name">' + m.name + '</div>' +
+          '<div class="kcs-item-val">' + GameCore.fmt(it.val) + ' 🪙</div>' +
+          '<button class="kcs-item-sell" data-sell="' + it.uid + '">Продать</button>' +
+        '</div>';
+      }
+
+      function renderInventory() {
+        renderCounts();
+        const items = inv();
+        invNEl.textContent = items.length + '/' + INV_CAP;
+        invSumEl.textContent = GameCore.fmt(invTotal()) + ' 🪙';
+        if (items.length === 0) {
+          invGridEl.innerHTML = '<div class="kcs-empty" style="grid-column:1/-1;">Инвентарь пуст 🏜️<br>Открой кейс или выкупи что-нибудь в магазине!</div>';
+        } else {
+          invGridEl.innerHTML = items.map(itemCardHTML).join('');
+        }
+        invGridEl.querySelectorAll('[data-sell]').forEach((btn) => {
+          btn.onclick = () => {
+            const uid = btn.getAttribute('data-sell');
+            const it = inv().find((x) => x.uid === uid);
+            if (!it) return;
+            removeItem(uid);
+            AppState.grantCoins(it.val, 'sell-item');
+            SFX.gem(2);
+            toast('💰 +' + GameCore.fmt(it.val) + ' 🪙 — «' + meta(it.id).name + '» продан', 'win');
+            renderInventory();
+            renderUpgradeStrip();
+          };
+        });
+        sellAllBtn.disabled = items.length === 0;
+        sellAllBtn.onclick = () => {
+          const sum = invTotal();
+          if (sum <= 0) return;
+          const s = AppState.get();
+          s.inventory = [];
+          AppState.save();
+          AppState.grantCoins(sum, 'sell-all');
+          SFX.jackpot();
+          if (window.FX) window.FX.confetti(12);
+          toast('💰 Инвентарь распродан: +' + GameCore.fmt(sum) + ' 🪙', 'gold');
+          renderInventory();
+          renderUpgradeStrip();
+        };
+      }
+
+      function renderUpgradeStrip() {
+        renderCounts();
+        const items = inv();
+        if (items.length === 0) {
+          upgStripEl.innerHTML = '<div class="kcs-empty" style="width:100%;">Нечего апгрейдить — сначала открой кейс!</div>';
+          selectedUid = null;
+        } else {
+          upgStripEl.innerHTML = items.map((it) => {
+            const m = meta(it.id); const r = rarOf(it);
+            const sel = it.uid === selectedUid ? ' selected' : '';
+            return '<div class="kcs-item ' + r.cls + sel + '" data-pick="' + it.uid + '" style="flex:0 0 84px; padding:6px 4px;">' +
+              '<div style="height:52px; display:flex; align-items:center; justify-content:center;">' + itemIconHTML(m, 48) + '</div>' +
+              '<div class="kcs-item-val">' + GameCore.fmt(it.val) + ' 🪙</div>' +
+            '</div>';
+          }).join('');
+          upgStripEl.querySelectorAll('[data-pick]').forEach((el) => {
+            el.onclick = () => { SFX.tap(); selectedUid = el.getAttribute('data-pick'); disarm(); renderUpgrade(); };
+          });
+        }
+      }
+
+      function selectedItem() { return inv().find((x) => x.uid === selectedUid) || null; }
+      function disarm() {
+        armed = false;
+        if (armTimer) { clearTimeout(armTimer); armTimer = null; }
+        if (upgBtn) upgBtn.classList.remove('arm');
+      }
+      function renderUpgrade() {
+        renderUpgradeStrip();
+        const it = selectedItem();
+        if (!it) {
+          upgSelEl.innerHTML = '<div class="kcs-upg-icon">⬅️</div><div><div style="font-weight:800;">Выбери предмет сверху</div><div style="font-size:11px; color:#a89878;">Апгрейд повышает стоимость. Провал — предмет сгорает.</div></div>';
+          multRowEl.innerHTML = UPG_MULTS.map(upgMultHTML).join('');
+          multRowEl.querySelectorAll('[data-mult]').forEach(bindMultBtn);
+          upgBtn.textContent = '⬆️ АПГРЕЙД';
+          upgBtn.disabled = false;
+          return;
+        }
+        const m = meta(it.id); const r = rarOf(it);
+        const atCap = it.val >= VAL_CAP;
+        upgSelEl.innerHTML = '<div class="kcs-upg-icon">' + itemIconHTML(m, 64) + '</div><div><div style="font-weight:800;">' + m.name + '</div><div class="kcs-rar-tag" style="margin:2px 0;">' + r.name + ' · сейчас ' + GameCore.fmt(it.val) + ' 🪙</div><div style="font-size:11px; color:#ffd54a;">После ×' + chosenMult + ': ' + GameCore.fmt(Math.min(VAL_CAP, it.val * chosenMult)) + ' 🪙</div></div>';
+        multRowEl.innerHTML = UPG_MULTS.map(upgMultHTML).join('');
+        multRowEl.querySelectorAll('[data-mult]').forEach(bindMultBtn);
+        upgBtn.textContent = atCap ? '🚫 ПОТОЛОК ' + GameCore.fmt(VAL_CAP) + ' 🪙' : (armed ? '🔥 ТОЧНО? Нажми ещё раз' : '⬆️ АПГРЕЙД ×' + chosenMult);
+        upgBtn.classList.toggle('arm', armed);
+        upgBtn.disabled = atCap;
+      }
+      function upgMultHTML(u) {
+        const active = u.m === chosenMult ? ' active' : '';
+        return '<button class="kcs-mult-btn' + active + '" data-mult="' + u.m + '"><div class="kcs-mult-x">×' + u.m + '</div><div class="kcs-mult-chance">шанс ' + Math.round(u.chance * 1000) / 10 + '%</div></button>';
+      }
+      function bindMultBtn(btn) {
+        btn.onclick = () => { SFX.tap(); chosenMult = Number(btn.getAttribute('data-mult')); disarm(); renderUpgrade(); };
+      }
+
+      upgBtn.onclick = () => {
+        const it = selectedItem();
+        if (!it) { toast('Сначала выбери предмет в инвентаре', 'loss'); return; }
+        if (it.val >= VAL_CAP) { toast('Этот предмет уже на потолке ' + GameCore.fmt(VAL_CAP) + ' 🪙', 'loss'); return; }
+        const u = UPG_MULTS.find((x) => x.m === chosenMult);
+        if (!armed) {
+          armed = true;
+          SFX.tap();
+          upgBtn.classList.add('arm');
+          upgBtn.textContent = '🔥 ТОЧНО? Нажми ещё раз';
+          if (armTimer) clearTimeout(armTimer);
+          armTimer = setTimeout(() => { disarm(); renderUpgrade(); }, 2500);
+          return;
+        }
+        disarm();
+        const ok = Math.random() < u.chance;
+        if (ok) {
+          it.val = Math.min(VAL_CAP, it.val * u.m);
+          AppState.save();
+          SFX.jackpot();
+          if (window.FX) { window.FX.confetti(it.val >= 1000000 ? 30 : 14); window.FX.flash('rgba(255,213,74,0.35)'); }
+          toast('⬆️ УСПЕХ! «' + meta(it.id).name + '» ×' + u.m + ' → ' + GameCore.fmt(it.val) + ' 🪙', 'gold');
+        } else {
+          removeItem(it.uid);
+          if (selectedUid === it.uid) selectedUid = null;
+          SFX.death();
+          if (window.FX) { window.FX.shake('hard'); window.FX.flash('rgba(255,61,113,0.35)'); }
+          toast('💥 Провал! Предмет сгорел безвозвратно', 'loss');
+        }
+        renderUpgrade();
+        renderInventory();
+      };
+
+      function showResult(m, val) {
+        const r = RARITY_META[m.rar];
+        resultEl.innerHTML = '<div class="kcs-result-icon">' + itemIconHTML(m, 88) + '</div>' +
+          '<div class="kcs-result-name" style="color:' + r.border + ';">' + m.name + '</div>' +
+          '<div class="kcs-result-val">' + r.name + ' · ' + GameCore.fmt(val) + ' 🪙</div>';
+      }
+
+      function openOne() {
+        if (busy) return;
+        const c = chosenCase();
+        if (inv().length >= INV_CAP) { toast('Инвентарь полон (' + INV_CAP + ')! Сначала продай лишнее 📦', 'loss'); return; }
+        if (!AppState.spendCoins(c.price, 'case-open')) { toast('Не хватает ' + GameCore.fmt(c.price) + ' 🪙 — реши пару задач 🧠', 'loss'); if (GameCore.openQuickEarnModal) GameCore.openQuickEarnModal(); return; }
+        busy = true;
+        openBtn1.disabled = true;
+        openBtn5.disabled = true;
+        const winnerId = rollCaseItemId(c);
+        grantItem(winnerId);              // предмет выдаём СРАЗУ (не потеряется при уходе со страницы)
+        const cells = [];
+        const WIN_IDX = 34;
+        for (let i = 0; i < 42; i++) cells.push(i === WIN_IDX ? winnerId : rollCaseItemId(c));
+        reelInner.innerHTML = cells.map((id) => {
+          const m = meta(id); const r = rarOf({ id });
+          return '<div class="kcs-reel-cell" style="border-color:' + r.border + ';">' + itemIconHTML(m, 44) + '</div>';
+        }).join('');
+        reelInner.style.transition = 'none';
+        reelInner.style.transform = 'translateX(0px)';
+        void reelInner.offsetWidth;
+        const cellW = 58;
+        const reelW = root.querySelector('#kcs-reel').clientWidth || 320;
+        const target = WIN_IDX * cellW + 26 - reelW / 2;
+        later(() => { reelInner.style.transition = 'transform 3.5s cubic-bezier(.12,.62,.08,1)'; reelInner.style.transform = 'translateX(-' + target + 'px)'; }, 40);
+        later(() => {
+          const won = meta(winnerId);
+          showResult(won, won.val);
+          if (won.rar === 'leg') { SFX.jackpot(); if (window.FX) window.FX.confetti(36); }
+          else if (won.rar === 'epic') { SFX.jackpot(); if (window.FX) window.FX.confetti(16); }
+          else if (won.rar === 'rare') { SFX.gem(6); if (window.FX) window.FX.flash('rgba(96,165,250,0.3)'); }
+          else SFX.gem(3);
+          busy = false;
+          openBtn1.disabled = false;
+          openBtn5.disabled = false;
+          renderCounts();
+          renderInventory();
+          renderShop();
+        }, 3700);
+      }
+
+      openBtn1.onclick = () => { SFX.tap(); openOne(); };
+      openBtn5.onclick = () => {
+        SFX.tap();
+        if (busy) return;
+        const c = chosenCase();
+        const items = inv();
+        if (items.length + 5 > INV_CAP) { toast('В инвентаре только ' + (INV_CAP - items.length) + ' свободных мест — ×5 не влезет 📦', 'loss'); return; }
+        if (!AppState.spendCoins(c.price * 5, 'case-open-x5')) { toast('Нужно ' + GameCore.fmt(c.price * 5) + ' 🪙 на ×5 — реши пару задач 🧠', 'loss'); if (GameCore.openQuickEarnModal) GameCore.openQuickEarnModal(); return; }
+        busy = true;
+        openBtn1.disabled = true;
+        openBtn5.disabled = true;
+        const results = [];
+        for (let i = 0; i < 5; i++) results.push(grantItem(rollCaseItemId(c)));
+        const bestRar = results.some((it) => meta(it.id).rar === 'leg') ? 'leg' : results.some((it) => meta(it.id).rar === 'epic') ? 'epic' : results.some((it) => meta(it.id).rar === 'rare') ? 'rare' : 'common';
+        resultEl.innerHTML = '<div style="font-weight:900; margin-bottom:6px;">🧰×5 открыто:</div>' +
+          results.map((it) => { const m = meta(it.id); const r = rarOf(it); return '<div style="display:flex; align-items:center; gap:8px; font-size:12px;"><span style="display:inline-flex;">' + itemIconHTML(m, 30) + '</span><span style="color:' + r.border + ';">' + m.name + '</span><b style="color:#ffd54a;">' + GameCore.fmt(it.val) + ' 🪙</b></div>'; }).join('');
+        if (bestRar === 'leg') { SFX.jackpot(); if (window.FX) window.FX.confetti(40); }
+        else if (bestRar === 'epic') { SFX.jackpot(); if (window.FX) window.FX.confetti(22); }
+        else SFX.gem(5);
+        busy = false;
+        openBtn1.disabled = false;
+        openBtn5.disabled = false;
+        renderInventory();
+        renderShop();
+      };
+
+      renderChips();
+      renderCaseBox();
+      renderCounts();
     }
   });
 
@@ -14930,7 +15512,7 @@ window.App = (function () {
     'rocket', 'roulette', 'slots', 'plinko', 'dice', 'baccarat', 'wheel', 'keno'
   ]);
   const NEW_HIT_IDS = new Set([
-    'mineslot', 'olympus', 'doghouse', 'bonanza', 'bookofra', 'neopattern', 'qtarget', 'dungeon', 'penguin', 'holdwin'
+    'mineslot', 'olympus', 'doghouse', 'bonanza', 'bookofra', 'neopattern', 'qtarget', 'dungeon', 'penguin', 'holdwin', 'cases'
   ]);
 
   // Brain Trainer state
